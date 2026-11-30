@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../../style.css">
 
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-</head>
+<link rel="stylesheet" href="/assets/css/enhancements.css"></head>
 
 
 <body>
@@ -26,32 +26,7 @@
             </div>
 
 
-           <nav>
-
-    <a href="/admin/index.html">
-        Головна
-    </a>
-
-    <a href="/admin/articles/index.html">
-        Статті
-    </a>
-
-    <a href="/admin/research/index.html">
-        Дослідження
-    </a>
-
-    <a href="/admin/publications/index.html">
-        Публікації
-    </a>
-
-    <a
-        href="/admin/certificates/index.html"
-        class="active"
-    >
-        Сертифікати
-    </a>
-
-</nav>
+           <nav class="admin-nav"><a href="/admin/index.html">Головна</a><a href="/admin/materials/index.html">Авторські матеріали</a><a href="/admin/publications/index.html">Наукові публікації</a><a href="/admin/certificates/index.html">Сертифікати</a><a href="/admin/statistics/index.html">Статистика матеріалів</a><a href="/admin/analytics/index.html">Аналітика відвідувачів</a></nav>
 
 <button
     class="menu-toggle"
@@ -835,12 +810,19 @@ const clearFiltersButton =
         }
     } = await client.auth.getSession();
 
-    console.log("JWT:", session?.access_token);
+    
 
     if (!session) {
         window.location.href = "../index.html";
         return;
     }
+        const { data: profile, error: profileError } = await client.from("profiles").select("role").eq("id", session.user.id).maybeSingle();
+        if (profileError || profile?.role !== "admin") {
+            await client.auth.signOut();
+            window.location.replace("/admin/login.html");
+            return;
+        }
+
 
     loadCertificates();
 }

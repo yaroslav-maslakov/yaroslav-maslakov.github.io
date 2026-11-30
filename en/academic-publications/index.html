@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Publications — Yaroslav Maslakov</title>
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div class="logo">YAROSLAV MASLAKOV</div>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../academic-publications/index.html" class="active">Academic Publications</a>
+            <a href="../author-materials/index.html">Articles & Stories</a>
+            <a href="../certificates/index.html">Certificates</a>
+            <a href="../about/index.html">About</a>
+        </nav>
+        <button class="menu-toggle" type="button" aria-label="Open menu" onclick="this.textContent = this.textContent === 'MENU' ? 'CLOSE' : 'MENU'; document.querySelector('nav').classList.toggle('menu-open')">MENU</button>
+        <div class="language">
+            <a href="../../uk/academic-publications/index.html">UA</a>
+            <span>|</span>
+            <a href="../../en/academic-publications/index.html">EN</a>
+        </div>
+    </div>
+</header>
+<main class="page">
+    <div class="page-header">
+        <h1>Academic Publications</h1>
+        <p>Academic journal articles, conference abstracts, papers in collections, and other scholarly publications.</p>
+    </div>
+    <div class="page-content">
+        <div class="page-cards" id="materials-list">
+            <p>Loading academic publications...</p>
+        </div>
+    </div>
+</main>
+<footer>© 2026 Yaroslav Maslakov</footer>
+<script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('nav');
+    document.addEventListener('click', function(event) {
+        if (!menuButton || !menu) return;
+        if (!menu.contains(event.target) && !menuButton.contains(event.target)) {
+            menu.classList.remove('menu-open');
+            menuButton.textContent = 'MENU';
+        }
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    const SUPABASE_URL = "https://jtplvfweyguheyqyewal.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_jAg0mG8Pj30tCF7qND3ydQ_-WDv4EhP";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    async function loadAcademicPublications() {
+    const list = document.getElementById("materials-list");
+    const [articlesResult, publicationsResult] = await Promise.all([
+        supabaseClient.from("articles").select("*").eq("status", "published").eq("category", "Академічні матеріали"),
+        supabaseClient.from("publications").select("*").eq("status", "published").eq("publication_type", "academic")
+    ]);
+    if (articlesResult.error || publicationsResult.error) {
+        console.error("Error loading academic publications:", articlesResult.error || publicationsResult.error);
+        list.innerHTML = `<p>Unable to load academic publications. Please try again later.</p>`;
+        return;
+    }
+    const articles = (articlesResult.data || []).map(item => ({
+        title: item.title_en, excerpt: item.excerpt_en, category: "Academic material",
+        date: item.publication_date, route: `../research/academic-materials/article/index.html?id=${encodeURIComponent(item.id)}`
+    }));
+    const publications = (publicationsResult.data || []).map(item => ({
+        title: item.title_en, excerpt: item.excerpt_en || item.description_en,
+        category: item.publication_name_en || "Academic publication", date: item.publication_date,
+        route: `../publications/academic/article/index.html?id=${encodeURIComponent(item.id)}`
+    }));
+    renderCards(list, [...articles, ...publications], "There are no academic publications yet.");
+}
+function renderCards(list, items, emptyMessage) {
+    if (!items.length) { list.innerHTML = `<p>${emptyMessage}</p>`; return; }
+    items.sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
+    list.innerHTML = "";
+    items.forEach(item => {
+        const card = document.createElement("article"); card.className = "page-card"; card.tabIndex = 0; card.setAttribute("role", "link");
+        card.innerHTML = `<div class="page-card-type">${escapeHtml(item.category)}</div><h2>${escapeHtml(item.title || "Untitled")}</h2><p>${escapeHtml(item.excerpt || "")}</p>`;
+        const open = () => { if (item.route) window.location.href = item.route; };
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } });
+        list.appendChild(card);
+    });
+}
+function escapeHtml(value) { const div = document.createElement("div"); div.textContent = value ?? ""; return div.innerHTML; }
+loadAcademicPublications();
+</script>
+</body>
+</html>

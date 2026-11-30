@@ -26,10 +26,11 @@
             МЕНЮ
         </button>
 
-        <div class="language">
-            <a id="ua-link" href="../../../../uk/publications/academic/article/index.html">UA</a>
-            <span>|</span>
-            <a id="en-link" href="../../../../en/publications/academic/article/index.html">EN</a>
+        <div class="language-switcher" role="group" aria-label="Мова сайту">
+            <span class="language-label">МОВА</span>
+            <button type="button" class="language-toggle" aria-label="Змінити мову" onclick="switchSiteLanguage()">
+                <span class="language-option" data-lang="uk">УКР</span><span class="language-divider">/</span><span class="language-option" data-lang="en">ENG</span>
+            </button>
         </div>
     </div>
 </header>
@@ -165,16 +166,23 @@
                     : ""
             }
         `;
-
-        document.getElementById("ua-link").href =
-            `../../../../uk/publications/academic/article/index.html?id=${encodeURIComponent(data.id)}`;
-
-        document.getElementById("en-link").href =
-            `../../../../en/publications/academic/article/index.html?id=${encodeURIComponent(data.id)}`;
     }
 
     loadPublication();
 </script>
 
+<script>
+function switchSiteLanguage() {
+    const path = window.location.pathname;
+    const isEnglish = path === '/en' || path.startsWith('/en/');
+    let target = isEnglish ? path.replace(/^\/en(?=\/|$)/, '/uk') : path.replace(/^\/uk(?=\/|$)/, '/en');
+    if (target === path) target = isEnglish ? '/uk/index.html' : '/en/index.html';
+    window.location.href = target + window.location.search + window.location.hash;
+}
+(function markLanguage() {
+    const isEnglish = window.location.pathname === '/en' || window.location.pathname.startsWith('/en/');
+    document.querySelectorAll('.language-option').forEach(el => el.classList.toggle('active', el.dataset.lang === (isEnglish ? 'en' : 'uk')));
+})();
+</script>
 </body>
 </html>

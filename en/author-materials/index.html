@@ -1,109 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Articles & Stories — Yaroslav Maslakov</title>
-    <link rel="stylesheet" href="../../style.css">
-</head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Articles & Stories — Yaroslav Maslakov</title><link rel="stylesheet" href="../../style.css"></head>
 <body>
-<header>
-    <div class="header-inner">
-        <div class="logo">YAROSLAV MASLAKOV</div>
-        <nav>
-            <a href="../index.html">Home</a>
-            <a href="index.html" class="active">Articles & Stories</a>
-            <a href="../academic-publications/index.html">Academic Publications</a>
-            <a href="../certificates/index.html">Certificates</a>
-            <a href="../about/index.html">About</a>
-        </nav>
-        <button class="menu-toggle" type="button" aria-label="Open menu" onclick="this.textContent = this.textContent === 'MENU' ? 'CLOSE' : 'MENU'; document.querySelector('nav').classList.toggle('menu-open')">MENU</button>
-        <div class="language">
-            <a href="../../uk/author-materials/index.html">UA</a>
-            <span>|</span>
-            <a href="../../en/author-materials/index.html">EN</a>
+<header><div class="header-inner"><div class="logo">ЯРОСЛАВ МАСЛАКОВ</div>
+<nav><a href="../index.html">Home</a><a href="../author-materials/index.html" class="active">Articles & Stories</a><a href="../academic-publications/index.html" >Academic Publications</a><a href="../certificates/index.html">Certificates</a><a href="../about/index.html">About</a></nav>
+<button class="menu-toggle" type="button" aria-label="Menu" onclick="this.textContent=this.textContent==='МЕНЮ'?'ЗАКРИТИ':'МЕНЮ';document.querySelector('nav').classList.toggle('menu-open')">МЕНЮ</button>
+<div class="language-switcher" role="group" aria-label="Мова сайту">
+            <span class="language-label">МОВА</span>
+            <button type="button" class="language-toggle" aria-label="Змінити мову" onclick="switchSiteLanguage()">
+                <span class="language-option" data-lang="uk">УКР</span><span class="language-divider">/</span><span class="language-option" data-lang="en">ENG</span>
+            </button>
         </div>
-    </div>
-</header>
-<main class="page">
-    <div class="page-header">
-        <h1>Articles & Stories</h1>
-        <p>Journalistic articles, reports, interviews, columns, media research, and other author-created materials.</p>
-    </div>
-    <div class="page-content">
-        <div class="page-cards" id="materials-list">
-            <p>Loading materials...</p>
-        </div>
-    </div>
-</main>
+</div></header>
+<main class="page"><div class="page-header"><h1>Articles & Stories</h1><p>Articles, reports, interviews, columns, media research and other authorial work.</p></div><div class="page-content"><div class="page-cards" id="materials-list"><p>Loading...</p></div></div></main>
 <footer>© 2026 Yaroslav Maslakov</footer>
-<script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const menu = document.querySelector('nav');
-    document.addEventListener('click', function(event) {
-        if (!menuButton || !menu) return;
-        if (!menu.contains(event.target) && !menuButton.contains(event.target)) {
-            menu.classList.remove('menu-open');
-            menuButton.textContent = 'MENU';
-        }
-    });
-</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-    const SUPABASE_URL = "https://jtplvfweyguheyqyewal.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_jAg0mG8Pj30tCF7qND3ydQ_-WDv4EhP";
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    async function loadMaterials() {
-    const list = document.getElementById("materials-list");
-    const [articlesResult, publicationsResult] = await Promise.all([
-        supabaseClient.from("articles").select("*").eq("status", "published"),
-        supabaseClient.from("publications").select("*").eq("status", "published").eq("publication_type", "media")
-    ]);
-    if (articlesResult.error || publicationsResult.error) {
-        console.error("Error loading author materials:", articlesResult.error || publicationsResult.error);
-        list.innerHTML = `<p>Unable to load materials. Please try again later.</p>`;
-        return;
-    }
-    const articles = (articlesResult.data || []).filter(item => item.category !== "Академічні матеріали").map(item => ({
-        title: item.title_en, excerpt: item.excerpt_en, category: categoryLabel(item.category),
-        date: item.publication_date, route: articleRoute(item)
+const EN=true; const SUPABASE_URL="https://jtplvfweyguheyqyewal.supabase.co"; const SUPABASE_KEY="sb_publishable_jAg0m8G8Pj30tCF7qND3ydQ_-WDv4EhP"; const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const list=document.getElementById('materials-list');
+function escapeHtml(value){const d=document.createElement('div');d.textContent=value??'';return d.innerHTML;}
+function articleRoute(item){const routes = {"Репортаж":"reports", "Аналітика":"analytics", "Інтерв’ю":"interviews", "Авторська колонка":"columns", "Колонка":"columns"};
+    const enRoutes = {"Reportage":"reports", "Analytics":"analytics", "Interview":"interviews", "Opinion":"columns", "Column":"columns"};
+    const route = routes[item.category] || enRoutes[item.category];
+    if (route) return `../articles/${route}/article/index.html?${item.slug ? `slug=${encodeURIComponent(item.slug)}&` : ""}id=${encodeURIComponent(item.id)}`;
+    const researchRoutes = {"Медіадослідження":"media-research", "Медіа та суспільство":"media-society", "Дослідницькі проєкти":"research-projects", "Media Research":"media-research", "Media and Society":"media-society", "Research Projects":"research-projects"};
+    if (researchRoutes[item.category]) return `../research/${researchRoutes[item.category]}/article/index.html?id=${encodeURIComponent(item.id)}${item.slug ? `&slug=${encodeURIComponent(item.slug)}` : ""}`;
+    return `../articles/index.html`;}
+async function loadMaterials(){
+ const [articlesResult, publicationsResult]=await Promise.all([
+  supabaseClient.from('articles').select('*').eq('status','published'),
+  supabaseClient.from('publications').select('*').eq('status','published').eq("publication_type", "media")
+ ]);
+ if(articlesResult.error||publicationsResult.error){console.error(articlesResult.error||publicationsResult.error);list.innerHTML='<p>Could not load materials. Please try again later.</p>';return;}
+ const articles=(articlesResult.data || []).filter(item => item.category !== "Академічні матеріали").map(item => ({
+        title: item.title_EN, excerpt: item.excerpt_EN, category: item.category || "Author material",
+        date: item.publication_date, image: item.main_image, imageAlt: item.caption_EN || item.title_EN,
+        route: articleRoute(item)
     }));
-    const publications = (publicationsResult.data || []).map(item => ({
-        title: item.title_en, excerpt: item.excerpt_en || item.description_en, category: item.publication_name_en || "Media publication",
-        date: item.publication_date, route: `../publications/media/article/index.html?id=${encodeURIComponent(item.id)}`
-    }));
-    renderCards(list, [...articles, ...publications], "There are no published materials yet.");
+ const publications=(publicationsResult.data||[]).map(item=>({title:item.title_en,excerpt:item.excerpt_en||item.description_en,category:item.publication_name_en || (EN ? "Media publication" : "Медійна публікація"),date:item.publication_date,image:item.main_image,imageAlt:item.caption_en||item.title_en,route:`../publications/media/article/index.html?id=${encodeURIComponent(item.id)}${item.slug ? `&slug=${encodeURIComponent(item.slug)}` : ""}`}));
+ renderCards([...articles,...publications]);
 }
-function categoryLabel(category) {
-    const labels = {"Репортаж":"Report", "Аналітика":"Analysis", "Інтерв’ю":"Interview", "Авторська колонка":"Opinion column", "Колонка":"Opinion column", "Медіадослідження":"Media research", "Медіа та суспільство":"Media and society", "Дослідницькі проєкти":"Research projects"};
-    return labels[category] || "Author material";
+function renderCards(items){
+ if(!items.length){list.innerHTML='<p>No published materials yet.</p>';return;}
+ items.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)); list.innerHTML='';
+ items.forEach(item=>{const card=document.createElement('article');card.className='page-card material-card'+(item.image?'':' no-image');card.tabIndex=0;card.setAttribute('role','link');
+ const copy=document.createElement('div');copy.className='page-card-copy';
+ const category=document.createElement('div');category.className='page-card-type';category.textContent=item.category||'';copy.appendChild(category);
+ const h=document.createElement('h2');h.textContent=item.title||'Без назви';copy.appendChild(h);
+ if(item.excerpt){const p=document.createElement('p');p.className='page-card-excerpt';p.textContent=item.excerpt;copy.appendChild(p);}
+ card.appendChild(copy);
+ if(item.image){const img=document.createElement('img');img.className='page-card-image';img.loading='lazy';img.src=item.image;img.alt=item.imageAlt||item.title||'';card.appendChild(img);}
+ const open=()=>{if(item.route)window.location.href=item.route;};card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});list.appendChild(card);
+ });
 }
-function articleRoute(item) {
-    const routes = {
-        "Репортаж":"reports", "Аналітика":"analytics", "Інтерв’ю":"interviews",
-        "Авторська колонка":"columns", "Колонка":"columns"
-    };
-    if (routes[item.category]) return `../articles/${routes[item.category]}/article/index.html?slug=${encodeURIComponent(item.slug || "")}`;
-    const researchRoutes = {"Медіадослідження":"media-research", "Медіа та суспільство":"media-society", "Дослідницькі проєкти":"research-projects"};
-    if (researchRoutes[item.category]) return `../research/${researchRoutes[item.category]}/article/index.html?id=${encodeURIComponent(item.id)}`;
-    return `../articles/index.html`;
-}
-function renderCards(list, items, emptyMessage) {
-    if (!items.length) { list.innerHTML = `<p>${emptyMessage}</p>`; return; }
-    items.sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
-    list.innerHTML = "";
-    items.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "page-card"; card.tabIndex = 0; card.setAttribute("role", "link");
-        card.innerHTML = `<div class="page-card-type">${escapeHtml(item.category)}</div><h2>${escapeHtml(item.title || "Untitled")}</h2><p>${escapeHtml(item.excerpt || "")}</p>`;
-        const open = () => { if (item.route) window.location.href = item.route; };
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } });
-        list.appendChild(card);
-    });
-}
-function escapeHtml(value) { const div = document.createElement("div"); div.textContent = value ?? ""; return div.innerHTML; }
 loadMaterials();
 </script>
-</body>
-</html>
+<script>
+function switchSiteLanguage() {
+    const path = window.location.pathname;
+    const isEnglish = path === '/en' || path.startsWith('/en/');
+    let target = isEnglish ? path.replace(/^\/en(?=\/|$)/, '/uk') : path.replace(/^\/uk(?=\/|$)/, '/en');
+    if (target === path) target = isEnglish ? '/uk/index.html' : '/en/index.html';
+    window.location.href = target + window.location.search + window.location.hash;
+}
+(function markLanguage() {
+    const isEnglish = window.location.pathname === '/en' || window.location.pathname.startsWith('/en/');
+    document.querySelectorAll('.language-option').forEach(el => el.classList.toggle('active', el.dataset.lang === (isEnglish ? 'en' : 'uk')));
+})();
+</script>
+</body></html>

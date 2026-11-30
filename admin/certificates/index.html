@@ -145,7 +145,15 @@
                 <form id="certificateForm">
 
 
-                    <h4>
+                    <div class="admin-form-group">
+    <label for="certificate_type">Тип сертифіката</label>
+    <select id="certificate_type" required>
+        <option value="education">Освіта та професійний розвиток</option>
+        <option value="participation">Підтвердження участі</option>
+    </select>
+</div>
+
+<h4>
                         Українська версія
                     </h4>
 
@@ -652,6 +660,8 @@
         document.getElementById(
             "certificateForm"
         );
+
+    const certificateTypeInput = document.getElementById("certificate_type");
 
 
     const formTitle =
@@ -1302,6 +1312,7 @@ editButton.addEventListener("click", function() {
             .from("certificates")
             .update({
                 title: newTitle,
+                certificate_type: certificate.certificate_type || "education",
                 organization: newOrganization,
                 certificate_date: newDate,
                 hours: newHours,
@@ -1583,6 +1594,8 @@ renderCertificates(
             certificate;
 
 
+
+        certificateTypeInput.value = certificate.certificate_type || "education";
 
         formTitle.textContent =
             "Редагувати сертифікат";
@@ -1882,6 +1895,9 @@ renderCertificates(
                                 title:
                                     title,
 
+                                certificate_type:
+                                    certificateTypeInput.value || "education",
+
                                 organization:
                                     organization,
 
@@ -2054,6 +2070,9 @@ renderCertificates(
                             title:
                                 title,
 
+                            certificate_type:
+                                certificateTypeInput.value || "education",
+
                             organization:
                                 organization,
 
@@ -2166,6 +2185,7 @@ clearFormButton.addEventListener(
 
 
         certificateForm.reset();
+        certificateTypeInput.value = "education";
 
 
         editingCertificateId =

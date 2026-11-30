@@ -23,10 +23,11 @@
 
         <button class="menu-toggle" type="button" aria-label="Відкрити меню" onclick="this.textContent = this.textContent === 'МЕНЮ' ? 'ЗАКРИТИ' : 'МЕНЮ'; document.querySelector('nav').classList.toggle('menu-open')">МЕНЮ</button>
 
-        <div class="language">
-            <a href="../../../uk/articles/reports/index.html">UA</a>
-            <span>|</span>
-            <a href="../../../en/articles/reports/index.html">EN</a>
+        <div class="language-switcher" role="group" aria-label="Мова сайту">
+            <span class="language-label">МОВА</span>
+            <button type="button" class="language-toggle" aria-label="Змінити мову" onclick="switchSiteLanguage()">
+                <span class="language-option" data-lang="uk">УКР</span><span class="language-divider">/</span><span class="language-option" data-lang="en">ENG</span>
+            </button>
         </div>
 
     </div>
@@ -157,5 +158,18 @@ data.forEach(article => {
     loadArticles();
 </script>
     
+<script>
+function switchSiteLanguage() {
+    const path = window.location.pathname;
+    const isEnglish = path === '/en' || path.startsWith('/en/');
+    let target = isEnglish ? path.replace(/^\/en(?=\/|$)/, '/uk') : path.replace(/^\/uk(?=\/|$)/, '/en');
+    if (target === path) target = isEnglish ? '/uk/index.html' : '/en/index.html';
+    window.location.href = target + window.location.search + window.location.hash;
+}
+(function markLanguage() {
+    const isEnglish = window.location.pathname === '/en' || window.location.pathname.startsWith('/en/');
+    document.querySelectorAll('.language-option').forEach(el => el.classList.toggle('active', el.dataset.lang === (isEnglish ? 'en' : 'uk')));
+})();
+</script>
 </body>
 </html>

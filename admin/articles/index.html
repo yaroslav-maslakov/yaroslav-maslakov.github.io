@@ -9,7 +9,7 @@
 
     <link rel="stylesheet" href="../../style.css">
 
-</head>
+<link rel="stylesheet" href="/assets/css/enhancements.css"></head>
 
 
 <body>
@@ -25,29 +25,7 @@
             </div>
 
 
-            <nav>
-
-                <a href="/admin/index.html">
-                    Головна
-                </a>
-
-                <a href="/admin/articles/index.html" class="active">
-                    Статті
-                </a>
-
-                <a href="/admin/research/index.html">
-                    Дослідження
-                </a>
-
-                <a href="/admin/publications/index.html">
-                    Публікації
-                </a>
-
-                <a href="/admin/certificates/index.html">
-                    Сертифікати
-                </a>
-
-            </nav>
+            <nav class="admin-nav"><a href="/admin/index.html">Головна</a><a href="/admin/materials/index.html">Авторські матеріали</a><a href="/admin/publications/index.html">Наукові публікації</a><a href="/admin/certificates/index.html">Сертифікати</a><a href="/admin/statistics/index.html">Статистика матеріалів</a><a href="/admin/analytics/index.html">Аналітика відвідувачів</a></nav>
 
 
             <button
@@ -63,7 +41,7 @@
 
                 <div class="language">
 
-                    <a href="../../uk/index.html">
+                    <a href="../../uk/index.html" class="admin-site-link">
                         САЙТ
                     </a>
 
@@ -73,8 +51,8 @@
                 <button
                     type="button"
                     id="logoutButton"
-                    class="admin-header-logout"
-                >
+                    class="admin-logout-link"
+                 data-logout>
                     ВИЙТИ
                 </button>
 
@@ -627,7 +605,7 @@
             "https://jtplvfweyguheyqyewal.supabase.co";
 
         const SUPABASE_KEY =
-            "sb_publishable_jAg0mG8Pj30tCF7qND3ydQ_-WDv4EhP";
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0cGx2ZndleWd1aGV5cXlld2FsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA4NzEyMzIsImV4cCI6MjEwNjQ0NzIzMn0.VLbGVDdAGbCqIMK2DxfEm7ZS0cITPboqiHjeVbTtU5I";
 
         const { createClient } =
             supabase;
@@ -671,6 +649,13 @@
                 return;
 
             }
+        const { data: profile, error: profileError } = await client.from("profiles").select("role").eq("id", session.user.id).maybeSingle();
+        if (profileError || profile?.role !== "admin") {
+            await client.auth.signOut();
+            window.location.replace("/admin/login.html");
+            return;
+        }
+
 
         }
 

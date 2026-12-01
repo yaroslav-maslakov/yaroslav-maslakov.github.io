@@ -1,6 +1,6 @@
 (() => {
   const SUPABASE_URL = "https://jtplvfweyguheyqyewal.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_jAg0m8G8Pj30tCF7qND3ydQ_-WDv4EhP";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0cGx2ZndleWd1aGV5cXlld2FsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA4NzEyMzIsImV4cCI6MjEwNjQ0NzIzMn0.VLbGVDdAGbCqIMK2DxfEm7ZS0cITPboqiHjeVbTtU5I";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const isEN = document.documentElement.lang === 'en';
   const t = (ua, en) => isEN ? en : ua;

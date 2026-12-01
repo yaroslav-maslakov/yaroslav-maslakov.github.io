@@ -34,20 +34,23 @@
     return groups.flat().sort((a,b)=>new Date(b.date||b.created_at||0)-new Date(a.date||a.created_at||0));
   }
   function detailURL(item) { return `/${isEN?'en':'uk'}/material/?slug=${encodeURIComponent(item.slug||'')}`; }
-  function cardHTML(item) {
+  function cardHTML(item, compact=false) {
     const img=item.image ? `<img class="page-card-image" loading="lazy" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.imageAlt||item.title)}">` : '';
     const date=item.date ? new Date(item.date+'T00:00:00').toLocaleDateString(isEN?'en-GB':'uk-UA') : '';
+    const collection = item.source === 'publications' ? (isEN ? item.publication_name_en : item.publication_name_ua) : '';
+    const materialType = item.source === 'publications' ? (item.publication_type === 'academic' ? t('Академічна публікація','Academic publication') : t('Медійна публікація','Media publication')) : item.category;
+    if(compact) return `<a class="page-card material-card latest-material-card no-image" href="${detailURL(item)}"><div class="page-card-copy"><div class="page-card-type">${escapeHTML(materialType||'')}</div><h2>${escapeHTML(item.title)}</h2>${collection?`<p class="latest-collection">${escapeHTML(collection)}</p>`:''}</div></a>`;
     return `<a class="page-card material-card${item.image?'':' no-image'}" href="${detailURL(item)}">${img}<div class="page-card-copy"><div class="page-card-type">${escapeHTML(item.category)}</div><h2>${escapeHTML(item.title)}</h2>${item.excerpt?`<p class="page-card-excerpt">${escapeHTML(item.excerpt)}</p>`:''}<span class="material-date">${escapeHTML(date)}</span></div></a>`;
   }
-  function renderList(node, items, emptyText) {
+  function renderList(node, items, emptyText, compact=false) {
     if(!node) return;
-    node.innerHTML=items.length?items.map(cardHTML).join(''):`<p class="empty-state">${escapeHTML(emptyText)}</p>`;
+    node.innerHTML=items.length?items.map(item=>cardHTML(item,compact)).join(''):`<p class="empty-state">${escapeHTML(emptyText)}</p>`;
   }
   async function loadHome() {
     const node=document.querySelector('[data-latest-materials]'); if(!node)return;
     node.innerHTML=`<p>${t('Завантаження матеріалів…','Loading materials…')}</p>`;
     const items=await fetchAllPublished();
-    renderList(node,items.slice(0,3),t('Опублікованих матеріалів поки немає.','No published materials yet.'));
+    renderList(node,items.slice(0,3),t('Опублікованих матеріалів поки немає.','No published materials yet.'),true);
   }
   async function loadListing() {
     const node=document.querySelector('[data-material-list]'); if(!node)return;

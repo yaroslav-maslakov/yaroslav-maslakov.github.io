@@ -135,3 +135,19 @@ header .admin-nav a:hover { color:#6e2235; }
  header .admin-nav.menu-open { display:flex; }
  header .admin-nav a { padding:10px 0; white-space:normal; }
 }
+
+
+/* Unified admin header — intentionally mirrors the public-site header in style.css */
+.admin-page header .header-inner, body:has(.admin-nav) header .header-inner{max-width:1200px;margin:0 auto;padding:20px 30px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+body:has(.admin-nav) header .logo{font-size:18px;font-weight:700;letter-spacing:1.5px;white-space:nowrap;color:#4A1725}
+body:has(.admin-nav) header .admin-nav{position:static!important;display:flex!important;align-items:center;justify-content:center;flex:1;flex-wrap:nowrap!important;gap:24px;margin:0!important;padding:0!important;width:auto!important;max-width:none!important}
+body:has(.admin-nav) header .admin-nav a{position:relative;display:inline-block;padding:0;border:0;border-radius:0;background:none;color:#4A1725;font:400 15px/1.6 Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
+body:has(.admin-nav) header .admin-nav a:hover{color:#6E2235;background:none;transform:none}
+body:has(.admin-nav) header .admin-nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:#6E2235}
+body:has(.admin-nav) .admin-header-actions{display:flex;align-items:center;gap:24px;flex-shrink:0}
+body:has(.admin-nav) .admin-header-actions .language{display:flex;align-items:center;margin:0;padding:0}
+body:has(.admin-nav) .admin-header-actions .admin-site-link,body:has(.admin-nav) .admin-header-actions .admin-logout-link{display:inline-flex;align-items:center;justify-content:center;min-height:24px;margin:0;padding:0;border:0;background:transparent;color:#6E2235;font:600 14px/1.6 Arial,sans-serif;text-decoration:none;vertical-align:middle;cursor:pointer}
+body:has(.admin-nav) .admin-header-actions .admin-site-link:hover,body:has(.admin-nav) .admin-header-actions .admin-logout-link:hover{color:#4A1725;text-decoration:underline}
+body:has(.admin-nav) header .menu-toggle{display:none}
+@media(max-width:1050px){body:has(.admin-nav) header .header-inner{position:relative;flex-wrap:nowrap;padding:20px 30px;gap:14px}body:has(.admin-nav) header .menu-toggle{display:block;margin-left:auto;border:1px solid #DED8D0;background:transparent;color:#4A1725;font:700 14px Arial,sans-serif;letter-spacing:.5px;padding:8px 12px;cursor:pointer;white-space:nowrap}body:has(.admin-nav) header .admin-nav{display:none!important;position:absolute;top:100%;right:30px;left:auto;width:230px!important;max-width:calc(100vw - 40px)!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:12px 20px!important;margin:1px 0 0!important;background:rgba(247,244,239,.98);border:1px solid #DED8D0;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.06);z-index:1100}body:has(.admin-nav) header .admin-nav.menu-open{display:flex!important}body:has(.admin-nav) header .admin-nav a{width:100%;padding:10px 0;text-align:right;white-space:normal}body:has(.admin-nav) header .admin-nav a.active::after{display:none}}
+@media(max-width:620px){body:has(.admin-nav) header .header-inner{padding:14px 16px;gap:8px}body:has(.admin-nav) header .logo{font-size:14px}body:has(.admin-nav) .admin-header-actions{gap:12px}body:has(.admin-nav) .admin-header-actions .admin-site-link,body:has(.admin-nav) .admin-header-actions .admin-logout-link{font-size:12px}}

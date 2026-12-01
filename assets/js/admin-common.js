@@ -65,5 +65,23 @@
     });
   });
 
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("header .admin-nav");
+    if (menuButton && menu) {
+      menuButton.addEventListener("click", () => {
+        const open = menu.classList.toggle("menu-open");
+        menuButton.textContent = open ? "ЗАКРИТИ" : "МЕНЮ";
+        menuButton.setAttribute("aria-expanded", String(open));
+      });
+    }
+    const current = location.pathname.replace(/\/$/, "");
+    document.querySelectorAll("header .admin-nav a").forEach(link => {
+      const target = new URL(link.href, location.origin).pathname.replace(/\/$/, "");
+      if (target === current) link.classList.add("active");
+    });
+  });
+
   window.AdminApp = { db, requireAdmin, logout };
 })();

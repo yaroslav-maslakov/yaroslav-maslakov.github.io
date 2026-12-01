@@ -89,7 +89,7 @@ header .header-inner .logo{font-size:15px;letter-spacing:1px}
   header .header-inner .admin-nav{gap:5px}
   header .header-inner .admin-nav a{font-size:10px;padding:6px 7px}
 }
-.materials-publication-filters{display:block!important;margin-top:28px;padding:24px}
+.materials-publication-filters{margin-top:28px;padding:24px}
 .materials-publication-filters .research-filters{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px
 }
@@ -146,8 +146,21 @@ body:has(.admin-nav) header .admin-nav a:hover{color:#6E2235;background:none;tra
 body:has(.admin-nav) header .admin-nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:#6E2235}
 body:has(.admin-nav) .admin-header-actions{display:flex;align-items:center;gap:24px;flex-shrink:0}
 body:has(.admin-nav) .admin-header-actions .language{display:flex;align-items:center;margin:0;padding:0}
-body:has(.admin-nav) .admin-header-actions .admin-site-link,body:has(.admin-nav) .admin-header-actions .admin-logout-link{display:inline-flex;align-items:center;justify-content:center;min-height:24px;margin:0;padding:0;border:0;background:transparent;color:#6E2235;font:600 14px/1.6 Arial,sans-serif;text-decoration:none;vertical-align:middle;cursor:pointer}
+body:has(.admin-nav) .admin-header-actions .admin-site-link,body:has(.admin-nav) .admin-header-actions .admin-logout-link{display:inline-flex;align-items:center;justify-content:center;min-height:24px;margin:0;padding:0;border:0;background:transparent;color:#6E2235;font-family:Arial,sans-serif;font-size:14px;font-weight:600;line-height:1.6;text-decoration:none;vertical-align:middle;cursor:pointer}
 body:has(.admin-nav) .admin-header-actions .admin-site-link:hover,body:has(.admin-nav) .admin-header-actions .admin-logout-link:hover{color:#4A1725;text-decoration:underline}
 body:has(.admin-nav) header .menu-toggle{display:none}
 @media(max-width:1050px){body:has(.admin-nav) header .header-inner{position:relative;flex-wrap:nowrap;padding:20px 30px;gap:14px}body:has(.admin-nav) header .menu-toggle{display:block;margin-left:auto;border:1px solid #DED8D0;background:transparent;color:#4A1725;font:700 14px Arial,sans-serif;letter-spacing:.5px;padding:8px 12px;cursor:pointer;white-space:nowrap}body:has(.admin-nav) header .admin-nav{display:none!important;position:absolute;top:100%;right:30px;left:auto;width:230px!important;max-width:calc(100vw - 40px)!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:12px 20px!important;margin:1px 0 0!important;background:rgba(247,244,239,.98);border:1px solid #DED8D0;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.06);z-index:1100}body:has(.admin-nav) header .admin-nav.menu-open{display:flex!important}body:has(.admin-nav) header .admin-nav a{width:100%;padding:10px 0;text-align:right;white-space:normal}body:has(.admin-nav) header .admin-nav a.active::after{display:none}}
 @media(max-width:620px){body:has(.admin-nav) header .header-inner{padding:14px 16px;gap:8px}body:has(.admin-nav) header .logo{font-size:14px}body:has(.admin-nav) .admin-header-actions{gap:12px}body:has(.admin-nav) .admin-header-actions .admin-site-link,body:has(.admin-nav) .admin-header-actions .admin-logout-link{font-size:12px}}
+
+
+/* Admin menu and action alignment shared by every admin page */
+body:has(.admin-nav) .admin-header-actions .admin-site-link,
+body:has(.admin-nav) .admin-header-actions .admin-logout-link{box-sizing:border-box;min-height:26px;line-height:26px;font-family:Arial,sans-serif;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;border:0;background:transparent;color:#6E2235;text-decoration:none;vertical-align:middle}
+body:has(.admin-nav) .admin-header-actions .admin-logout-link{appearance:none;cursor:pointer}
+body:has(.admin-nav) .admin-header-actions .admin-site-link:hover,
+body:has(.admin-nav) .admin-header-actions .admin-logout-link:hover{color:#4A1725;text-decoration:underline}
+/* Authorial material filters are collapsed until the user opens them. */
+#publicationFiltersPanel[aria-hidden="true"]{display:none!important}
+#publicationFiltersPanel[aria-hidden="false"]{display:block}
+#publicationForm[aria-hidden="true"]{display:none!important}
+#publicationForm[aria-hidden="false"]{display:block}

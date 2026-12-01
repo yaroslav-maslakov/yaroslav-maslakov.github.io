@@ -52,7 +52,9 @@
   async function loadListing() {
     const node=document.querySelector('[data-material-list]'); if(!node)return;
     node.innerHTML=`<p>${t('Завантаження матеріалів…','Loading materials…')}</p>`;
-    const [articles,research,publications]=await Promise.all(['articles','research','publications'].map(fetchPublished));
+    const [articles,research,publications]=await Promise.all(
+  ['articles','research','publications'].map(source => fetchPublished(source))
+);
     const isAcademic=node.dataset.materialList==='academic';
     let items=[];
     if(isAcademic) {

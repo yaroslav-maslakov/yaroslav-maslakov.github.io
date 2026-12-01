@@ -1067,16 +1067,20 @@ const searchOrganizationEn =
         }
 
         const publishLabel = document.createElement("label");
-        publishLabel.className = "checkbox-label";
+        publishLabel.className = "admin-switch certificate-publish-switch";
 
         const publishToggle = document.createElement("input");
         publishToggle.type = "checkbox";
         publishToggle.checked = certificate.published;
 
+        const publishTrack = document.createElement("span");
+        publishTrack.className = "admin-switch-track";
+
         const publishText = document.createElement("span");
-        publishText.textContent = "Опубліковано";
+        publishText.textContent = certificate.published ? "Опубліковано" : "Не опубліковано";
 
         publishLabel.appendChild(publishToggle);
+        publishLabel.appendChild(publishTrack);
         publishLabel.appendChild(publishText);
 
         publishToggle.addEventListener("change", async function() {
@@ -1094,6 +1098,7 @@ const searchOrganizationEn =
             }
 
             certificate.published = publishToggle.checked;
+            publishText.textContent = certificate.published ? "Опубліковано" : "Не опубліковано";
             status.textContent = certificate.published
                 ? "Статус: опубліковано"
                 : "Статус: чернетка";
@@ -1193,17 +1198,24 @@ editButton.addEventListener("click", function() {
     }
 
     const publishLabel = document.createElement("label");
-    publishLabel.className = "checkbox-label";
+    publishLabel.className = "admin-switch certificate-publish-switch";
 
     const publishToggle = document.createElement("input");
     publishToggle.type = "checkbox";
     publishToggle.checked = certificate.published;
 
+    const publishTrack = document.createElement("span");
+    publishTrack.className = "admin-switch-track";
+
     const publishText = document.createElement("span");
-    publishText.textContent = "Опубліковано";
+    publishText.textContent = certificate.published ? "Опубліковано" : "Не опубліковано";
 
     publishLabel.appendChild(publishToggle);
+    publishLabel.appendChild(publishTrack);
     publishLabel.appendChild(publishText);
+    publishToggle.addEventListener("change", () => {
+        publishText.textContent = publishToggle.checked ? "Опубліковано" : "Не опубліковано";
+    });
 
     const inlineButtons = document.createElement("div");
     inlineButtons.className = "admin-form-buttons";

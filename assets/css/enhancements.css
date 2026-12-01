@@ -117,3 +117,21 @@ header .header-inner .logo{font-size:15px;letter-spacing:1px}
 .material-admin-heading small{color:#6F6A63;font-size:.82rem}
 .material-admin-details{padding:18px 20px;border-top:1px solid #DED8D0}
 .material-admin-details p{margin:8px 0;color:#4A1725}
+
+/* Final admin navigation alignment and compact public-site visual language */
+header .header-inner { display:flex; align-items:center; gap:clamp(12px,2vw,28px); }
+header .admin-nav { display:flex; align-items:center; justify-content:center; flex:1; gap:clamp(12px,1.7vw,24px); }
+header .admin-nav a { color:inherit; font-family:inherit; font-size:clamp(12px,.95vw,15px); line-height:1.35; text-decoration:none; white-space:nowrap; }
+header .admin-nav a:hover { color:#6e2235; }
+.admin-header-actions { display:flex; align-items:center; justify-content:center; gap:18px; min-height:32px; }
+.admin-header-actions .admin-site-link,.admin-header-actions .admin-logout-link { display:inline-flex; align-items:center; justify-content:center; margin:0; padding:0; min-height:24px; border:0; background:transparent; color:inherit; font:600 13px/1.35 inherit; text-decoration:none; vertical-align:middle; cursor:pointer; }
+.admin-header-actions .admin-site-link:hover,.admin-header-actions .admin-logout-link:hover { color:#6e2235; }
+.admin-toolbar { display:flex; align-items:center; justify-content:flex-start; margin:20px 0; }
+.admin-toolbar-left { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+#materialFiltersPanel { margin:18px 0 26px; }
+.material-form-card { max-width:100%; margin:18px 0 26px; padding:24px; border:1px solid #ded8d0; background:#faf8f5; }
+@media(max-width:1100px) {
+ header .admin-nav { display:none; position:absolute; top:100%; right:24px; left:auto; width:min(320px,calc(100vw - 48px)); flex-direction:column; align-items:stretch; gap:0; padding:10px 18px; background:#faf8f5; border:1px solid #ded8d0; box-shadow:0 8px 24px rgba(0,0,0,.08); z-index:100; }
+ header .admin-nav.menu-open { display:flex; }
+ header .admin-nav a { padding:10px 0; white-space:normal; }
+}

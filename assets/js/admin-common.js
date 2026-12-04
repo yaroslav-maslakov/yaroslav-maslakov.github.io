@@ -69,11 +69,24 @@
   document.addEventListener("DOMContentLoaded", () => {
     const menuButton = document.querySelector(".menu-toggle");
     const menu = document.querySelector("header .admin-nav");
+    const setMenu = (open) => {
+      if (!menuButton || !menu) return;
+      menu.classList.toggle("menu-open", open);
+      menuButton.textContent = open ? "ЗАКРИТИ" : "МЕНЮ";
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+    };
     if (menuButton && menu) {
-      menuButton.addEventListener("click", () => {
-        const open = menu.classList.toggle("menu-open");
-        menuButton.textContent = open ? "ЗАКРИТИ" : "МЕНЮ";
-        menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("menu-open")));
+      document.addEventListener("click", event => {
+        if (!menu.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") setMenu(false);
+      });
+      menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 1050) setMenu(false);
       });
     }
     const current = location.pathname.replace(/\/$/, "");

@@ -167,6 +167,8 @@
                 id="titleUA"
                 required
             >
+<button type="button" class="admin-button article-suggestion-button translation-action-button" id="suggestTitleUAButton">ЗАПРОПОНУВАТИ УКРАЇНСЬКУ</button>
+
 
         </div>
 
@@ -309,6 +311,8 @@
                 rows="6"
                
             ></textarea>
+<button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="excerptEN" data-translate-target="excerptUA" data-translate-lang="UK">ЗАПРОПОНУВАТИ УКРАЇНСЬКУ</button>
+
 
         </div>
 
@@ -324,6 +328,8 @@
                 rows="6"
                
             ></textarea>
+<button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="excerptUA" data-translate-target="excerptEN" data-translate-lang="EN">ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ</button>
+
 
         </div>
 
@@ -472,6 +478,8 @@
                 type="text"
                 id="captionUA"
             >
+<button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="captionEN" data-translate-target="captionUA" data-translate-lang="UK">ЗАПРОПОНУВАТИ УКРАЇНСЬКУ</button>
+
 
         </div>
 
@@ -486,6 +494,8 @@
                 type="text"
                 id="captionEN"
             >
+<button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="captionUA" data-translate-target="captionEN" data-translate-lang="EN">ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ</button>
+
 
         </div>
 
@@ -923,65 +933,31 @@ if (logoutButton) {
 
 
 
-/*
- * =========================
- * МОБІЛЬНЕ МЕНЮ
- * =========================
- */
-
-const adminMenuButton =
-    document.querySelector(
-        ".menu-toggle"
-    );
-
-
-const adminMenu =
-    document.querySelector(
-        "nav"
-    );
-
-
-if (
-    adminMenuButton &&
-    adminMenu
-) {
-
-    adminMenuButton.addEventListener(
-        "click",
-        function() {
-
-            const isOpen =
-                adminMenu.classList.toggle(
-                    "menu-open"
-                );
-
-
-            adminMenuButton.textContent =
-                isOpen
-                    ? "ЗАКРИТИ"
-                    : "МЕНЮ";
-
-
-            adminMenuButton.setAttribute(
-                "aria-label",
-                isOpen
-                    ? "Закрити меню"
-                    : "Відкрити меню"
-            );
-
-        }
-    );
-
+/* Єдина логіка мобільного меню адмінки */
+const adminMenuButton = document.querySelector(".menu-toggle");
+const adminMenu = document.querySelector("header .admin-nav");
+if (adminMenuButton && adminMenu) {
+    const setAdminMenu = open => {
+        adminMenu.classList.toggle("menu-open", open);
+        adminMenuButton.textContent = open ? "ЗАКРИТИ" : "МЕНЮ";
+        adminMenuButton.setAttribute("aria-expanded", String(open));
+        adminMenuButton.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+    };
+    adminMenuButton.addEventListener("click", () => setAdminMenu(!adminMenu.classList.contains("menu-open")));
+    document.addEventListener("click", event => {
+        if (!adminMenu.contains(event.target) && !adminMenuButton.contains(event.target)) setAdminMenu(false);
+    });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") setAdminMenu(false); });
+    adminMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setAdminMenu(false)));
+    window.addEventListener("resize", () => { if (window.innerWidth > 1050) setAdminMenu(false); });
 }
-
 
 
 /*
  * =========================
  * ЗАВАНТАЖЕННЯ ЗОБРАЖЕННЯ
  * У QUILL
- * =========================
- */
+ * ========================= */
 
 async function uploadPublicationImage(
     quillEditor
@@ -1564,37 +1540,18 @@ async function suggestPublicationEnglishTitle(
  * =========================
  */
 
-function generatePublicationSlug(
-    value
-) {
-
-    return String(
-        value || ""
-    )
-
-        .toLowerCase()
-
-        .trim()
-
-        .normalize(
-            "NFD"
-        )
-
-        .replace(
-            /[\u0300-\u036f]/g,
-            ""
-        )
-
-        .replace(
-            /[^a-z0-9]+/g,
-            "-"
-        )
-
-        .replace(
-            /^-+|-+$/g,
-            ""
-        );
-
+function generatePublicationSlug(value) {
+    const map = {
+        "а":"a","б":"b","в":"v","г":"h","ґ":"g","д":"d","е":"e","є":"ye",
+        "ж":"zh","з":"z","и":"y","і":"i","ї":"yi","й":"i","к":"k","л":"l",
+        "м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u",
+        "ф":"f","х":"kh","ц":"ts","ч":"ch","ш":"sh","щ":"shch","ь":"",
+        "ю":"yu","я":"ya","’":"","'":""
+    };
+    return String(value || "").toLowerCase().trim().split("")
+        .map(char => map[char] ?? char).join("")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
 
@@ -1765,16 +1722,16 @@ if (suggestSlugButton) {
         "click",
         function() {
 
-            const titleEN =
+            const titleUA =
                 document.getElementById(
-                    "titleEN"
+                    "titleUA"
                 ).value.trim();
 
 
-            if (!titleEN) {
+            if (!titleUA) {
 
                 alert(
-                    "Спочатку введіть або запропонуйте назву EN."
+                    "Спочатку введіть українську назву."
                 );
 
                 return;
@@ -1784,7 +1741,7 @@ if (suggestSlugButton) {
 
             const slug =
                 generatePublicationSlug(
-                    titleEN
+                    titleUA
                 );
 
 
@@ -3863,16 +3820,16 @@ function startPublicationEditing(
         "click",
         function() {
 
-            const titleEN =
+            const titleUA =
                 editForm.querySelector(
-                    ".edit-title-en"
+                    ".edit-title-ua"
                 ).value.trim();
 
 
-            if (!titleEN) {
+            if (!titleUA) {
 
                 alert(
-                    "Спочатку введіть або запропонуйте назву EN."
+                    "Спочатку введіть українську назву."
                 );
 
                 return;
@@ -3882,7 +3839,7 @@ function startPublicationEditing(
 
             const slug =
                 generatePublicationSlug(
-                    titleEN
+                    titleUA
                 );
 
 
@@ -4663,46 +4620,73 @@ loadPublications();
 
 
 
+
+
 <script>
 (() => {
-  const pairs = [
-    ['#titleUA','#titleEN','.edit-title-ua','.edit-title-en','Назва'],
-    ['#publicationNameUA','#publicationNameEN','.edit-publication-name-ua','.edit-publication-name-en','Назва видання'],
-    ['#excerptUA','#excerptEN','.edit-excerpt-ua','.edit-excerpt-en','Опис'],
-    ['#captionUA','#captionEN','.edit-caption-ua','.edit-caption-en','Підпис зображення']
-  ];
-  const addPair=(source,target,targetLang,label)=>{
-    if(!source||!target||source.dataset.translationButton)return;
-    const button=document.createElement('button');button.type='button';button.className='translation-mini-button';button.textContent=targetLang==='EN'?'↗ UA → EN':'↙ EN → UA';button.title=`Запропонувати переклад поля «${label}»`;
-    button.addEventListener('click',async()=>{
-      const value=source.value?.trim();if(!value){alert('Спочатку заповніть поле для перекладу.');return;}
-      button.disabled=true;const old=button.textContent;button.textContent='…';
-      try{const db=window.PublicationDB;if(!db)throw new Error('Publication client unavailable');const {data,error}=await db.functions.invoke('rapid-function',{body:{fields:{value},sourceLang:targetLang==='EN'?'UK':'EN',targetLang:targetLang==='EN'?'EN-US':'UK'}});if(error)throw error;const translated=data?.translations?.value??data?.value;if(typeof translated!=='string')throw new Error('Translation missing');target.value=translated;target.dispatchEvent(new Event('input',{bubbles:true}));}
-      catch(error){console.error(error);alert('Не вдалося запропонувати переклад. Перевірте Edge Function rapid-function.');}
-      finally{button.disabled=false;button.textContent=old;}
+  const db = () => window.PublicationDB || window.AdminApp?.db;
+  const transl = async (source,target,targetLang,button) => {
+    const value = source?.value?.trim();
+    if (!value) { alert('Спочатку заповніть поле, з якого потрібно перекласти текст.'); return; }
+    const old=button.textContent; button.disabled=true; button.textContent='ПРОПОНУЄМО…';
+    try {
+      const client=db(); if(!client) throw new Error('Supabase client unavailable');
+      const {data,error}=await client.functions.invoke('rapid-function',{body:{fields:{value},sourceLang:targetLang==='EN'?'UK':'EN',targetLang:targetLang==='EN'?'EN-US':'UK'}});
+      if(error) throw error;
+      const result=data?.translations?.value??data?.value;
+      if(typeof result!=='string'||!result.trim()) throw new Error('Translation missing');
+      target.value=result; target.dispatchEvent(new Event('input',{bubbles:true})); target.dispatchEvent(new Event('change',{bubbles:true}));
+    } catch(error) { console.error(error); alert('Не вдалося запропонувати переклад. Перевірте підтримку двостороннього перекладу у функції rapid-function.'); }
+    finally { button.disabled=false; button.textContent=old; }
+  };
+  const makeButton=(label,source,target,lang)=>{
+    const button=document.createElement('button'); button.type='button'; button.className='admin-button article-suggestion-button translation-action-button'; button.textContent=label;
+    button.addEventListener('click',()=>transl(source,target,lang,button)); return button;
+  };
+  const attachEditButtons=()=>{
+    document.querySelectorAll('.admin-form').forEach(form=>{
+      const pairs=[
+        ['.edit-excerpt-ua','.edit-excerpt-en','UK','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ'],
+        ['.edit-excerpt-en','.edit-excerpt-ua','EN','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ'],
+        ['.edit-caption-ua','.edit-caption-en','UK','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ'],
+        ['.edit-caption-en','.edit-caption-ua','EN','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ']
+      ];
+      pairs.forEach(([sourceSel,targetSel,lang,label])=>{
+        const source=form.querySelector(sourceSel),target=form.querySelector(targetSel);
+        if(!source||!target||source.dataset.translationAction==='1') return;
+        const button=makeButton(label,source,target,lang);
+        source.insertAdjacentElement('afterend',button); source.dataset.translationAction='1';
+      });
+      const titleUA=form.querySelector('.edit-title-ua'),titleEN=form.querySelector('.edit-title-en');
+      if(titleUA&&titleEN&&!titleUA.dataset.translationAction){
+        const button=makeButton('ЗАПРОПОНУВАТИ УКРАЇНСЬКУ',titleEN,titleUA,'UK');
+        titleUA.insertAdjacentElement('afterend',button);titleUA.dataset.translationAction='1';
+      }
     });
-    source.insertAdjacentElement('afterend',button);source.dataset.translationButton='1';const refresh=()=>{button.hidden=!(source.value||'').trim();};source.addEventListener('input',refresh);refresh();
   };
-  const addEditorButton=(sourceNode,targetNode,targetLang)=>{
-    if(!sourceNode||!targetNode||!sourceNode._publicationQuill||!targetNode._publicationQuill||sourceNode.dataset.translationButton)return;
-    const button=document.createElement('button');button.type='button';button.className='translation-mini-button';button.textContent=targetLang==='EN'?'↗ UA → EN':'↙ EN → UA';button.hidden=!sourceNode._publicationQuill?.getText().trim();
-    button.addEventListener('click',async()=>{const quill=sourceNode._publicationQuill;const targetQuill=targetNode._publicationQuill;if(!quill||!targetQuill)return;const value=quill.root.innerHTML;if(!quill.getText().trim()){alert('Спочатку заповніть текст для перекладу.');return;}button.disabled=true;const old=button.textContent;button.textContent='…';try{const db=window.PublicationDB;const {data,error}=await db.functions.invoke('rapid-function',{body:{fields:{value},sourceLang:targetLang==='EN'?'UK':'EN',targetLang:targetLang==='EN'?'EN-US':'UK'}});if(error)throw error;const translated=data?.translations?.value??data?.value;if(typeof translated!=='string')throw new Error('Translation missing');targetQuill.clipboard.dangerouslyPasteHTML(translated);}catch(error){console.error(error);alert('Не вдалося запропонувати переклад тексту.');}finally{button.disabled=false;button.textContent=old;}});
-    sourceNode.insertAdjacentElement('afterend',button);sourceNode.dataset.translationButton='1';
+  const attachCreateButtons=()=>{
+    document.querySelectorAll('[data-translate-source]').forEach(button=>{
+      if(button.dataset.translationBound==='1')return;
+      const source=document.getElementById(button.dataset.translateSource),target=document.getElementById(button.dataset.translateTarget);
+      if(!source||!target)return;
+      button.addEventListener('click',()=>transl(source,target,button.dataset.translateLang,button));
+      button.dataset.translationBound='1';
+    });
+    const reverse=document.getElementById('suggestTitleUAButton');
+    const titleEN=document.getElementById('titleEN'),titleUA=document.getElementById('titleUA');
+    if(reverse&&titleEN&&titleUA&&!reverse.dataset.translationBound){
+      reverse.addEventListener('click',()=>transl(titleEN,titleUA,'UK',reverse));reverse.dataset.translationBound='1';
+    }
   };
-  const addEditors=()=>{
-    const ua=document.getElementById('publicationEditorUA'),en=document.getElementById('publicationEditorEN');
-    if(ua&&en){ua._publicationQuill=window.PublicationQuillUA;en._publicationQuill=window.PublicationQuillEN;addEditorButton(ua,en,'EN');addEditorButton(en,ua,'UK');}
-    document.querySelectorAll('.edit-content-ua').forEach(uaNode=>{const enNode=uaNode.parentElement?.parentElement?.querySelector('.edit-content-en')||document.querySelector('.edit-content-en');addEditorButton(uaNode,enNode,'EN');});
-    document.querySelectorAll('.edit-content-en').forEach(enNode=>{const uaNode=enNode.parentElement?.parentElement?.querySelector('.edit-content-ua')||document.querySelector('.edit-content-ua');addEditorButton(enNode,uaNode,'UK');});
+  const init=()=>{
+    attachCreateButtons();attachEditButtons();
+    const observer=new MutationObserver(()=>{attachCreateButtons();attachEditButtons();});
+    observer.observe(document.body,{childList:true,subtree:true});
   };
-  const addButtons=()=>{pairs.forEach(([uaId,enId,uaClass,enClass,label])=>{
-    const ua=document.querySelector(uaId),en=document.querySelector(enId);addPair(ua,en,'EN',label);addPair(en,ua,'UK',label);
-    document.querySelectorAll(uaClass).forEach((u)=>{const wrap=u.closest('.admin-item-section')||u.parentElement;const e=wrap?.querySelector(enClass)||document.querySelector(enClass);addPair(u,e,'EN',label);});
-    document.querySelectorAll(enClass).forEach((e)=>{const wrap=e.closest('.admin-item-section')||e.parentElement;const u=wrap?.querySelector(uaClass)||document.querySelector(uaClass);addPair(e,u,'UK',label);});
-  });addEditors();};
-  document.addEventListener('DOMContentLoaded',()=>{addButtons();new MutationObserver(addButtons).observe(document.body,{childList:true,subtree:true});});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
 </body>
 
 </html>

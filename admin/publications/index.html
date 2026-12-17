@@ -159,7 +159,7 @@
         <div class="admin-form-group">
 
             <label for="titleUA">
-                Назва UA *
+                Назва українською *
             </label>
 
             <input
@@ -176,7 +176,7 @@
         <div class="admin-form-group">
 
             <label for="titleEN">
-                Назва EN *
+                Назва англійською *
             </label>
 
             <input
@@ -227,7 +227,7 @@
         <div class="admin-form-group">
 
             <label for="publicationNameUA">
-                Назва видання UA *
+                Назва видання українською *
             </label>
 
             <input
@@ -235,6 +235,7 @@
                 id="publicationNameUA"
                 required
             >
+            <button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="publicationNameEN" data-translate-target="publicationNameUA" data-translate-lang="UK">ЗАПРОПОНУВАТИ УКРАЇНСЬКУ</button>
 
         </div>
 
@@ -242,7 +243,7 @@
         <div class="admin-form-group">
 
             <label for="publicationNameEN">
-                Назва видання EN *
+                Назва видання англійською *
             </label>
 
             <input
@@ -250,6 +251,7 @@
                 id="publicationNameEN"
                 required
             >
+            <button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="publicationNameUA" data-translate-target="publicationNameEN" data-translate-lang="EN">ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ</button>
 
         </div>
 
@@ -303,7 +305,7 @@
         <div class="admin-form-group">
 
             <label for="excerptUA">
-                Опис UA
+                Опис українською
             </label>
 
             <textarea
@@ -320,7 +322,7 @@
         <div class="admin-form-group">
 
             <label for="excerptEN">
-                Опис EN
+                Опис англійською
             </label>
 
             <textarea
@@ -471,7 +473,7 @@
         <div class="admin-form-group">
 
             <label for="captionUA">
-                Підпис UA
+                Підпис зображення українською
             </label>
 
             <input
@@ -487,7 +489,7 @@
         <div class="admin-form-group">
 
             <label for="captionEN">
-                Підпис EN
+                Підпис зображення англійською
             </label>
 
             <input
@@ -4649,7 +4651,9 @@ loadPublications();
         ['.edit-excerpt-ua','.edit-excerpt-en','UK','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ'],
         ['.edit-excerpt-en','.edit-excerpt-ua','EN','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ'],
         ['.edit-caption-ua','.edit-caption-en','UK','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ'],
-        ['.edit-caption-en','.edit-caption-ua','EN','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ']
+        ['.edit-caption-en','.edit-caption-ua','EN','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ'],
+        ['.edit-publication-name-ua','.edit-publication-name-en','UK','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ'],
+        ['.edit-publication-name-en','.edit-publication-name-ua','EN','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ']
       ];
       pairs.forEach(([sourceSel,targetSel,lang,label])=>{
         const source=form.querySelector(sourceSel),target=form.querySelector(targetSel);

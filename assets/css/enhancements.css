@@ -472,3 +472,23 @@ body:has(.admin-nav) .admin-header-actions .admin-logout-link {
     font-size: 10px !important;
   }
 }
+
+/* Larger, easier-to-see global admin header actions: Site and Logout only. */
+body:has(.admin-nav) .admin-header-actions .admin-site-link,
+body:has(.admin-nav) .admin-header-actions .admin-logout-link {
+  min-height: 42px !important;
+  padding: 11px 20px !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  letter-spacing: .045em !important;
+  border-radius: 7px !important;
+}
+@media (max-width: 620px) {
+  body:has(.admin-nav) .admin-header-actions .admin-site-link,
+  body:has(.admin-nav) .admin-header-actions .admin-logout-link {
+    min-height: 38px !important;
+    padding: 9px 15px !important;
+    font-size: 12px !important;
+  }
+}
+

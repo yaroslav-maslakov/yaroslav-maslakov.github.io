@@ -1355,6 +1355,11 @@ editButton.addEventListener("click", function() {
             titleElement.textContent = newTitle;
         }
 
+        const categoryElement = card.querySelector(".certificate-category");
+        if (categoryElement) {
+            categoryElement.textContent = categoryInput.value === "participation" ? "Сертифікати підтвердження участі" : "Освітні сертифікати";
+        }
+
         const paragraphs = card.querySelectorAll("p");
 
         if (paragraphs.length > 0) {

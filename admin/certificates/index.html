@@ -36,7 +36,7 @@
     МЕНЮ
 </button>
             
-            <div class="admin-header-actions"><div class="language"><a class="admin-site-link" href="/uk/">САЙТ</a></div><button type="button" class="admin-logout-link" data-logout>ВИЙТИ</button></div>v>
+            <div class="admin-header-actions"><div class="language"><a class="admin-site-link" href="/uk/">САЙТ</a></div><button type="button" class="admin-logout-link" data-logout>ВИЙТИ</button></div>
 
 
         </div>
@@ -669,10 +669,7 @@ const certificateFormContainer =
         );
 
 
-    const logoutButton =
-        document.getElementById(
-            "logoutButton"
-        );
+    const logoutButton = document.querySelector("[data-logout]");
 
     const exportXlsxButton =
     document.getElementById(
@@ -2229,19 +2226,12 @@ clearFormButton.addEventListener(
      * =========================
      */
 
-    logoutButton.addEventListener(
-        "click",
-        async function() {
-
-
+    if (logoutButton) {
+        logoutButton.addEventListener("click", async function() {
             await client.auth.signOut();
-
-
-            window.location.href =
-                "../index.html";
-
-        }
-    );
+            window.location.href = "/admin/login.html";
+        });
+    }
 
    /*
  * =========================
@@ -2431,12 +2421,12 @@ filtersToggle.addEventListener(
         if (isOpen) {
 
             filtersPanel.style.display = "none";
-            filtersArrow.textContent = "＋";
+            filtersToggle.textContent = "ФІЛЬТРИ";
 
         } else {
 
             filtersPanel.style.display = "block";
-            filtersArrow.textContent = "−";
+            filtersToggle.textContent = "ЗАКРИТИ ФІЛЬТРИ";
 
         }
 

@@ -123,8 +123,8 @@
                     <div class="admin-form-group">
     <label for="certificate_type">Тип сертифіката</label>
     <select id="certificate_type" required>
-        <option value="education">Освіта та професійний розвиток</option>
-        <option value="participation">Підтвердження участі</option>
+        <option value="education">Освітні сертифікати</option>
+        <option value="participation">Сертифікати підтвердження участі</option>
     </select>
 </div>
 
@@ -1122,6 +1122,11 @@ editButton.addEventListener("click", function() {
     const inlineEditForm = document.createElement("div");
     inlineEditForm.className = "inline-edit-form";
 
+    const categoryInput = document.createElement("select");
+    categoryInput.className = "inline-edit-input";
+    categoryInput.innerHTML = '<option value="education">Освітні сертифікати</option><option value="participation">Сертифікати підтвердження участі</option>';
+    categoryInput.value = certificate.certificate_type || "education";
+
     const titleInput = document.createElement("input");
     titleInput.type = "text";
     titleInput.value = certificate.title || "";
@@ -1306,7 +1311,7 @@ editButton.addEventListener("click", function() {
             .from("certificates")
             .update({
                 title: newTitle,
-                certificate_type: certificate.certificate_type || "education",
+                certificate_type: categoryInput.value,
                 organization: newOrganization,
                 certificate_date: newDate,
                 hours: newHours,
@@ -1329,6 +1334,7 @@ editButton.addEventListener("click", function() {
         }
 
         certificate.title = newTitle;
+        certificate.certificate_type = categoryInput.value;
         certificate.organization = newOrganization;
         certificate.certificate_date = newDate;
         certificate.hours = newHours;
@@ -1393,6 +1399,7 @@ editButton.addEventListener("click", function() {
     inlineButtons.appendChild(saveInlineButton);
     inlineButtons.appendChild(cancelButton);
 
+    inlineEditForm.appendChild(categoryInput);
     inlineEditForm.appendChild(titleInput);
     inlineEditForm.appendChild(organizationInput);
     inlineEditForm.appendChild(dateInput);
@@ -1488,6 +1495,11 @@ inlineEditForm.appendChild(translateButton);
             await loadCertificates();
         });
 
+        const category = document.createElement("p");
+        category.className = "certificate-category";
+        category.textContent = certificate.certificate_type === "participation" ? "Сертифікати підтвердження участі" : "Освітні сертифікати";
+
+        item.appendChild(category);
         item.appendChild(title);
         item.appendChild(organization);
         item.appendChild(date);

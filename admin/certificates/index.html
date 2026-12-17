@@ -1370,6 +1370,7 @@ editButton.addEventListener("click", function() {
 
         inlineEditForm.remove();
         card.classList.remove("editing");
+        if (cardActions) cardActions.hidden = false;
 
         const titleElement = card.querySelector("h3");
 

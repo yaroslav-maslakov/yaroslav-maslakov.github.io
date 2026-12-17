@@ -3108,7 +3108,7 @@ function renderPublications() {
                 async function() {
 
                     const confirmed =
-                        confirm(
+                        await AdminUI.confirm(
                             "Ви впевнені, що хочете видалити цю публікацію?"
                         );
 

@@ -1463,7 +1463,7 @@ editButton.addEventListener("click", function() {
                 button.textContent = oldText;
             }
         });
-        target.insertAdjacentElement("afterend", button);
+        target._translationButton = button;
     };
     addInlineTranslation(titleInput, titleEnInput, "ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ", true);
     addInlineTranslation(titleEnInput, titleInput, "ЗАПРОПОНУВАТИ УКРАЇНСЬКУ", false);
@@ -1475,6 +1475,9 @@ editButton.addEventListener("click", function() {
     inlineEditForm.appendChild(titleEnInput);
     inlineEditForm.appendChild(organizationEnInput);
     inlineEditForm.appendChild(descriptionEnInput);
+    [titleEnInput, titleInput, organizationEnInput, organizationInput, descriptionEnInput, descriptionInput].forEach(field => {
+        if (field._translationButton) field.after(field._translationButton);
+    });
     inlineEditForm.appendChild(fileInput);
     inlineEditForm.appendChild(fileInfo);
     inlineEditForm.appendChild(publishLabel);

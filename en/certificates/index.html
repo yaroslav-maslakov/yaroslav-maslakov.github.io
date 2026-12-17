@@ -45,8 +45,8 @@
 
             <h2>Certificates</h2>
             <div class="certificate-tabs" role="tablist" aria-label="Certificates">
-                <button class="certificate-tab" type="button" data-type="participation" onclick="filterCertificates('participation')">Certificates of Participation</button>
-                <button class="certificate-tab active" type="button" data-type="education" onclick="filterCertificates('education')">Educational Certificates</button>
+                <button class="certificate-tab active" type="button" data-type="participation" onclick="filterCertificates('participation')">Certificates of Participation</button>
+                <button class="certificate-tab" type="button" data-type="education" onclick="filterCertificates('education')">Educational Certificates</button>
             </div>
             
 
@@ -76,7 +76,7 @@
 
     const allowedCertificateTypes = ["participation", "education"];
     const initialCertificateType = new URLSearchParams(window.location.search).get("category");
-    let activeCertificateType = allowedCertificateTypes.includes(initialCertificateType) ? initialCertificateType : "education";
+    let activeCertificateType = allowedCertificateTypes.includes(initialCertificateType) ? initialCertificateType : "participation";
 
     function updateCertificateTabs() {
         document.querySelectorAll(".certificate-tab").forEach(el => el.classList.toggle("active", el.dataset.type === activeCertificateType));

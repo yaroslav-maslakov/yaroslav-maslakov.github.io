@@ -2206,6 +2206,8 @@ if (savePublicationButton) {
 
 
                 clearPublicationForm();
+                publicationForm.style.display = "none";
+                createPublicationButton.style.display = "block";
 
                 await loadPublications();
 

@@ -17,6 +17,9 @@
       const dialog = ensureDialog();
       dialog.querySelector('.admin-message-dialog__title').textContent = 'Повідомлення';
       dialog.querySelector('.admin-message-dialog__body').textContent = String(message ?? '');
+      const actions = dialog.querySelector('.admin-message-dialog__actions');
+      actions.innerHTML = '<button type="button" class="admin-button admin-button-primary">ЗРОЗУМІЛО</button>';
+      actions.querySelector('button').addEventListener('click', () => dialog.close());
       if (!dialog.open) dialog.showModal();
     } catch (error) { nativeAlert(message); }
   };

@@ -369,11 +369,11 @@ body:has(.admin-nav) header .menu-toggle { display: none; }
 .admin-message-dialog__title { margin: 0 0 10px; color: #4A1725; font: 700 21px Georgia,serif; }
 .admin-message-dialog__body { color: #514640; font-size: 14px; line-height: 1.65; white-space: pre-wrap; }
 .admin-message-dialog__actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; margin-top:24px; }
-.admin-field-invalid, input:required:invalid, select:required:invalid, textarea:required:invalid {
+.admin-field-invalid {
   border-color: #B43B45 !important;
   box-shadow: 0 0 0 2px rgba(180,59,69,.12) !important;
 }
-.admin-field-invalid:focus, input:required:invalid:focus, select:required:invalid:focus, textarea:required:invalid:focus {
+.admin-field-invalid:focus {
   outline: 2px solid rgba(180,59,69,.24);
 }
 .certificate-language-pair { margin: 0 0 8px; }

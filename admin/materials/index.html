@@ -56,7 +56,7 @@ function render(){
   const item=document.createElement('article');item.className='admin-item';
   const category=document.createElement('div');category.className='admin-item-category';category.textContent=(r.__source==='articles'?'Стаття':'Дослідження')+(r.category?' · '+r.category:'');
   const title=document.createElement('h4');title.textContent=r.title_ua||r.title_en||'Без назви';title.style.cursor='pointer';title.dataset.expand=`${r.__source}:${r.id}`;
-  const details=document.createElement('div');details.id=`details-${r.__source}-${r.id}`;details.style.display='none';
+  const details=document.createElement('div');details.id=`details-${r.__source}-${r.id}`;details.hidden=true;
   const main=document.createElement('div');main.className='admin-item-section';main.innerHTML=`
    <h5>Основна інформація</h5>
    <p><strong>Назва українською:</strong> ${esc(r.title_ua||'—')}</p>
@@ -92,7 +92,6 @@ function render(){
   const actions=document.createElement('div');actions.className='admin-item-actions';
   actions.innerHTML=`<button type="button" class="admin-button" data-edit="${r.__source}:${r.id}">РЕДАГУВАТИ</button><button type="button" class="admin-button admin-button-danger" data-delete="${r.__source}:${r.id}">ВИДАЛИТИ</button>`;
   details.appendChild(actions);
-  title.addEventListener('click',()=>{details.style.display=details.style.display==='block'?'none':'block';});
   item.append(category,title,details);
   const quick=document.createElement('label');quick.className='publication-quick-status admin-switch';
   quick.innerHTML=`<input type="checkbox" data-status="${r.__source}:${r.id}" ${r.status==='published'?'checked':''} aria-label="Статус матеріалу"><span class="admin-switch-track"></span><span>${r.status==='published'?'Опубліковано':'Чернетка'}</span>`;

@@ -26,7 +26,7 @@
             </div>
 
 
-           <nav class="admin-nav"><a href="/admin/index.html">Головна</a><a href="/admin/materials/index.html">Авторські матеріали</a><a href="/admin/publications/index.html">Наукові публікації</a><a href="/admin/certificates/index.html">Сертифікати</a><a href="/admin/statistics/index.html">Статистика матеріалів</a><a href="/admin/analytics/index.html">Аналітика відвідувачів</a></nav>
+           <nav class="admin-nav"><a href="/admin/index.html">Головна</a><a href="/admin/materials/index.html">Авторські матеріали</a><a href="/admin/publications/index.html">Наукові публікації</a><a href="/admin/certificates/index.html" class="active">Сертифікати</a><a href="/admin/statistics/index.html">Статистика матеріалів</a><a href="/admin/analytics/index.html">Аналітика відвідувачів</a></nav>
 
 <button
     class="menu-toggle"
@@ -2477,6 +2477,32 @@ filtersToggle.addEventListener(
 
 
 <script src="/assets/js/admin-common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const button = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("header .admin-nav");
+    if (!button || !menu) return;
+    function setMenu(open) {
+        menu.classList.toggle("menu-open", open);
+        button.textContent = open ? "ЗАКРИТИ" : "МЕНЮ";
+        button.setAttribute("aria-expanded", String(open));
+        button.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+    }
+    button.addEventListener("click", function () {
+        setMenu(!menu.classList.contains("menu-open"));
+    });
+    document.addEventListener("click", function (event) {
+        if (!menu.contains(event.target) && !button.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setMenu(false);
+    });
+    menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 1050) setMenu(false);
+    });
+});
+</script>
 </body>
 
 </html>

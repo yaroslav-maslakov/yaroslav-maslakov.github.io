@@ -46,7 +46,61 @@
 async function uploadIntoEditor(quill){const input=document.createElement('input');input.type='file';input.accept='image/jpeg,image/png,image/webp,image/gif';input.onchange=async()=>{let file=input.files?.[0];if(!file)return;if(file.size>20*1024*1024){alert('Вихідне зображення має бути не більше 20 МБ.');return;}file=await optimizeImage(file);const bucket=$('source').value==='articles'?'article-images':'research-images';const path=`editor/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'-')}`;const up=await db.storage.from(bucket).upload(path,file,{upsert:false});if(up.error){alert('Не вдалося завантажити зображення: '+up.error.message);return;}const url=db.storage.from(bucket).getPublicUrl(path).data.publicUrl;const range=quill.getSelection(true)||{index:quill.getLength()};quill.insertEmbed(range.index,'image',url);quill.setSelection(range.index+1);dirty=true;};input.click();} [ua,en].forEach(q=>q.getModule('toolbar').addHandler('image',()=>uploadIntoEditor(q)));
 function fillCategories(select,source){select.innerHTML=categoryOptions[source].map(c=>`<option value="${c.replace(/"/g,'&quot;')}">${c}</option>`).join('');}function fillAllCategories(){const vals=[...new Set([...categoryOptions.articles,...categoryOptions.research])];$('filterCategory').innerHTML='<option value="">Усі категорії</option>'+vals.map(c=>`<option value="${c.replace(/"/g,'&quot;')}">${c}</option>`).join('');}fillAllCategories();$('source').onchange=()=>fillCategories($('category'),$('source').value);fillCategories($('category'),'articles');let activeFilters={};
 async function load(){ $('listStatus').textContent='Завантаження…';const res=await Promise.all(['articles','research'].map(async source=>{const r=await db.from(source).select('*').order(source==='articles'?'publication_date':'research_date',{ascending:false});return {source,...r};}));records=res.flatMap(r=>r.error?[]:(r.data||[]).map(x=>({...x,__source:r.source,__date:x[r.source==='articles'?'publication_date':'research_date']})));render();}
-function render(){const f=activeFilters;const list=records.filter(r=>(!f.source||r.__source===f.source)&&(!f.category||r.category===f.category)&&(!f.status||r.status===f.status)&&(!f.from||r.__date>=f.from)&&(!f.to||r.__date<=f.to)&&(!f.titleUA||String(r.title_ua||'').toLocaleLowerCase().includes(f.titleUA))&&(!f.titleEN||String(r.title_en||'').toLocaleLowerCase().includes(f.titleEN)));$('listStatus').textContent=`Знайдено: ${list.length}`;$('materialsRows').innerHTML=list.map(r=>`<article class="material-admin-card"><div class="material-admin-card-top"><button type="button" class="material-admin-heading" data-expand="${r.__source}:${r.id}"><span><strong>${esc(r.title_ua||r.title_en||'Без назви')}</strong><small>${esc(r.__source==='articles'?'Стаття':'Дослідження')} · ${esc(r.category)} · ${esc(r.__date||'')}</small></span></button><label class="admin-switch publication-quick-status"><input type="checkbox" data-status="${r.__source}:${r.id}" ${r.status==='published'?'checked':''} aria-label="Статус матеріалу"><span class="admin-switch-track"></span><span>${r.status==='published'?'Опубліковано':'Чернетка'}</span></label></div><div class="material-admin-details" id="details-${r.__source}-${r.id}" hidden><p><strong>Назва EN:</strong> ${esc(r.title_en||'—')}</p><p><strong>Slug:</strong> ${esc(r.slug||'—')}</p><div class="material-admin-actions"><span class="spacer-inline"></span><button class="admin-button" data-edit="${r.__source}:${r.id}">Редагувати</button><button class="admin-button danger" data-delete="${r.__source}:${r.id}">Видалити</button></div></div></article>`).join('')||'<p>Матеріалів за цими параметрами не знайдено.</p>';}
+function render(){
+ const f=activeFilters;
+ const list=records.filter(r=>(!f.source||r.__source===f.source)&&(!f.category||r.category===f.category)&&(!f.status||r.status===f.status)&&(!f.from||r.__date>=f.from)&&(!f.to||r.__date<=f.to)&&(!f.titleUA||String(r.title_ua||'').toLocaleLowerCase().includes(f.titleUA))&&(!f.titleEN||String(r.title_en||'').toLocaleLowerCase().includes(f.titleEN)));
+ $('listStatus').textContent=`Знайдено: ${list.length}`;
+ if(!list.length){$('materialsRows').innerHTML='<p>Матеріалів за цими параметрами не знайдено.</p>';return;}
+ $('materialsRows').innerHTML='';
+ list.forEach(r=>{
+  const item=document.createElement('article');item.className='admin-item';
+  const category=document.createElement('div');category.className='admin-item-category';category.textContent=(r.__source==='articles'?'Стаття':'Дослідження')+(r.category?' · '+r.category:'');
+  const title=document.createElement('h4');title.textContent=r.title_ua||r.title_en||'Без назви';title.style.cursor='pointer';title.dataset.expand=`${r.__source}:${r.id}`;
+  const details=document.createElement('div');details.id=`details-${r.__source}-${r.id}`;details.style.display='none';
+  const main=document.createElement('div');main.className='admin-item-section';main.innerHTML=`
+   <h5>Основна інформація</h5>
+   <p><strong>Назва українською:</strong> ${esc(r.title_ua||'—')}</p>
+   <p><strong>Назва англійською:</strong> ${esc(r.title_en||'—')}</p>
+   <p><strong>Тип матеріалу:</strong> ${esc(r.__source==='articles'?'Стаття':'Дослідження')}</p>
+   <p><strong>Категорія:</strong> ${esc(r.category||'—')}</p>
+   <p><strong>Дата публікації:</strong> ${esc(r.__date||'—')}</p>
+   <p><strong>Статус:</strong> ${r.status==='published'?'Опубліковано':'Чернетка'}</p>`;
+  details.appendChild(main);
+  const excerpts=document.createElement('div');excerpts.className='admin-item-section';excerpts.innerHTML=`
+   <h5>Короткий опис</h5>
+   <p><strong>Опис українською:</strong></p><div class="admin-article-text">${esc(r.excerpt_ua||'—')}</div>
+   <p><strong>Опис англійською:</strong></p><div class="admin-article-text">${esc(r.excerpt_en||'—')}</div>`;
+  details.appendChild(excerpts);
+  const texts=document.createElement('div');texts.className='admin-item-section';texts.innerHTML=`
+   <h5>Основний текст українською</h5><div class="admin-article-content">${r.content_ua||''}</div>
+   <h5>Основний текст англійською</h5><div class="admin-content">${r.content_en||''}</div>`;
+  details.appendChild(texts);
+  const images=document.createElement('div');images.className='admin-item-section';
+  const imageMarkup=r.main_image?`<p><strong>Головне зображення:</strong></p><img src="${esc(r.main_image)}" alt="${esc(r.caption_ua||r.title_ua||'')}" class="admin-image">`:'<p><strong>Головне зображення:</strong> не завантажено</p>';
+  images.innerHTML=`<h5>Зображення</h5>${imageMarkup}
+   <p><strong>Підпис зображення українською:</strong> ${esc(r.caption_ua||'—')}</p>
+   <p><strong>Підпис зображення англійською:</strong> ${esc(r.caption_en||'—')}</p>`;
+  details.appendChild(images);
+  const extra=document.createElement('div');extra.className='admin-item-section';extra.innerHTML=`
+   <h5>Додаткові дані</h5><p><strong>Slug:</strong> ${esc(r.slug||'—')}</p>`;
+  details.appendChild(extra);
+  const system=document.createElement('div');system.className='admin-system-info';system.innerHTML=`
+   <p><strong>ID:</strong> ${esc(r.id)}</p>
+   <p><strong>Створено:</strong> ${formatMaterialDateTime(r.created_at)}</p>
+   <p><strong>Оновлено:</strong> ${formatMaterialDateTime(r.updated_at)}</p>`;
+  details.appendChild(system);
+  const actions=document.createElement('div');actions.className='admin-item-actions';
+  actions.innerHTML=`<button type="button" class="admin-button" data-edit="${r.__source}:${r.id}">РЕДАГУВАТИ</button><button type="button" class="admin-button admin-button-danger" data-delete="${r.__source}:${r.id}">ВИДАЛИТИ</button>`;
+  details.appendChild(actions);
+  title.addEventListener('click',()=>{details.style.display=details.style.display==='block'?'none':'block';});
+  item.append(category,title,details);
+  const quick=document.createElement('label');quick.className='publication-quick-status admin-switch';
+  quick.innerHTML=`<input type="checkbox" data-status="${r.__source}:${r.id}" ${r.status==='published'?'checked':''} aria-label="Статус матеріалу"><span class="admin-switch-track"></span><span>${r.status==='published'?'Опубліковано':'Чернетка'}</span>`;
+  quick.addEventListener('click',event=>event.stopPropagation());
+  item.appendChild(quick);$('materialsRows').appendChild(item);
+ });
+}
+function formatMaterialDateTime(value){if(!value)return '—';const date=new Date(value);return Number.isNaN(date.getTime())?esc(value):date.toLocaleString('uk-UA');}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}$('togglePublicationFilters').addEventListener('click',()=>{const panel=$('publicationFiltersPanel');const open=panel.style.display==='block';panel.style.display=open?'none':'block';panel.setAttribute('aria-hidden',String(open));$('togglePublicationFilters').setAttribute('aria-expanded',String(!open));});
 $('applyMaterialFilters').addEventListener('click',()=>{activeFilters={titleUA:$('filterTitleUA').value.trim().toLocaleLowerCase(),titleEN:$('filterTitleEN').value.trim().toLocaleLowerCase(),source:$('filterSource').value,category:$('filterCategory').value,status:$('filterStatus').value,from:$('filterFrom').value,to:$('filterTo').value};render();});$('resetMaterialFilters').addEventListener('click',()=>{['filterTitleUA','filterTitleEN','filterSource','filterCategory','filterStatus','filterFrom','filterTo'].forEach(id=>$(id).value='');activeFilters={};render();});
 function openForm(r=null){editing=r;document.querySelectorAll('.material-admin-actions').forEach(el=>el.hidden=false);if(r){const actionBar=document.getElementById('details-'+r.__source+'-'+r.id)?.querySelector('.material-admin-actions');if(actionBar)actionBar.hidden=true;}$('materialForm').reset();$('recordId').value=r?.id||'';$('source').disabled=!!r;$('source').value=r?.__source||'articles';fillCategories($('category'),$('source').value);$('category').value=r?.category||categoryOptions[$('source').value][0];$('status').value=r?.status||'draft';$('materialDate').value=r?.__date||new Date().toISOString().slice(0,10);$('slug').value=r?.slug||'';$('titleUa').value=r?.title_ua||'';$('titleEn').value=r?.title_en||'';$('excerptUa').value=r?.excerpt_ua||'';$('excerptEn').value=r?.excerpt_en||'';$('captionUa').value=r?.caption_ua||'';$('captionEn').value=r?.caption_en||'';$('mainImage').value=r?.main_image||'';ua.setText('');en.setText('');if(r?.content_ua)ua.clipboard.dangerouslyPasteHTML(r.content_ua);if(r?.content_en)en.clipboard.dangerouslyPasteHTML(r.content_en);$('formTitle').textContent=r?'Редагування матеріалу':'Новий матеріал';$('formStatus').textContent='';$('publicationForm').style.display='block';$('publicationForm').setAttribute('aria-hidden','false');$('createPublicationButton').style.display='none';$('publicationForm').scrollIntoView({behavior:'smooth',block:'start'});dirty=false;}

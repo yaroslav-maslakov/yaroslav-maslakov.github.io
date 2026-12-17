@@ -40,7 +40,7 @@
     const collection = item.source === 'publications' ? (isEN ? item.publication_name_en : item.publication_name_ua) : '';
     const materialType = item.source === 'publications' ? (item.publication_type === 'academic' ? t('Академічна публікація','Academic publication') : t('Медійна публікація','Media publication')) : item.category;
     if(compact) return `<a class="page-card material-card latest-material-card no-image" href="${detailURL(item,detailSection)}"><div class="page-card-copy"><div class="page-card-type">${escapeHTML(materialType||'')}</div><h2>${escapeHTML(item.title)}</h2>${collection?`<p class="latest-collection">${escapeHTML(collection)}</p>`:''}</div></a>`;
-    return `<a class="page-card material-card${item.image?'':' no-image'}" href="${detailURL(item)}">${img}<div class="page-card-copy"><div class="page-card-type">${escapeHTML(item.category)}</div><h2>${escapeHTML(item.title)}</h2>${item.excerpt?`<p class="page-card-excerpt">${escapeHTML(item.excerpt)}</p>`:''}<span class="material-date">${escapeHTML(date)}</span></div></a>`;
+    return `<a class="page-card material-card${item.image?'':' no-image'}" href="${detailURL(item,detailSection)}">${img}<div class="page-card-copy"><div class="page-card-type">${escapeHTML(item.category)}</div><h2>${escapeHTML(item.title)}</h2>${item.excerpt?`<p class="page-card-excerpt">${escapeHTML(item.excerpt)}</p>`:''}<span class="material-date">${escapeHTML(date)}</span></div></a>`;
   }
   function renderList(node, items, emptyText, compact=false, detailSection='') {
     if(!node) return;

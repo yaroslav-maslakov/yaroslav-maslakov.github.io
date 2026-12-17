@@ -498,6 +498,15 @@
 
     </div>
 
+    <div class="admin-filter-group">
+        <label for="filterCategory">Категорія сертифіката</label>
+        <select id="filterCategory">
+            <option value="">Усі категорії</option>
+            <option value="education">Освітні сертифікати</option>
+            <option value="participation">Сертифікати підтвердження участі</option>
+        </select>
+    </div>
+
 
     <div class="admin-filter-group">
 
@@ -752,6 +761,9 @@ const filterPublished =
         "filterPublished"
     );
 
+const filterCategory =
+    document.getElementById("filterCategory");
+
 
 const filterHours =
     document.getElementById(
@@ -946,6 +958,13 @@ const searchOrganizationEn =
                 return false;
             }
 
+
+            if (
+                filterCategory.value &&
+                (certificate.certificate_type || "education") !== filterCategory.value
+            ) {
+                return false;
+            }
 
             if (
                 filterPublished.value ===
@@ -1510,7 +1529,6 @@ inlineEditForm.appendChild(translateButton);
         item.appendChild(organization);
         item.appendChild(date);
         item.appendChild(details);
-        item.appendChild(status);
         item.appendChild(publishLabel);
 
         const buttons = document.createElement("div");
@@ -2304,6 +2322,7 @@ clearFiltersButton.addEventListener(
         filterDateFrom.value = "";
         filterDateTo.value = "";
         filterPublished.value = "";
+        filterCategory.value = "";
         filterHours.value = "";
         filterEcts.value = "";
 

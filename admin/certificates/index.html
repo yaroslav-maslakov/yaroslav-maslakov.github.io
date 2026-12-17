@@ -1618,7 +1618,10 @@ renderCertificates(
     function startEditing(
         certificate
     ) {
-
+        document.querySelectorAll(".admin-form-buttons").forEach(el => el.hidden = false);
+        const activeCard = document.querySelector('.certificate-card[data-certificate-id="' + certificate.id + '"]');
+        const activeActions = activeCard?.querySelector(".admin-form-buttons");
+        if (activeActions) activeActions.hidden = true;
 
         editingCertificateId =
             certificate.id;
@@ -2216,7 +2219,7 @@ clearFormButton.addEventListener(
 
 
     function clearForm() {
-
+        document.querySelectorAll(".admin-form-buttons").forEach(el => el.hidden = false);
 
         certificateForm.reset();
         certificateTypeInput.value = "education";

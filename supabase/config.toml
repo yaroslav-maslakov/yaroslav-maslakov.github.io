@@ -1,0 +1,8 @@
+[functions.rapid-function]
+verify_jwt = true
+
+[functions.super-action]
+verify_jwt = true
+
+[functions.ga4-analytics]
+verify_jwt = true

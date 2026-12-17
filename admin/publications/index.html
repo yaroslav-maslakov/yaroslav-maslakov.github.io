@@ -43,7 +43,7 @@
 
     </style>
 
-</head>
+<link rel="stylesheet" href="/assets/css/enhancements.css"></head>
 
 
 <body>
@@ -59,32 +59,7 @@
         </div>
 
 
-        <nav>
-
-            <a href="/admin/index.html">
-                Головна
-            </a>
-
-            <a href="/admin/articles/index.html">
-                Статті
-            </a>
-
-            <a href="/admin/research/index.html">
-                Дослідження
-            </a>
-
-            <a
-                href="/admin/publications/index.html"
-                class="active"
-            >
-                Публікації
-            </a>
-
-            <a href="/admin/certificates/index.html">
-                Сертифікати
-            </a>
-
-        </nav>
+        <nav class="admin-nav"><a href="/admin/index.html">Головна</a><a href="/admin/materials/index.html">Авторські матеріали</a><a href="/admin/publications/index.html" class="active">Наукові публікації</a><a href="/admin/certificates/index.html">Сертифікати</a><a href="/admin/statistics/index.html">Статистика матеріалів</a><a href="/admin/analytics/index.html">Аналітика відвідувачів</a></nav>
 
 
         <button
@@ -96,26 +71,7 @@
         </button>
 
 
-        <div class="admin-header-actions">
-
-            <div class="language">
-
-                <a href="../../uk/index.html">
-                    САЙТ
-                </a>
-
-            </div>
-
-
-            <button
-                type="button"
-                id="logoutButton"
-                class="admin-header-logout"
-            >
-                ВИЙТИ
-            </button>
-
-        </div>
+        <div class="admin-header-actions"><a href="/uk/" class="admin-site-link">САЙТ</a><button type="button" class="admin-logout-link" data-logout>ВИЙТИ</button></div>
 
 
     </div>
@@ -147,7 +103,7 @@
                 id="createPublicationButton"
                 class="admin-button admin-button-primary"
             >
-                СТВОРИТИ ПУБЛІКАЦІЮ
+                + СТВОРИТИ ПУБЛІКАЦІЮ
             </button>
 
 
@@ -184,7 +140,7 @@
         <div class="admin-form-group">
 
             <label for="titleUA">
-                Назва UA *
+                Назва українською *
             </label>
 
             <input
@@ -192,6 +148,8 @@
                 id="titleUA"
                 required
             >
+<button type="button" class="admin-button article-suggestion-button translation-action-button" id="suggestTitleUAButton">ЗАПРОПОНУВАТИ УКРАЇНСЬКУ</button>
+
 
         </div>
 
@@ -199,7 +157,7 @@
         <div class="admin-form-group">
 
             <label for="titleEN">
-                Назва EN *
+                Назва англійською *
             </label>
 
             <input
@@ -250,7 +208,7 @@
         <div class="admin-form-group">
 
             <label for="publicationNameUA">
-                Назва видання UA *
+                Назва видання українською *
             </label>
 
             <input
@@ -258,6 +216,7 @@
                 id="publicationNameUA"
                 required
             >
+            <button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="publicationNameEN" data-translate-target="publicationNameUA" data-translate-lang="UK">ЗАПРОПОНУВАТИ УКРАЇНСЬКУ</button>
 
         </div>
 
@@ -265,7 +224,7 @@
         <div class="admin-form-group">
 
             <label for="publicationNameEN">
-                Назва видання EN *
+                Назва видання англійською *
             </label>
 
             <input
@@ -273,6 +232,7 @@
                 id="publicationNameEN"
                 required
             >
+            <button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="publicationNameUA" data-translate-target="publicationNameEN" data-translate-lang="EN">ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ</button>
 
         </div>
 
@@ -326,14 +286,16 @@
         <div class="admin-form-group">
 
             <label for="excerptUA">
-                Опис UA *
+                Опис українською
             </label>
 
             <textarea
                 id="excerptUA"
                 rows="6"
-                required
+               
             ></textarea>
+<button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="excerptEN" data-translate-target="excerptUA" data-translate-lang="UK">ЗАПРОПОНУВАТИ УКРАЇНСЬКУ</button>
+
 
         </div>
 
@@ -341,14 +303,16 @@
         <div class="admin-form-group">
 
             <label for="excerptEN">
-                Опис EN *
+                Опис англійською
             </label>
 
             <textarea
                 id="excerptEN"
                 rows="6"
-                required
+               
             ></textarea>
+<button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="excerptUA" data-translate-target="excerptEN" data-translate-lang="EN">ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ</button>
+
 
         </div>
 
@@ -490,13 +454,15 @@
         <div class="admin-form-group">
 
             <label for="captionUA">
-                Підпис UA
+                Підпис зображення українською
             </label>
 
             <input
                 type="text"
                 id="captionUA"
             >
+<button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="captionEN" data-translate-target="captionUA" data-translate-lang="UK">ЗАПРОПОНУВАТИ УКРАЇНСЬКУ</button>
+
 
         </div>
 
@@ -504,13 +470,15 @@
         <div class="admin-form-group">
 
             <label for="captionEN">
-                Підпис EN
+                Підпис зображення англійською
             </label>
 
             <input
                 type="text"
                 id="captionEN"
             >
+<button type="button" class="admin-button article-suggestion-button translation-action-button" data-translate-source="captionUA" data-translate-target="captionEN" data-translate-lang="EN">ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ</button>
+
 
         </div>
 
@@ -549,6 +517,7 @@
             <input
                 type="text"
                 id="slug"
+                required
             >
 
             <button
@@ -842,7 +811,7 @@ const SUPABASE_URL =
     "https://jtplvfweyguheyqyewal.supabase.co";
 
 const SUPABASE_KEY =
-    "sb_publishable_jAg0mG8Pj30tCF7qND3ydQ_-WDv4EhP";
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0cGx2ZndleWd1aGV5cXlld2FsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA4NzEyMzIsImV4cCI6MjEwNjQ0NzIzMn0.VLbGVDdAGbCqIMK2DxfEm7ZS0cITPboqiHjeVbTtU5I";
 
 
 const { createClient } =
@@ -861,7 +830,7 @@ const client =
             }
         }
     );
-
+window.PublicationDB = client;
 
 
 /*
@@ -905,6 +874,13 @@ async function checkSession() {
         return;
 
     }
+        const { data: profile, error: profileError } = await client.from("profiles").select("role").eq("id", session.user.id).maybeSingle();
+        if (profileError || profile?.role !== "admin") {
+            await client.auth.signOut();
+            window.location.replace("/admin/login.html");
+            return;
+        }
+
 
 }
 
@@ -940,65 +916,31 @@ if (logoutButton) {
 
 
 
-/*
- * =========================
- * МОБІЛЬНЕ МЕНЮ
- * =========================
- */
-
-const adminMenuButton =
-    document.querySelector(
-        ".menu-toggle"
-    );
-
-
-const adminMenu =
-    document.querySelector(
-        "nav"
-    );
-
-
-if (
-    adminMenuButton &&
-    adminMenu
-) {
-
-    adminMenuButton.addEventListener(
-        "click",
-        function() {
-
-            const isOpen =
-                adminMenu.classList.toggle(
-                    "menu-open"
-                );
-
-
-            adminMenuButton.textContent =
-                isOpen
-                    ? "ЗАКРИТИ"
-                    : "МЕНЮ";
-
-
-            adminMenuButton.setAttribute(
-                "aria-label",
-                isOpen
-                    ? "Закрити меню"
-                    : "Відкрити меню"
-            );
-
-        }
-    );
-
+/* Єдина логіка мобільного меню адмінки */
+const adminMenuButton = document.querySelector(".menu-toggle");
+const adminMenu = document.querySelector("header .admin-nav");
+if (adminMenuButton && adminMenu) {
+    const setAdminMenu = open => {
+        adminMenu.classList.toggle("menu-open", open);
+        adminMenuButton.textContent = open ? "ЗАКРИТИ" : "МЕНЮ";
+        adminMenuButton.setAttribute("aria-expanded", String(open));
+        adminMenuButton.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+    };
+    adminMenuButton.addEventListener("click", () => setAdminMenu(!adminMenu.classList.contains("menu-open")));
+    document.addEventListener("click", event => {
+        if (!adminMenu.contains(event.target) && !adminMenuButton.contains(event.target)) setAdminMenu(false);
+    });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") setAdminMenu(false); });
+    adminMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setAdminMenu(false)));
+    window.addEventListener("resize", () => { if (window.innerWidth > 1050) setAdminMenu(false); });
 }
-
 
 
 /*
  * =========================
  * ЗАВАНТАЖЕННЯ ЗОБРАЖЕННЯ
  * У QUILL
- * =========================
- */
+ * ========================= */
 
 async function uploadPublicationImage(
     quillEditor
@@ -1434,6 +1376,7 @@ if (publicationEditorUA) {
         );
 
 
+    window.PublicationQuillUA = publicationQuillUA;
     setupPublicationImageToolbar(
         publicationQuillUA,
         publicationEditorUA,
@@ -1484,6 +1427,7 @@ if (publicationEditorEN) {
         );
 
 
+    window.PublicationQuillEN = publicationQuillEN;
     setupPublicationImageToolbar(
         publicationQuillEN,
         publicationEditorEN,
@@ -1579,37 +1523,18 @@ async function suggestPublicationEnglishTitle(
  * =========================
  */
 
-function generatePublicationSlug(
-    value
-) {
-
-    return String(
-        value || ""
-    )
-
-        .toLowerCase()
-
-        .trim()
-
-        .normalize(
-            "NFD"
-        )
-
-        .replace(
-            /[\u0300-\u036f]/g,
-            ""
-        )
-
-        .replace(
-            /[^a-z0-9]+/g,
-            "-"
-        )
-
-        .replace(
-            /^-+|-+$/g,
-            ""
-        );
-
+function generatePublicationSlug(value) {
+    const map = {
+        "а":"a","б":"b","в":"v","г":"h","ґ":"g","д":"d","е":"e","є":"ye",
+        "ж":"zh","з":"z","и":"y","і":"i","ї":"yi","й":"i","к":"k","л":"l",
+        "м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u",
+        "ф":"f","х":"kh","ц":"ts","ч":"ch","ш":"sh","щ":"shch","ь":"",
+        "ю":"yu","я":"ya","’":"","'":""
+    };
+    return String(value || "").toLowerCase().trim().split("")
+        .map(char => map[char] ?? char).join("")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
 
@@ -1780,16 +1705,16 @@ if (suggestSlugButton) {
         "click",
         function() {
 
-            const titleEN =
+            const titleUA =
                 document.getElementById(
-                    "titleEN"
+                    "titleUA"
                 ).value.trim();
 
 
-            if (!titleEN) {
+            if (!titleUA) {
 
                 alert(
-                    "Спочатку введіть або запропонуйте назву EN."
+                    "Спочатку введіть українську назву."
                 );
 
                 return;
@@ -1799,7 +1724,7 @@ if (suggestSlugButton) {
 
             const slug =
                 generatePublicationSlug(
-                    titleEN
+                    titleUA
                 );
 
 
@@ -2028,8 +1953,7 @@ if (savePublicationButton) {
                 !publicationNameUA ||
                 !publicationNameEN ||
                 !publicationDate ||
-                !excerptUA ||
-                !excerptEN ||
+                !slug ||
                 !contentUA ||
                 !contentEN
             ) {
@@ -2204,10 +2128,10 @@ if (savePublicationButton) {
                                 status,
 
                             excerpt_ua:
-                                excerptUA,
+                                excerptUA || null,
 
                             excerpt_en:
-                                excerptEN,
+                                excerptEN || null,
 
                             content_ua:
                                 contentUA,
@@ -2228,7 +2152,7 @@ if (savePublicationButton) {
                                 publicationUrl || null,
 
                             slug:
-                                slug || null
+                                slug
 
                         })
                         .select()
@@ -2263,6 +2187,8 @@ if (savePublicationButton) {
 
 
                 clearPublicationForm();
+                publicationForm.style.display = "none";
+                createPublicationButton.style.display = "block";
 
                 await loadPublications();
 
@@ -2944,7 +2870,7 @@ function renderPublications() {
 
                 <p>
                     <strong>
-                        Підпис UA:
+                        Підпис зображення українською:
                     </strong>
                     ${
                         escapePublicationHtml(
@@ -2956,7 +2882,7 @@ function renderPublications() {
 
                 <p>
                     <strong>
-                        Підпис EN:
+                        Підпис зображення англійською:
                     </strong>
                     ${
                         escapePublicationHtml(
@@ -3165,7 +3091,7 @@ function renderPublications() {
                 async function() {
 
                     const confirmed =
-                        confirm(
+                        await AdminUI.confirm(
                             "Ви впевнені, що хочете видалити цю публікацію?"
                         );
 
@@ -3251,15 +3177,18 @@ function renderPublications() {
             );
 
 
-            actions.appendChild(
-                editButton
-            );
+            const collapseButton = document.createElement("button");
+            collapseButton.type = "button";
+            collapseButton.className = "admin-button";
+            collapseButton.textContent = "ЗГОРНУТИ";
+            collapseButton.setAttribute("aria-label", "Згорнути деталі публікації");
+            collapseButton.addEventListener("click", function() {
+                details.style.display = "none";
+            });
 
-
-            actions.appendChild(
-                deleteButton
-            );
-
+            actions.appendChild(collapseButton);
+            actions.appendChild(editButton);
+            actions.appendChild(deleteButton);
 
             details.appendChild(
                 actions
@@ -3304,6 +3233,19 @@ function renderPublications() {
             );
 
 
+            const quickStatus = document.createElement("label");
+            quickStatus.className = "publication-quick-status admin-switch";
+            quickStatus.innerHTML = `<input type="checkbox" ${publication.status === "published" ? "checked" : ""} aria-label="Статус публікації"><span class="admin-switch-track"></span><span>${publication.status === "published" ? "Опубліковано" : "Чернетка"}</span>`;
+            quickStatus.addEventListener("click", event => event.stopPropagation());
+            quickStatus.querySelector("input").addEventListener("change", async event => {
+                const nextStatus = event.target.checked ? "published" : "draft";
+                event.target.disabled = true;
+                const { error } = await client.from("publications").update({ status: nextStatus, updated_at: new Date().toISOString() }).eq("id", publication.id);
+                if (error) { alert("Не вдалося змінити статус: " + error.message); event.target.checked = !event.target.checked; event.target.disabled = false; return; }
+                await loadPublications();
+            });
+            publicationItem.appendChild(quickStatus);
+
             publicationList.appendChild(
                 publicationItem
             );
@@ -3333,6 +3275,8 @@ function startPublicationEditing(
 
     editingPublicationId =
         publication.id;
+    const publicationActions = publicationItem.querySelector('.admin-item-actions');
+    if (publicationActions) publicationActions.hidden = true;
 
 
     const editForm =
@@ -3362,6 +3306,7 @@ function startPublicationEditing(
 
                 <input
                     type="text"
+                    required
                     class="edit-title-ua"
                     value="${escapePublicationAttribute(
                         publication.title_ua || ""
@@ -3379,6 +3324,7 @@ function startPublicationEditing(
 
                 <input
                     type="text"
+                    required
                     class="edit-title-en"
                     value="${escapePublicationAttribute(
                         publication.title_en || ""
@@ -3401,7 +3347,7 @@ function startPublicationEditing(
                     Тип публікації *
                 </label>
 
-                <select class="edit-publication-type">
+                <select class="edit-publication-type" required>
 
                     <option value="academic">
                         Академічна
@@ -3424,6 +3370,7 @@ function startPublicationEditing(
 
                 <input
                     type="text"
+                    required
                     class="edit-publication-name-ua"
                     value="${escapePublicationAttribute(
                         publication.publication_name_ua || ""
@@ -3441,6 +3388,7 @@ function startPublicationEditing(
 
                 <input
                     type="text"
+                    required
                     class="edit-publication-name-en"
                     value="${escapePublicationAttribute(
                         publication.publication_name_en || ""
@@ -3458,6 +3406,7 @@ function startPublicationEditing(
 
                 <input
                     type="date"
+                    required
                     class="edit-publication-date"
                     value="${escapePublicationAttribute(
                         publication.publication_date || ""
@@ -3491,7 +3440,7 @@ function startPublicationEditing(
             <div class="admin-form-group">
 
                 <label>
-                    Опис UA *
+                    Опис UA
                 </label>
 
                 <textarea
@@ -3507,7 +3456,7 @@ function startPublicationEditing(
             <div class="admin-form-group">
 
                 <label>
-                    Опис EN *
+                    Опис EN
                 </label>
 
                 <textarea
@@ -3704,7 +3653,7 @@ function startPublicationEditing(
 
                 <input
                     type="text"
-                    class="edit-slug"
+                    class="edit-slug" required
                     value="${escapePublicationAttribute(
                         publication.slug || ""
                     )}"
@@ -3866,16 +3815,16 @@ function startPublicationEditing(
         "click",
         function() {
 
-            const titleEN =
+            const titleUA =
                 editForm.querySelector(
-                    ".edit-title-en"
+                    ".edit-title-ua"
                 ).value.trim();
 
 
-            if (!titleEN) {
+            if (!titleUA) {
 
                 alert(
-                    "Спочатку введіть або запропонуйте назву EN."
+                    "Спочатку введіть українську назву."
                 );
 
                 return;
@@ -3885,7 +3834,7 @@ function startPublicationEditing(
 
             const slug =
                 generatePublicationSlug(
-                    titleEN
+                    titleUA
                 );
 
 
@@ -3924,6 +3873,7 @@ function startPublicationEditing(
         createPublicationQuill(
             editContentUA
         );
+    editContentUA._publicationQuill = editQuillUA;
 
 
     editQuillUA.root.innerHTML =
@@ -3969,6 +3919,7 @@ function startPublicationEditing(
         createPublicationQuill(
             editContentEN
         );
+    editContentEN._publicationQuill = editQuillEN;
 
 
     editQuillEN.root.innerHTML =
@@ -4124,8 +4075,7 @@ function startPublicationEditing(
                 !publicationNameUA ||
                 !publicationNameEN ||
                 !publicationDate ||
-                !excerptUA ||
-                !excerptEN ||
+                !slug ||
                 !contentUA ||
                 !contentEN
             ) {
@@ -4297,10 +4247,10 @@ function startPublicationEditing(
                                 status,
 
                             excerpt_ua:
-                                excerptUA,
+                                excerptUA || null,
 
                             excerpt_en:
-                                excerptEN,
+                                excerptEN || null,
 
                             content_ua:
                                 contentUA,
@@ -4321,7 +4271,7 @@ function startPublicationEditing(
                                 publicationUrl || null,
 
                             slug:
-                                slug || null
+                                slug
 
                         })
                         .eq(
@@ -4399,7 +4349,7 @@ function startPublicationEditing(
         function() {
 
             editForm.remove();
-
+            if (publicationActions) publicationActions.hidden = false;
 
             editingPublicationId =
                 null;
@@ -4664,6 +4614,77 @@ loadPublications();
 </script>
 
 
+
+
+
+<script>
+(() => {
+  const db = () => window.PublicationDB || window.AdminApp?.db;
+  const transl = async (source,target,targetLang,button) => {
+    const value = source?.value?.trim();
+    if (!value) { alert('Спочатку заповніть поле, з якого потрібно перекласти текст.'); return; }
+    const old=button.textContent; button.disabled=true; button.textContent='ПРОПОНУЄМО…';
+    try {
+      const client=db(); if(!client) throw new Error('Supabase client unavailable');
+      const {data,error}=await client.functions.invoke('rapid-function',{body:{fields:{value},sourceLang:targetLang==='EN'?'UK':'EN',targetLang:targetLang==='EN'?'EN-US':'UK'}});
+      if(error) throw error;
+      const result=data?.translations?.value??data?.value;
+      if(typeof result!=='string'||!result.trim()) throw new Error('Translation missing');
+      target.value=result; target.dispatchEvent(new Event('input',{bubbles:true})); target.dispatchEvent(new Event('change',{bubbles:true}));
+    } catch(error) { console.error(error); alert('Не вдалося запропонувати переклад. Перевірте підтримку двостороннього перекладу у функції rapid-function.'); }
+    finally { button.disabled=false; button.textContent=old; }
+  };
+  const makeButton=(label,source,target,lang)=>{
+    const button=document.createElement('button'); button.type='button'; button.className='admin-button article-suggestion-button translation-action-button'; button.textContent=label;
+    button.addEventListener('click',()=>transl(source,target,lang,button)); return button;
+  };
+  const attachEditButtons=()=>{
+    document.querySelectorAll('.admin-form').forEach(form=>{
+      const pairs=[
+        ['.edit-excerpt-ua','.edit-excerpt-en','UK','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ'],
+        ['.edit-excerpt-en','.edit-excerpt-ua','EN','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ'],
+        ['.edit-caption-ua','.edit-caption-en','UK','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ'],
+        ['.edit-caption-en','.edit-caption-ua','EN','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ'],
+        ['.edit-publication-name-ua','.edit-publication-name-en','UK','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ'],
+        ['.edit-publication-name-en','.edit-publication-name-ua','EN','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ']
+      ];
+      pairs.forEach(([sourceSel,targetSel,lang,label])=>{
+        const source=form.querySelector(sourceSel),target=form.querySelector(targetSel);
+        if(!source||!target||source.dataset.translationAction==='1') return;
+        const button=makeButton(label,source,target,lang);
+        source.insertAdjacentElement('afterend',button); source.dataset.translationAction='1';
+      });
+      const titleUA=form.querySelector('.edit-title-ua'),titleEN=form.querySelector('.edit-title-en');
+      if(titleUA&&titleEN&&!titleUA.dataset.translationAction){
+        const button=makeButton('ЗАПРОПОНУВАТИ УКРАЇНСЬКУ',titleEN,titleUA,'UK');
+        titleUA.insertAdjacentElement('afterend',button);titleUA.dataset.translationAction='1';
+      }
+    });
+  };
+  const attachCreateButtons=()=>{
+    document.querySelectorAll('[data-translate-source]').forEach(button=>{
+      if(button.dataset.translationBound==='1')return;
+      const source=document.getElementById(button.dataset.translateSource),target=document.getElementById(button.dataset.translateTarget);
+      if(!source||!target)return;
+      button.addEventListener('click',()=>transl(source,target,button.dataset.translateLang,button));
+      button.dataset.translationBound='1';
+    });
+    const reverse=document.getElementById('suggestTitleUAButton');
+    const titleEN=document.getElementById('titleEN'),titleUA=document.getElementById('titleUA');
+    if(reverse&&titleEN&&titleUA&&!reverse.dataset.translationBound){
+      reverse.addEventListener('click',()=>transl(titleEN,titleUA,'UK',reverse));reverse.dataset.translationBound='1';
+    }
+  };
+  const init=()=>{
+    attachCreateButtons();attachEditButtons();
+    const observer=new MutationObserver(()=>{attachCreateButtons();attachEditButtons();});
+    observer.observe(document.body,{childList:true,subtree:true});
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<script src="/assets/js/admin-ui.js"></script>
 </body>
 
 </html>

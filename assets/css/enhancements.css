@@ -408,15 +408,6 @@ body:has(.admin-nav) .admin-filter-actions {
   flex-wrap: wrap;
   gap: 8px;
 }
-body:has(.admin-nav) .admin-collapse-button {
-  border-color: #DED8D0;
-  color: #6E2235;
-  background: #F7F4EF;
-}
-body:has(.admin-nav) .admin-collapse-button:hover {
-  border-color: #6E2235;
-  background: #F0E9E4;
-}
 @media(max-width:620px) {
   body:has(.admin-nav) .admin-button,
   body:has(.admin-nav) .admin-form-buttons button,

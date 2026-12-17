@@ -33,18 +33,18 @@
     const groups=await Promise.all(['articles','research','publications'].map(s=>fetchPublished(s)));
     return groups.flat().sort((a,b)=>new Date(b.date||b.created_at||0)-new Date(a.date||a.created_at||0));
   }
-  function detailURL(item) { return `/${isEN?'en':'uk'}/material/?slug=${encodeURIComponent(item.slug||'')}`; }
-  function cardHTML(item, compact=false) {
+  function detailURL(item, section='') { const params=new URLSearchParams({slug:item.slug||''}); if(section) params.set('section',section); return `/${isEN?'en':'uk'}/material/?${params.toString()}`; }
+  function cardHTML(item, compact=false, detailSection='') {
     const img=item.image ? `<img class="page-card-image" loading="lazy" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.imageAlt||item.title)}">` : '';
     const date=item.date ? new Date(item.date+'T00:00:00').toLocaleDateString(isEN?'en-GB':'uk-UA') : '';
     const collection = item.source === 'publications' ? (isEN ? item.publication_name_en : item.publication_name_ua) : '';
     const materialType = item.source === 'publications' ? (item.publication_type === 'academic' ? t('Академічна публікація','Academic publication') : t('Медійна публікація','Media publication')) : item.category;
-    if(compact) return `<a class="page-card material-card latest-material-card no-image" href="${detailURL(item)}"><div class="page-card-copy"><div class="page-card-type">${escapeHTML(materialType||'')}</div><h2>${escapeHTML(item.title)}</h2>${collection?`<p class="latest-collection">${escapeHTML(collection)}</p>`:''}</div></a>`;
+    if(compact) return `<a class="page-card material-card latest-material-card no-image" href="${detailURL(item,detailSection)}"><div class="page-card-copy"><div class="page-card-type">${escapeHTML(materialType||'')}</div><h2>${escapeHTML(item.title)}</h2>${collection?`<p class="latest-collection">${escapeHTML(collection)}</p>`:''}</div></a>`;
     return `<a class="page-card material-card${item.image?'':' no-image'}" href="${detailURL(item)}">${img}<div class="page-card-copy"><div class="page-card-type">${escapeHTML(item.category)}</div><h2>${escapeHTML(item.title)}</h2>${item.excerpt?`<p class="page-card-excerpt">${escapeHTML(item.excerpt)}</p>`:''}<span class="material-date">${escapeHTML(date)}</span></div></a>`;
   }
-  function renderList(node, items, emptyText, compact=false) {
+  function renderList(node, items, emptyText, compact=false, detailSection='') {
     if(!node) return;
-    node.innerHTML=items.length?items.map(item=>cardHTML(item,compact)).join(''):`<p class="empty-state">${escapeHTML(emptyText)}</p>`;
+    node.innerHTML=items.length?items.map(item=>cardHTML(item,compact,detailSection)).join(''):`<p class="empty-state">${escapeHTML(emptyText)}</p>`;
   }
   async function loadHome() {
     const node=document.querySelector('[data-latest-materials]'); if(!node)return;
@@ -66,7 +66,7 @@
       items=[...articles,...research.filter(x=>x.category!=='Академічні матеріали'),...publications.filter(x=>x.publication_type==='media')];
     }
     items.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
-    renderList(node,items,t('Опублікованих матеріалів поки немає.','No published materials yet.'));
+    renderList(node,items,t('Опублікованих матеріалів поки немає.','No published materials yet.'),false,isAcademic?'academic':'author');
   }
   async function loadSearch() {
     const node=document.querySelector('[data-search-results]'); if(!node)return;

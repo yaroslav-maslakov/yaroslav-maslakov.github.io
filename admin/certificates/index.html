@@ -1124,6 +1124,7 @@ editButton.addEventListener("click", function() {
 
     const categoryInput = document.createElement("select");
     categoryInput.className = "inline-edit-input";
+    categoryInput.setAttribute("aria-label", "Категорія сертифіката");
     categoryInput.innerHTML = '<option value="education">Освітні сертифікати</option><option value="participation">Сертифікати підтвердження участі</option>';
     categoryInput.value = certificate.certificate_type || "education";
 
@@ -2347,6 +2348,9 @@ exportXlsxButton.addEventListener(
 
                         "ID":
                             certificate.id,
+
+                        "Категорія":
+                            certificate.certificate_type === "participation" ? "Сертифікати підтвердження участі" : "Освітні сертифікати",
 
                         "Назва UA":
                             certificate.title || "",

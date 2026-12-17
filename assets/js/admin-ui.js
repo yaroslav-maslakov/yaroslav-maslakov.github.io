@@ -63,7 +63,7 @@
     return !first;
   };
   document.addEventListener('click', event => {
-    const button = event.target.closest('#savePublicationButton, .edit-save-button');
+    const button = event.target.closest('#savePublicationButton, .edit-save-button, #saveButton, #saveMaterial');
     if (!button) return;
     const form = button.closest('form') || button.closest('.admin-form') || document.getElementById('publicationForm');
     if (form && !validate(form)) {

@@ -1436,49 +1436,41 @@ editButton.addEventListener("click", function() {
     inlineEditForm.appendChild(ectsInput);
     inlineEditForm.appendChild(descriptionInput);
 
-    const translateButton = document.createElement("button");
-translateButton.type = "button";
-translateButton.textContent = "ЗАПРОПОНУВАТИ ПЕРЕКЛАД";
-translateButton.className = "admin-export-button";
-
-translateButton.addEventListener("click", async function() {
-    translateButton.disabled = true;
-    translateButton.textContent = "ПЕРЕКЛАДАЄМО...";
-
-    const { data, error } = await client.functions.invoke(
-        "rapid-function",
-        {
-            body: {
-                title: titleInput.value.trim(),
-                organization: organizationInput.value.trim(),
-                description: descriptionInput.value.trim()
+    const addInlineTranslation = (source,target,label,toEnglish) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.className = "admin-button article-suggestion-button translation-action-button";
+        button.addEventListener("click", async function() {
+            const value = source.value.trim();
+            if (!value) { alert("Спочатку заповніть поле мовою оригіналу."); source.focus(); return; }
+            button.disabled = true;
+            const oldText = button.textContent;
+            button.textContent = "ПРОПОНУЄМО…";
+            try {
+                const { data, error } = await client.functions.invoke("rapid-function", {
+                    body: { fields: { value }, sourceLang: toEnglish ? "UK" : "EN", targetLang: toEnglish ? "EN-US" : "UK" }
+                });
+                if (error) throw error;
+                const translated = data?.translations?.value ?? data?.value;
+                if (typeof translated !== "string" || !translated.trim()) throw new Error("Порожня відповідь перекладу");
+                target.value = translated.trim();
+            } catch (error) {
+                console.error("Помилка перекладу сертифіката:", error);
+                alert("Не вдалося запропонувати переклад. Перевірте доступність rapid-function у Supabase.");
+            } finally {
+                button.disabled = false;
+                button.textContent = oldText;
             }
-        }
-    );
-
-    if (error) {
-        alert("Не вдалося виконати переклад: " + error.message);
-        translateButton.disabled = false;
-        translateButton.textContent = "ЗАПРОПОНУВАТИ ПЕРЕКЛАД";
-        return;
-    }
-
-    if (!data) {
-        alert("Перекладач не повернув результат.");
-        translateButton.disabled = false;
-        translateButton.textContent = "ЗАПРОПОНУВАТИ ПЕРЕКЛАД";
-        return;
-    }
-
-    titleEnInput.value = data.title_en || "";
-    organizationEnInput.value = data.organization_en || "";
-    descriptionEnInput.value = data.description_en || "";
-
-    translateButton.disabled = false;
-    translateButton.textContent = "ЗАПРОПОНУВАТИ ПЕРЕКЛАД";
-});
-
-inlineEditForm.appendChild(translateButton);
+        });
+        target.insertAdjacentElement("afterend", button);
+    };
+    addInlineTranslation(titleInput, titleEnInput, "ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ", true);
+    addInlineTranslation(titleEnInput, titleInput, "ЗАПРОПОНУВАТИ УКРАЇНСЬКУ", false);
+    addInlineTranslation(organizationInput, organizationEnInput, "ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ", true);
+    addInlineTranslation(organizationEnInput, organizationInput, "ЗАПРОПОНУВАТИ УКРАЇНСЬКУ", false);
+    addInlineTranslation(descriptionInput, descriptionEnInput, "ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ", true);
+    addInlineTranslation(descriptionEnInput, descriptionInput, "ЗАПРОПОНУВАТИ УКРАЇНСЬКУ", false);
     
     inlineEditForm.appendChild(titleEnInput);
     inlineEditForm.appendChild(organizationEnInput);

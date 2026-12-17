@@ -3289,6 +3289,8 @@ function startPublicationEditing(
 
     editingPublicationId =
         publication.id;
+    const publicationActions = publicationItem.querySelector('.admin-item-actions');
+    if (publicationActions) publicationActions.hidden = true;
 
 
     const editForm =
@@ -3318,6 +3320,7 @@ function startPublicationEditing(
 
                 <input
                     type="text"
+                    required
                     class="edit-title-ua"
                     value="${escapePublicationAttribute(
                         publication.title_ua || ""
@@ -3335,6 +3338,7 @@ function startPublicationEditing(
 
                 <input
                     type="text"
+                    required
                     class="edit-title-en"
                     value="${escapePublicationAttribute(
                         publication.title_en || ""
@@ -3380,6 +3384,7 @@ function startPublicationEditing(
 
                 <input
                     type="text"
+                    required
                     class="edit-publication-name-ua"
                     value="${escapePublicationAttribute(
                         publication.publication_name_ua || ""
@@ -3397,6 +3402,7 @@ function startPublicationEditing(
 
                 <input
                     type="text"
+                    required
                     class="edit-publication-name-en"
                     value="${escapePublicationAttribute(
                         publication.publication_name_en || ""
@@ -3414,6 +3420,7 @@ function startPublicationEditing(
 
                 <input
                     type="date"
+                    required
                     class="edit-publication-date"
                     value="${escapePublicationAttribute(
                         publication.publication_date || ""
@@ -4356,7 +4363,7 @@ function startPublicationEditing(
         function() {
 
             editForm.remove();
-
+            if (publicationActions) publicationActions.hidden = false;
 
             editingPublicationId =
                 null;

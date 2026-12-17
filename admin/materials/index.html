@@ -90,7 +90,7 @@ function render(){
    <p><strong>Оновлено:</strong> ${formatMaterialDateTime(r.updated_at)}</p>`;
   details.appendChild(system);
   const actions=document.createElement('div');actions.className='admin-item-actions';
-  actions.innerHTML=`<button type="button" class="admin-button admin-collapse-button" data-collapse>ЗГОРНУТИ</button><button type="button" class="admin-button" data-edit="${r.__source}:${r.id}">РЕДАГУВАТИ</button><button type="button" class="admin-button admin-button-danger" data-delete="${r.__source}:${r.id}">ВИДАЛИТИ</button>`;
+  actions.innerHTML=`<button type="button" class="admin-button" data-collapse>ЗГОРНУТИ</button><button type="button" class="admin-button" data-edit="${r.__source}:${r.id}">РЕДАГУВАТИ</button><button type="button" class="admin-button admin-button-danger" data-delete="${r.__source}:${r.id}">ВИДАЛИТИ</button>`;
   details.appendChild(actions);
   item.append(category,title,details);
   const quick=document.createElement('label');quick.className='publication-quick-status admin-switch';

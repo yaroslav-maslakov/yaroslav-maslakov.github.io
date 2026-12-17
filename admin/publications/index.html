@@ -3177,22 +3177,18 @@ function renderPublications() {
             );
 
 
-            actions.appendChild(
-                editButton
-            );
-
-
-            actions.appendChild(
-                deleteButton
-            );
-
-
             const collapseButton = document.createElement("button");
             collapseButton.type = "button";
-            collapseButton.className = "admin-button admin-collapse-button";
+            collapseButton.className = "admin-button";
             collapseButton.textContent = "ЗГОРНУТИ";
-            collapseButton.addEventListener("click", function() { details.style.display = "none"; });
+            collapseButton.setAttribute("aria-label", "Згорнути деталі публікації");
+            collapseButton.addEventListener("click", function() {
+                details.style.display = "none";
+            });
+
             actions.appendChild(collapseButton);
+            actions.appendChild(editButton);
+            actions.appendChild(deleteButton);
 
             details.appendChild(
                 actions

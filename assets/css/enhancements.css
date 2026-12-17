@@ -380,3 +380,51 @@ body:has(.admin-nav) header .menu-toggle { display: none; }
 .certificate-language-pair h4 { margin: 18px 0 10px; color: #6E2235; }
 
 .admin-item-actions[hidden], .admin-form-buttons[hidden], .material-admin-actions[hidden] { display: none !important; }
+
+
+/* Compact, consistent controls across the admin panel */
+body:has(.admin-nav) .admin-button,
+body:has(.admin-nav) .admin-form-buttons button,
+body:has(.admin-nav) .admin-item-actions button,
+body:has(.admin-nav) .admin-toolbar button,
+body:has(.admin-nav) .admin-filter-actions button,
+body:has(.admin-nav) .admin-header-actions .admin-site-link,
+body:has(.admin-nav) .admin-header-actions .admin-logout-link {
+  min-height: 30px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+body:has(.admin-nav) .admin-item-actions,
+body:has(.admin-nav) .admin-form-buttons,
+body:has(.admin-nav) .admin-toolbar-left,
+body:has(.admin-nav) .admin-filter-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body:has(.admin-nav) .admin-collapse-button {
+  border-color: #DED8D0;
+  color: #6E2235;
+  background: #F7F4EF;
+}
+body:has(.admin-nav) .admin-collapse-button:hover {
+  border-color: #6E2235;
+  background: #F0E9E4;
+}
+@media(max-width:620px) {
+  body:has(.admin-nav) .admin-button,
+  body:has(.admin-nav) .admin-form-buttons button,
+  body:has(.admin-nav) .admin-item-actions button,
+  body:has(.admin-nav) .admin-toolbar button,
+  body:has(.admin-nav) .admin-filter-actions button {
+    min-height: 28px;
+    padding: 5px 9px;
+    font-size: 9px;
+  }
+}

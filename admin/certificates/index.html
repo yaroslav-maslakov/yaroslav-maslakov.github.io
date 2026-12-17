@@ -344,7 +344,7 @@
     id="clearFormButton"
     class="admin-button"
 >
-    ОЧИСТИТИ
+    СКАСУВАТИ
 </button>
 
 
@@ -1137,6 +1137,8 @@ editButton.addEventListener("click", function() {
     if (card.classList.contains("editing")) return;
 
     card.classList.add("editing");
+    const cardActions = card.querySelector(".admin-form-buttons");
+    if (cardActions) cardActions.hidden = true;
 
     const inlineEditForm = document.createElement("div");
     inlineEditForm.className = "inline-edit-form";
@@ -1419,6 +1421,7 @@ editButton.addEventListener("click", function() {
     cancelButton.addEventListener("click", function() {
         inlineEditForm.remove();
         card.classList.remove("editing");
+        if (cardActions) cardActions.hidden = false;
     });
 
     inlineButtons.appendChild(saveInlineButton);
@@ -2525,6 +2528,75 @@ document.addEventListener("DOMContentLoaded", function () {
         if (window.innerWidth > 1050) setMenu(false);
     });
 });
+</script>
+<script>
+(() => {
+  const form = document.getElementById('certificateForm');
+  if (!form) return;
+  const field = id => document.getElementById(id);
+  const group = id => field(id)?.closest('.admin-form-group');
+  const addTranslation = (sourceId,targetId,label) => {
+    const target = field(targetId), source = field(sourceId);
+    if (!target || !source || target.dataset.translationButton) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'admin-button article-suggestion-button translation-action-button';
+    button.textContent = label;
+    button.addEventListener('click', async () => {
+      const value = source.value.trim();
+      if (!value) { alert('Спочатку заповніть поле мовою оригіналу.'); source.focus(); return; }
+      const old = button.textContent;
+      button.disabled = true; button.textContent = 'ПРОПОНУЄМО…';
+      try {
+        const toEnglish = targetId.endsWith('_en');
+        const {data,error} = await client.functions.invoke('rapid-function', {
+          body: {fields:{value},sourceLang:toEnglish?'UK':'EN',targetLang:toEnglish?'EN-US':'UK'}
+        });
+        if (error) throw error;
+        const result = data?.translations?.value ?? data?.value;
+        if (typeof result !== 'string' || !result.trim()) throw new Error('Порожня відповідь перекладу');
+        target.value = result.trim();
+        target.dispatchEvent(new Event('input',{bubbles:true}));
+        target.dispatchEvent(new Event('change',{bubbles:true}));
+      } catch(error) { console.error(error); alert('Не вдалося запропонувати переклад. Перевірте доступність rapid-function у Supabase.'); }
+      finally { button.disabled=false; button.textContent=old; }
+    });
+    target.insertAdjacentElement('afterend',button);
+    target.dataset.translationButton='1';
+  };
+  const reorder = () => {
+    const titleUa=group('title'),titleEn=group('title_en');
+    const orgUa=group('organization'),orgEn=group('organization_en');
+    const descUa=group('description'),descEn=group('description_en');
+    if(!titleUa||!titleEn||!orgUa||!orgEn||!descUa||!descEn) return;
+    const parent=titleUa.parentElement;
+    const pair=(a,b,heading)=>{
+      const wrapper=document.createElement('div'); wrapper.className='certificate-language-pair';
+      const h=document.createElement('h4'); h.textContent=heading;
+      wrapper.append(h,a,b); return wrapper;
+    };
+    const titlePair=pair(titleUa,titleEn,'Назва сертифіката');
+    const orgPair=pair(orgUa,orgEn,'Організація');
+    const descPair=pair(descUa,descEn,'Опис сертифіката');
+    const dateGroup=group('certificate_date'),hoursGroup=group('hours'),ectsGroup=group('ects');
+    const pdfHeading=[...form.querySelectorAll('h4')].find(h=>h.textContent.includes('PDF'));
+    const pdfGroup=group('certificateFile');
+    const current=field('currentFile');
+    const published=form.querySelector('.admin-checkbox');
+    const actions=field('saveButton')?.parentElement;
+    [titlePair,orgPair,dateGroup,hoursGroup,ectsGroup,descPair,pdfHeading,pdfGroup,current,published,actions].filter(Boolean).forEach(node=>parent.appendChild(node));
+    form.querySelectorAll('h4').forEach(h=>{if(h.textContent.includes('Українська')||h.textContent.includes('версія'))h.remove();});
+    const labels={title:'Назва сертифіката українською',title_en:'Назва сертифіката англійською',organization:'Організація українською',organization_en:'Організація англійською',description:'Опис українською',description_en:'Опис англійською'};
+    Object.entries(labels).forEach(([id,value])=>{const l=form.querySelector('label[for="'+id+'"]');if(l)l.textContent=value;});
+    addTranslation('title','title_en','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ');
+    addTranslation('title_en','title','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ');
+    addTranslation('organization','organization_en','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ');
+    addTranslation('organization_en','organization','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ');
+    addTranslation('description','description_en','ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ');
+    addTranslation('description_en','description','ЗАПРОПОНУВАТИ УКРАЇНСЬКУ');
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',reorder,{once:true}); else reorder();
+})();
 </script>
 </body>
 

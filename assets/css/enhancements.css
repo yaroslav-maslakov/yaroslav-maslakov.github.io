@@ -453,3 +453,22 @@ body:has(.admin-nav) .admin-filter-actions {
     font-size: 8.5px !important;
   }
 }
+
+
+/* Keep the two global admin header actions more prominent than other controls. */
+body:has(.admin-nav) .admin-header-actions .admin-site-link,
+body:has(.admin-nav) .admin-header-actions .admin-logout-link {
+  min-height: 32px !important;
+  padding: 7px 12px !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  letter-spacing: .04em !important;
+}
+@media (max-width: 620px) {
+  body:has(.admin-nav) .admin-header-actions .admin-site-link,
+  body:has(.admin-nav) .admin-header-actions .admin-logout-link {
+    min-height: 30px !important;
+    padding: 6px 10px !important;
+    font-size: 10px !important;
+  }
+}

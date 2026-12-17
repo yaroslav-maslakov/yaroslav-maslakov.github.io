@@ -1494,7 +1494,7 @@ inlineEditForm.appendChild(translateButton);
         deleteButton.textContent = "ВИДАЛИТИ";
 
         deleteButton.addEventListener("click", async function() {
-            const confirmed = confirm(
+            const confirmed = await AdminUI.confirm(
                 "Видалити цей сертифікат?"
             );
 

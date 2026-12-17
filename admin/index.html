@@ -1,4 +1,119 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Головна — Адмінпанель</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/assets/css/enhancements.css"></head><body class="admin-auth-pending"><header><div class="header-inner"><div class="logo">ЯРОСЛАВ МАСЛАКОВ</div><nav class="admin-nav"><a href="/admin/index.html">Головна</a><a href="/admin/materials/index.html">Авторські матеріали</a><a href="/admin/publications/index.html">Наукові публікації</a><a href="/admin/certificates/index.html">Сертифікати</a><a href="/admin/statistics/index.html">Статистика матеріалів</a><a href="/admin/analytics/index.html">Аналітика відвідувачів</a></nav>
-<button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">МЕНЮ</button><div class="admin-header-actions"><a href="/uk/" class="admin-site-link">САЙТ</a><button type="button" class="admin-logout-link" data-logout>ВИЙТИ</button></div></div></header><main class="admin-layout"><div class="admin-topline"><div><h1>Головна</h1><p>Робочий простір керування сайтом</p></div></div><div class="admin-grid"><section class="admin-panel"><h2>Потребують уваги</h2><ul id="attentionList" class="attention-list"><li>Перевірка матеріалів…</li></ul></section><section class="admin-panel"><h2>Мій блокнот</h2><p>Нотатки зберігаються у вашому профілі Supabase.</p><textarea id="adminNotebook" class="notebook admin-field" placeholder="Запишіть ідеї, плани, нагадування…"></textarea><div class="admin-actions"><button id="saveNotebook" class="admin-button primary">Зберегти нотатки</button><span id="notebookStatus" aria-live="polite"></span></div></section><section class="admin-panel"><h2>Огляд</h2><div class="admin-kpi" id="totalMaterials">—</div><p>Опублікованих матеріалів</p><a href="/admin/statistics/index.html">Детальна статистика →</a></section></div></main><footer>© 2026 Ярослав Маслаков</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/assets/js/admin-common.js"></script><script>
-(async()=>{const auth=await AdminApp.requireAdmin();if(!auth)return;const db=AdminApp.db;const tables=['articles','research','publications'];const groups=await Promise.all(tables.map(async t=>{const r=await db.from(t).select('id,status,title_ua,title_en,excerpt_ua,excerpt_en,main_image');return {t,...r}}));let total=0,issues=[];for(const g of groups){if(g.error)continue;total+=(g.data||[]).filter(x=>x.status==='published').length;for(const x of g.data||[]){if(x.status==='published'&&(!x.title_ua||!x.title_en))issues.push('Відсутній переклад: '+(x.title_ua||x.title_en||x.id));if(x.status==='published'&&!x.main_image)issues.push('Немає головного зображення: '+(x.title_ua||x.title_en||x.id));}}document.getElementById('totalMaterials').textContent=total;document.getElementById('attentionList').innerHTML=issues.length?issues.slice(0,12).map(x=>'<li>'+x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</li>').join(''):'<li>Критичних зауважень не знайдено.</li>';const n=await db.from('admin_notes').select('content').eq('user_id',auth.user.id).maybeSingle();if(!n.error&&n.data)document.getElementById('adminNotebook').value=n.data.content||'';document.getElementById('saveNotebook').onclick=async()=>{const b=document.getElementById('saveNotebook');b.disabled=true;const r=await db.from('admin_notes').upsert({user_id:auth.user.id,content:document.getElementById('adminNotebook').value,updated_at:new Date().toISOString()},{onConflict:'user_id'});document.getElementById('notebookStatus').textContent=r.error?'Не вдалося зберегти: '+r.error.message:'Збережено';b.disabled=false;};})();
-</script></body></html>
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Головна — Адмінпанель</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/assets/css/enhancements.css">
+<style>
+.admin-home{max-width:1200px;margin:0 auto;padding:44px 30px 70px;color:#3e3030}
+.admin-welcome{padding:34px 38px;border:1px solid #e3d9d1;border-radius:18px;background:linear-gradient(135deg,#faf7f2,#f3ece5);margin-bottom:24px}
+.admin-welcome-kicker{font-size:11px;letter-spacing:.16em;font-weight:700;color:#8a5963;text-transform:uppercase;margin:0 0 12px}
+.admin-welcome h1{font-family:Georgia,serif;font-size:clamp(30px,4vw,44px);font-weight:500;color:#4a1725;margin:0 0 10px}
+.admin-welcome p{max-width:650px;line-height:1.7;margin:0;color:#66585a}
+.admin-home-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.admin-home-panel{background:#fffdfa;border:1px solid #e6ded7;border-radius:16px;padding:24px;min-width:0;box-shadow:0 5px 18px rgba(63,40,35,.035)}
+.admin-home-panel h2{font-family:Georgia,serif;font-size:23px;font-weight:500;color:#4a1725;margin:0 0 16px}
+.admin-home-shortcuts{grid-column:span 12}
+.admin-shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.admin-shortcut{display:flex;flex-direction:column;gap:8px;min-height:112px;padding:18px;border:1px solid #e8dfd8;border-radius:12px;text-decoration:none;color:#4a1725;background:#fbf8f4;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.admin-shortcut:hover{transform:translateY(-2px);border-color:#b88d94;background:#f7f0eb}
+.admin-shortcut strong{font-size:15px;letter-spacing:.01em}
+.admin-shortcut span{font-size:13px;line-height:1.5;color:#75676a}
+.admin-home-attention{grid-column:span 5}
+.admin-home-notes{grid-column:span 7}
+.admin-home-overview{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.admin-home-kpi{font-family:Georgia,serif;font-size:48px;line-height:1;color:#6e2235}
+.admin-home-overview p{margin:8px 0 0;color:#75676a}
+.admin-home-overview a{color:#6e2235;text-decoration:none;border-bottom:1px solid #cdb7b8;padding-bottom:3px}
+.admin-home-overview a:hover{color:#4a1725}
+.admin-home-list{margin:0;padding-left:20px;line-height:1.8;color:#66585a}
+.admin-home-list li+li{margin-top:5px}
+.admin-home-notes textarea{width:100%;min-height:170px;resize:vertical;padding:14px;border:1px solid #ddd2ca;border-radius:10px;background:#fff;color:#3e3030;font:inherit;line-height:1.6;box-sizing:border-box}
+.admin-home-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.admin-home-actions .admin-button{border-radius:999px;padding:10px 18px}
+#notebookStatus{font-size:13px;color:#6e2235}
+@media(max-width:760px){.admin-home{padding:28px 16px 48px}.admin-welcome{padding:25px 22px}.admin-home-attention,.admin-home-notes{grid-column:span 12}.admin-shortcut-grid{grid-template-columns:1fr}.admin-home-overview{align-items:flex-start;flex-direction:column}.admin-home-panel{padding:20px}}
+</style>
+</head>
+<body class="admin-auth-pending">
+<header><div class="header-inner">
+<div class="logo">ЯРОСЛАВ МАСЛАКОВ</div>
+<nav class="admin-nav">
+<a href="/admin/index.html" class="active">Головна</a>
+<a href="/admin/materials/index.html">Авторські матеріали</a>
+<a href="/admin/publications/index.html">Наукові публікації</a>
+<a href="/admin/certificates/index.html">Сертифікати</a>
+<a href="/admin/statistics/index.html">Статистика матеріалів</a>
+<a href="/admin/analytics/index.html">Аналітика відвідувачів</a>
+</nav>
+<button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">МЕНЮ</button>
+<div class="admin-header-actions"><a href="/uk/" class="admin-site-link">САЙТ</a><button type="button" class="admin-logout-link" data-logout>ВИЙТИ</button></div>
+</div></header>
+<main class="admin-home">
+<section class="admin-welcome">
+<p class="admin-welcome-kicker">Панель керування сайтом</p>
+<h1>Вітаємо в робочому просторі</h1>
+<p>Тут можна керувати авторськими матеріалами, науковими публікаціями, сертифікатами та переглядати статистику сайту.</p>
+</section>
+<div class="admin-home-grid">
+<section class="admin-home-panel admin-home-shortcuts">
+<h2>Керування сайтом</h2>
+<div class="admin-shortcut-grid">
+<a class="admin-shortcut" href="/admin/materials/index.html"><strong>Авторські матеріали ↗</strong><span>Створення, редагування та публікація статей і досліджень.</span></a>
+<a class="admin-shortcut" href="/admin/publications/index.html"><strong>Наукові публікації ↗</strong><span>Керування академічними публікаціями та їхніми описами.</span></a>
+<a class="admin-shortcut" href="/admin/certificates/index.html"><strong>Сертифікати ↗</strong><span>Додавання документів, категорій та керування видимістю.</span></a>
+<a class="admin-shortcut" href="/admin/statistics/index.html"><strong>Статистика матеріалів ↗</strong><span>Огляд кількості матеріалів, категорій і статусів.</span></a>
+<a class="admin-shortcut" href="/admin/analytics/index.html"><strong>Аналітика відвідувачів ↗</strong><span>Перегляд показників відвідуваності сайту.</span></a>
+<a class="admin-shortcut" href="/uk/" target="_blank" rel="noopener"><strong>Переглянути сайт ↗</strong><span>Відкрити публічну версію сайту в новій вкладці.</span></a>
+</div>
+</section>
+<section class="admin-home-panel admin-home-attention">
+<h2>Потребують уваги</h2>
+<ul id="attentionList" class="admin-home-list"><li>Перевірка матеріалів…</li></ul>
+</section>
+<section class="admin-home-panel admin-home-notes">
+<h2>Мій блокнот</h2>
+<p style="color:#75676a;line-height:1.6;margin-top:-6px">Особисті нотатки та нагадування для роботи із сайтом.</p>
+<textarea id="adminNotebook" placeholder="Запишіть ідеї, плани, нагадування…"></textarea>
+<div class="admin-home-actions"><button id="saveNotebook" class="admin-button admin-button-primary">Зберегти нотатки</button><span id="notebookStatus" aria-live="polite"></span></div>
+</section>
+<section class="admin-home-panel admin-home-overview">
+<div><h2>Опубліковані матеріали</h2><div class="admin-home-kpi" id="totalMaterials">—</div><p>Загальна кількість опублікованих статей, досліджень і публікацій.</p></div>
+<a href="/admin/statistics/index.html">Перейти до детальної статистики →</a>
+</section>
+</div>
+</main>
+<footer>© 2026 Ярослав Маслаков</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/admin-common.js"></script>
+<script>
+(async()=>{
+const auth=await AdminApp.requireAdmin();if(!auth)return;
+const db=AdminApp.db;
+const tables=['articles','research','publications'];
+const groups=await Promise.all(tables.map(async t=>{const r=await db.from(t).select('id,status,title_ua,title_en,excerpt_ua,excerpt_en,main_image');return {t,...r};}));
+let total=0,issues=[];
+for(const g of groups){
+ if(g.error)continue;
+ total+=(g.data||[]).filter(x=>x.status==='published').length;
+ for(const x of g.data||[]){
+  if(x.status==='published'&&(!x.title_ua||!x.title_en))issues.push('Відсутній переклад: '+(x.title_ua||x.title_en||x.id));
+  if(x.status==='published'&&!x.main_image)issues.push('Немає головного зображення: '+(x.title_ua||x.title_en||x.id));
+ }
+}
+document.getElementById('totalMaterials').textContent=total;
+document.getElementById('attentionList').innerHTML=issues.length?issues.slice(0,12).map(x=>'<li>'+x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</li>').join(''):'<li>Критичних зауважень не знайдено.</li>';
+const n=await db.from('admin_notes').select('content').eq('user_id',auth.user.id).maybeSingle();
+if(!n.error&&n.data)document.getElementById('adminNotebook').value=n.data.content||'';
+document.getElementById('saveNotebook').onclick=async()=>{
+ const b=document.getElementById('saveNotebook');b.disabled=true;
+ const r=await db.from('admin_notes').upsert({user_id:auth.user.id,content:document.getElementById('adminNotebook').value,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ document.getElementById('notebookStatus').textContent=r.error?'Не вдалося зберегти: '+r.error.message:'Збережено';
+ b.disabled=false;
+};
+})();
+</script>
+</body>
+</html>

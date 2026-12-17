@@ -1265,16 +1265,22 @@ editButton.addEventListener("click", function() {
         const newDescriptionEn = descriptionEnInput.value.trim();
 
         if (!newTitle) {
+            titleInput.classList.add("admin-field-invalid");
+            titleInput.focus();
             alert("Назва сертифіката не може бути порожньою.");
             return;
         }
 
         if (!newOrganization) {
+            organizationInput.classList.add("admin-field-invalid");
+            organizationInput.focus();
             alert("Організація не може бути порожньою.");
             return;
         }
 
         if (!newDate) {
+            dateInput.classList.add("admin-field-invalid");
+            dateInput.focus();
             alert("Дата сертифіката не може бути порожньою.");
             return;
         }

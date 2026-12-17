@@ -7,7 +7,7 @@
 <div class="admin-form-group"><label for="source">Тип матеріалу *</label><select id="source" required><option value="articles">Стаття</option><option value="research">Дослідження</option></select></div>
 <div class="admin-form-group"><label for="category">Категорія *</label><select id="category" required></select></div>
 <div class="admin-form-group"><label for="titleUa">Назва українською *</label><input type="text" id="titleUa" required><button type="button" class="admin-button article-suggestion-button translation-action-button" id="suggestTitleUAButton">ЗАПРОПОНУВАТИ УКРАЇНСЬКУ</button></div>
-<div class="admin-form-group"><label for="titleEn">Назва англійською *</label><input type="text" id="titleEn" required><button type="button" id="suggestTitleENButton" class="admin-button article-suggestion-button">ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ</button></div>
+<div class="admin-form-group"><label for="titleEn">Назва англійською *</label><input type="text" id="titleEn" required><button type="button" id="suggestTitleENButton" class="admin-button article-suggestion-button translation-action-button" data-translate-source="titleUa" data-translate-target="titleEn" data-translate-lang="EN">ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ</button></div>
 <div class="admin-form-group"><label for="materialDate">Дата публікації *</label><input type="date" id="materialDate" required></div>
 <div class="admin-form-group"><label for="status">Статус</label><select id="status"><option value="draft">Чернетка</option><option value="published">Опубліковано</option></select></div>
 <h3>Короткий опис</h3>
@@ -55,8 +55,6 @@ $('createPublicationButton').onclick=()=>openForm();$('cancelMaterial').onclick=
 $('titleUa').addEventListener('input',()=>{if(!$('slug').value||!editing)$('slug').value=slugify($('titleUa').value);setDirty();});['titleEn','excerptUa','excerptEn','category','status','materialDate','slug','mainImage','captionUa','captionEn'].forEach(id=>$(id).addEventListener('input',setDirty));
 
 $('mainImageFile').onchange=async()=>{let file=$('mainImageFile').files[0];if(!file)return;if(file.size>20*1024*1024){alert('Вихідне зображення має бути не більше 20 МБ.');return;}file=await optimizeImage(file);const bucket=$('source').value==='articles'?'article-images':'research-images';const path=`covers/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'-')}`;const up=await db.storage.from(bucket).upload(path,file,{upsert:false});if(up.error){alert(up.error.message);return;}$('mainImage').value=db.storage.from(bucket).getPublicUrl(path).data.publicUrl;setDirty();};
-const suggestTitleENButton=$('suggestTitleENButton');
-if(suggestTitleENButton){suggestTitleENButton.addEventListener('click',async()=>{const title=$('titleUa').value.trim();if(!title){alert('Спочатку введіть назву українською.');return;}suggestTitleENButton.disabled=true;suggestTitleENButton.textContent='ПРОПОНУЄМО…';try{const result=await db.functions.invoke('rapid-function',{body:{title,organization:'',description:''}});if(result.error)throw result.error;const suggested=String(result.data?.title_en||'').trim();if(!suggested)throw new Error('Порожня відповідь перекладу');$('titleEn').value=suggested;dirty=true;}catch(error){console.error('Помилка пропонування англійської назви:',error);alert('Не вдалося запропонувати англійську назву. Перевірте роботу функції перекладу.');}finally{suggestTitleENButton.disabled=false;suggestTitleENButton.textContent='ЗАПРОПОНУВАТИ АНГЛІЙСЬКУ';}});}
 $('materialForm').onsubmit=async e=>{e.preventDefault();const s=$('source').value;const slug=$('slug').value.trim();if(!slug){$('slug').focus();$('formStatus').textContent='Slug обов’язковий. Заповніть його перед збереженням.';return;}const payload={title_ua:$('titleUa').value.trim(),title_en:$('titleEn').value.trim(),category:$('category').value,status:$('status').value,excerpt_ua:$('excerptUa').value.trim(),excerpt_en:$('excerptEn').value.trim(),content_ua:DOMPurify.sanitize(ua.root.innerHTML,{ADD_TAGS:['iframe'],ADD_ATTR:['src','allow','allowfullscreen','frameborder']}),content_en:DOMPurify.sanitize(en.root.innerHTML,{ADD_TAGS:['iframe'],ADD_ATTR:['src','allow','allowfullscreen','frameborder']}),main_image:$('mainImage').value.trim()||null,caption_ua:$('captionUa').value.trim()||null,caption_en:$('captionEn').value.trim()||null,slug,updated_at:new Date().toISOString()};payload[s==='articles'?'publication_date':'research_date']=$('materialDate').value;const id=$('recordId').value;for(const table of ['articles','research','publications']){const check=await db.from(table).select('id').eq('slug',slug).limit(1);if(check.error){$('formStatus').textContent='Не вдалося перевірити унікальність slug: '+check.error.message;return;}if(check.data?.some(row=>!(table===s&&String(row.id)===String(id)))){$('formStatus').textContent='Такий slug уже використовується іншим матеріалом. Оберіть унікальний slug.';$('slug').focus();return;}}$('saveMaterial').disabled=true;$('formStatus').textContent='Збереження…';let out=id?await db.from(s).update(payload).eq('id',id):await db.from(s).insert(payload);$('saveMaterial').disabled=false;if(out.error){$('formStatus').textContent='Не вдалося зберегти: '+out.error.message;return;}dirty=false;$('publicationForm').style.display='none';$('publicationForm').setAttribute('aria-hidden','true');$('createPublicationButton').style.display='';$('source').disabled=false;await load();};
 await load();if(new URLSearchParams(location.search).get('new')==='1')openForm();})();
 </script>
@@ -69,7 +67,7 @@ await load();if(new URLSearchParams(location.search).get('new')==='1')openForm()
   };
   async function translate(source, target, lang, button) {
     const value = source?.value?.trim();
-    if (!value) { alert('Спочатку заповніть поле, з якого потрібно перекласти текст.'); return; }
+    if (!value) { alert('Спочатку заповніть поле, з якого потрібно перекласти текст.'); source?.focus(); return; }
     const original = button.textContent;
     button.disabled = true; button.textContent = 'ПРОПОНУЄМО…';
     try {
@@ -79,25 +77,28 @@ await load();if(new URLSearchParams(location.search).get('new')==='1')openForm()
       if (error) throw error;
       const result = data?.translations?.value ?? data?.value;
       if (typeof result !== 'string' || !result.trim()) throw new Error('Порожня відповідь перекладу');
-      target.value = result;
+      target.value = result.trim();
       target.dispatchEvent(new Event('input',{bubbles:true}));
       target.dispatchEvent(new Event('change',{bubbles:true}));
     } catch (error) {
       console.error('Translation failed:', error);
-      alert('Не вдалося запропонувати переклад. Перевірте підтримку двостороннього перекладу у функції rapid-function.');
+      alert('Не вдалося запропонувати переклад. Перевірте доступність функції перекладу rapid-function у Supabase.');
     } finally { button.disabled=false; button.textContent=original; }
   }
-  document.addEventListener('DOMContentLoaded', () => {
+  const init = () => {
     document.querySelectorAll('[data-translate-source]').forEach(button => {
+      if (button.dataset.translationBound === '1') return;
       button.addEventListener('click', () => translate($(button.dataset.translateSource), $(button.dataset.translateTarget), button.dataset.translateLang, button));
+      button.dataset.translationBound = '1';
     });
     $('suggestTitleUAButton')?.addEventListener('click', e => translate($('titleEn'), $('titleUa'), 'UK', e.currentTarget));
     $('suggestMaterialSlugButton')?.addEventListener('click', () => {
       const slug=slugify($('titleUa')?.value);
-      if(!slug){alert('Спочатку введіть українську назву.');return;}
+      if(!slug){alert('Спочатку введіть українську назву.');$('titleUa')?.focus();return;}
       $('slug').value=slug; $('slug').dispatchEvent(new Event('input',{bubbles:true}));
     });
-  });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true}); else init();
 })();
 </script>
 </body></html>

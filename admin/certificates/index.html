@@ -1481,6 +1481,7 @@ editButton.addEventListener("click", function() {
     inlineEditForm.appendChild(titleEnInput);
     inlineEditForm.appendChild(organizationEnInput);
     inlineEditForm.appendChild(descriptionEnInput);
+    [categoryInput, titleInput, titleEnInput, organizationInput, organizationEnInput, dateInput, hoursInput, ectsInput, descriptionInput, descriptionEnInput].forEach(field => inlineEditForm.appendChild(field));
     [titleEnInput, titleInput, organizationEnInput, organizationInput, descriptionEnInput, descriptionInput].forEach(field => {
         if (field._translationButton) field.after(field._translationButton);
     });

@@ -1038,9 +1038,11 @@ const searchOrganizationEn =
         title.textContent = certificate.title;
 
         const organization = document.createElement("p");
+        organization.className = "certificate-organization";
         organization.textContent = certificate.organization;
 
         const date = document.createElement("p");
+        date.className = "certificate-date";
 
         if (certificate.certificate_date) {
             const formattedDate = new Date(
@@ -1053,6 +1055,7 @@ const searchOrganizationEn =
         }
 
         const details = document.createElement("p");
+        details.className = "certificate-details";
 
         const hoursText =
             certificate.hours !== null &&
@@ -1389,39 +1392,20 @@ editButton.addEventListener("click", function() {
             categoryElement.textContent = categoryInput.value === "participation" ? "Сертифікати підтвердження участі" : "Освітні сертифікати";
         }
 
-        const paragraphs = card.querySelectorAll("p");
+        const organizationElement = card.querySelector(".certificate-organization");
+        if (organizationElement) organizationElement.textContent = newOrganization;
 
-        if (paragraphs.length > 0) {
-            paragraphs[0].textContent = newOrganization;
+        const dateElement = card.querySelector(".certificate-date");
+        if (dateElement) {
+            const formattedDate = new Date(newDate + "T00:00:00").toLocaleDateString("uk-UA");
+            dateElement.textContent = "Дата: " + formattedDate;
         }
 
-        if (paragraphs.length > 1) {
-            const formattedDate = new Date(
-                newDate + "T00:00:00"
-            ).toLocaleDateString("uk-UA");
-
-            paragraphs[1].textContent = "Дата: " + formattedDate;
-        }
-
-        if (paragraphs.length > 2) {
-            const hoursText = newHours !== null
-                ? newHours + " год."
-                : "—";
-
-            const ectsText = newEcts !== null
-                ? newEcts + " ЄКТС"
-                : "—";
-
-            paragraphs[2].textContent =
-                "Обсяг: " + hoursText + " · " + ectsText;
-        }
-
-        if (paragraphs.length > 3) {
-            paragraphs[3].textContent =
-                "Статус: " +
-                (certificate.published
-                    ? "опубліковано"
-                    : "чернетка");
+        const detailsElement = card.querySelector(".certificate-details");
+        if (detailsElement) {
+            const hoursText = newHours !== null ? newHours + " год." : "—";
+            const ectsText = newEcts !== null ? newEcts + " ЄКТС" : "—";
+            detailsElement.textContent = "Обсяг: " + hoursText + " · " + ectsText;
         }
     });
 

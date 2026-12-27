@@ -1,9 +1,9 @@
 (() => {
-  const SUPABASE_URL = "https://fjdwyhzfqchrnxozeitv.supabase.co";
+  const SUPABASE_URL = window.APP_CONFIG?.supabaseUrl;
 
   // Встав сюди legacy anon key — той самий, що вже працює
   // у файлі assets/js/site.js. Не використовуй service_role.
-  const SUPABASE_KEY = "sb_publishable_FC0q0WxXkHjTN73GucTQng_bx8g3cmC";
+  const SUPABASE_KEY = window.APP_CONFIG?.supabaseAnonKey;
 
   const db = window.supabase.createClient(
     SUPABASE_URL,

@@ -65,9 +65,9 @@
 
 
 <script>
-    const SUPABASE_URL = "https://fjdwyhzfqchrnxozeitv.supabase.co";
+    const SUPABASE_URL = window.APP_CONFIG?.supabaseUrl;
 
-    const SUPABASE_KEY = "sb_publishable_FC0q0WxXkHjTN73GucTQng_bx8g3cmC";
+    const SUPABASE_KEY = window.APP_CONFIG?.supabaseAnonKey;
 
 
     const certificatesContainer =

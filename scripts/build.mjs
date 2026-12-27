@@ -84,20 +84,21 @@ const wireConfig = (dir) => {
 };
 wireConfig(out);
 
-// Load identical GA4 scripts on public pages only. Empty staging config prevents any network request.
-const wireGA4 = (dir) => {
+// Load the same GA4 environment config on every page. Only public pages load the tracking script.
+const wireGA4 = (dir, isAdmin = false) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (entry.name !== "admin") wireGA4(file);
-    } else if (entry.name.endsWith(".html")) {
+    if (entry.isDirectory()) wireGA4(file, isAdmin || entry.name === "admin");
+    else if (entry.name.endsWith(".html")) {
       let html = fs.readFileSync(file, "utf8");
       const configTag = '<script src="/assets/js/ga4-config.js"></script>';
       const loaderTag = '<script src="/assets/js/ga4-loader.js"></script>';
-      if (!html.includes(configTag) && !html.includes(loaderTag)) {
-        html = html.replace("</body>", configTag + loaderTag + "</body>");
-        fs.writeFileSync(file, html, "utf8");
+      if (!html.includes(configTag)) {
+        html = html.replace("</body>", configTag + (isAdmin ? "" : loaderTag) + "</body>");
+      } else if (!isAdmin && !html.includes(loaderTag)) {
+        html = html.replace("</body>", loaderTag + "</body>");
       }
+      fs.writeFileSync(file, html, "utf8");
     }
   }
 };

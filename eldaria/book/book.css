@@ -9,7 +9,7 @@ button{font:inherit}
 .library-light,.library-shelves,.library-candle{display:none}
 @keyframes firelight{to{opacity:.55;filter:blur(19px)}}
 .library-shelves{position:absolute;inset:0;z-index:-2;opacity:.45;pointer-events:none;background:linear-gradient(90deg,transparent 3%,#020705 4%,transparent 5%,transparent 95%,#020705 96%,transparent 97%),repeating-linear-gradient(90deg,transparent 0 5.5%,#bd8d3a18 5.7%,transparent 6.2% 11%),repeating-linear-gradient(0deg,transparent 0 24%,#c18b3a14 24.5%,transparent 25%)}
-.back-link{position:absolute;z-index:12;top:3.5%;left:4%;padding:7px 12px;color:#f0d69a;text-decoration:none;font:600 clamp(10px,.9vw,13px) 'Cormorant Garamond',serif;letter-spacing:.08em;background:#061a14a8;border:1px solid #d5b56b66;border-radius:2px;text-shadow:0 1px 3px #000}
+.back-link{position:absolute;z-index:12;top:1.8%;left:1.8%;padding:6px 11px;color:#f0d69a;text-decoration:none;font:600 clamp(10px,.9vw,13px) 'Cormorant Garamond',serif;letter-spacing:.08em;background:#061a14a8;border:1px solid #d5b56b66;border-radius:2px;text-shadow:0 1px 3px #000}
 .back-link span{font-size:24px;vertical-align:-3px;margin-right:8px}
 .tome-wrap{width:min(100vw,1536px,150svh);position:relative;margin:auto;filter:none}
 .tome-top{display:none}
@@ -40,10 +40,10 @@ button{font:inherit}
 .gold-divider i{display:block;width:26%;height:1px;background:linear-gradient(90deg,transparent,#a47730)}
 .gold-divider i:last-child{transform:rotate(180deg)}
 .gold-divider span{font-size:17px}
-.contents-heading{text-align:center;margin:0 0 14px;font:600 clamp(26px,3vw,38px) 'Cormorant Garamond',serif;color:#53391f}
-.contents{display:grid;gap:4px;position:relative;z-index:2}
-.chapter-link{display:flex;align-items:baseline;gap:9px;width:100%;border:0;background:transparent;padding:7px 9px;color:#493019;text-align:left;font:clamp(14px,1.45vw,21px) 'Cormorant Garamond',serif;cursor:pointer}
-.chapter-link span{font-weight:600}.chapter-link b{font-weight:600;white-space:nowrap}.chapter-link i{flex:1;border-bottom:1px dotted #8c6738;min-width:12px}.chapter-link em{font-style:normal}
+.contents-heading{text-align:center;margin:0 0 clamp(5px,1vw,14px);font:600 clamp(19px,2.4vw,34px)/1 'Cormorant Garamond',serif;color:#53391f}
+.contents{display:grid;gap:clamp(2px,.35vw,5px);position:relative;z-index:2;width:100%;max-height:42%;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(2px,.5vw,8px) 4px;scrollbar-width:thin;scrollbar-color:#9b783f transparent}
+.chapter-link{display:flex;align-items:baseline;gap:clamp(3px,.45vw,7px);width:100%;min-width:0;border:0;background:transparent;padding:clamp(3px,.45vw,7px) clamp(3px,.55vw,9px);color:#493019;text-align:left;font:clamp(11px,1.2vw,18px)/1.15 'Cormorant Garamond',serif;cursor:pointer}
+.chapter-link span{flex:0 0 auto;font-weight:600}.chapter-link b{flex:0 1 auto;min-width:0;font-weight:600;white-space:normal;overflow-wrap:anywhere}.chapter-link i{flex:1 1 12px;border-bottom:1px dotted #8c6738;min-width:5px}.chapter-link em{flex:0 0 auto;font-style:normal}
 .chapter-link.active{background:linear-gradient(90deg,#0d4a31,#073b28);color:#f3d98f;border:1px solid #c79c4d;box-shadow:0 2px 7px #56371955;border-radius:3px}
 .page-landscape{display:none}
 .page-landscape i{height:1px;background:#94703d;flex:1;margin:0 9px 12px}
@@ -73,6 +73,14 @@ button{font:inherit}
 .library-candle:before{content:"";position:absolute;top:-24px;left:-7px;width:27px;height:30px;background:radial-gradient(ellipse at 50% 72%,#fff6b7 0 13%,#ffc94c 30%,#f58c20 50%,transparent 72%);filter:blur(1px);animation:flame 1.5s ease-in-out infinite alternate}
 .candle-left{left:2%}.candle-right{right:2%;transform:scale(.8)}
 @keyframes flame{to{transform:scale(.85,1.15) rotate(5deg);opacity:.8}}
+.spread.single-page{display:block;width:50%;aspect-ratio:3/4;margin-inline:auto;background-size:200% 100%;background-position:right center}
+.spread.single-page .left-page{display:none}
+.spread.single-page .right-page{display:block;width:100%;height:100%;padding:19% 12% 17%}
+.spread.single-page .right-page h2{font-size:clamp(27px,3.1vw,44px)}
+.spread.single-page .story-copy{font-size:clamp(14px,1.35vw,18px);line-height:1.6}
+.spread.single-page .chapter-ribbon{margin-bottom:10px}
+.spread.single-page .right-page .gold-divider{margin:12px auto 18px}
+.spread.single-page .folio-number{bottom:5%}
 .library.night .spread{filter:brightness(.78) sepia(.12)}.library.night .library-light{opacity:.35}
 @media(max-width:760px){
  .library{padding:0}
@@ -81,10 +89,12 @@ button{font:inherit}
  .spread{width:100%;aspect-ratio:3/2;display:grid;grid-template-columns:1fr 1fr;background-size:100% 100%;background-position:center}
  .left-page{display:block}
  .page{height:100%;min-height:0;padding:16.5% 9% 13%}
- .left-page h1{font-size:clamp(27px,4vw,48px)}
- .book-subtitle{font-size:clamp(12px,1.6vw,20px)}
- .contents-heading{font-size:clamp(19px,2.3vw,30px);margin-bottom:7px}
- .chapter-link{font-size:clamp(11px,1.3vw,17px);gap:5px;padding:4px 5px}
+ .left-page h1{font-size:clamp(25px,4vw,48px)}
+ .book-subtitle{font-size:clamp(11px,1.5vw,20px);margin-top:5px}
+ .gold-divider{margin:clamp(5px,1vw,12px) auto}
+ .contents-heading{font-size:clamp(17px,2.3vw,30px);margin-bottom:5px}
+ .contents{max-height:43%;gap:2px;padding-inline:1px}
+ .chapter-link{font-size:clamp(10px,1.3vw,16px);gap:4px;padding:3px 4px}
  .right-page{padding-top:17.5%}
  .right-page h2{font-size:clamp(22px,3.2vw,38px)}
  .chapter-ribbon{font-size:clamp(9px,1vw,12px);margin-bottom:8px;padding:5px 20px}
@@ -98,7 +108,11 @@ button{font:inherit}
  .tool-divider{height:18px}
  .tool-label{display:none}
  .moon-tool{width:25px;height:25px;min-width:25px;font-size:15px}
- .back-link{top:3%;left:3%;padding:4px 7px;font-size:9px}
+ .back-link{top:1.5%;left:1.5%;padding:4px 7px;font-size:9px}
+ .spread.single-page{width:50%;aspect-ratio:3/4;background-size:200% 100%;background-position:right center}
+ .spread.single-page .right-page{padding:18% 12% 16%}
+ .spread.single-page .right-page h2{font-size:clamp(22px,5vw,36px)}
+ .spread.single-page .story-copy{font-size:clamp(13px,2.2vw,17px);line-height:1.5}
 }
 @media(max-height:520px) and (orientation:landscape){
  .tome-wrap{width:min(100vw,150svh)}

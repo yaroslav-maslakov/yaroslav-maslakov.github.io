@@ -3,39 +3,350 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вхід в адмінпанель</title>
+    <meta name="theme-color" content="#FAF7F2">
+    <title>Вхід до адмінпанелі</title>
     <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="/assets/css/enhancements.css"></head>
+    <link rel="stylesheet" href="/assets/css/enhancements.css">
+    <style>
+        :root {
+            color-scheme: light;
+            --login-paper: #FAF7F2;
+            --login-ink: #241D1B;
+            --login-burgundy: #6E2235;
+            --login-burgundy-dark: #4A1725;
+            --login-muted: #756D66;
+            --login-line: #CFC4BA;
+        }
+
+        body.admin-login-page {
+            min-height: 100vh;
+            margin: 0;
+            padding: 36px 20px;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(ellipse at 50% 38%, rgba(255,255,255,.72), transparent 62%),
+                var(--login-paper);
+            color: var(--login-ink);
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-login,
+        .admin-login * {
+            box-sizing: border-box;
+        }
+
+        .admin-login {
+            width: min(100%, 430px);
+            position: relative;
+            padding: 38px 30px 27px;
+            border: 1.5px solid var(--login-burgundy);
+            border-radius: 15px;
+            background: rgba(255, 252, 248, .48);
+            box-shadow: 0 12px 34px rgba(74, 23, 37, .045);
+        }
+
+        .admin-login-brand {
+            margin: 0;
+            color: var(--login-burgundy-dark);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: .16em;
+            line-height: 1.4;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .admin-login-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            width: min(100%, 245px);
+            margin: 20px auto 25px;
+            color: var(--login-burgundy);
+        }
+
+        .admin-login-ornament::before,
+        .admin-login-ornament::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--login-burgundy);
+        }
+
+        .admin-login-ornament span {
+            width: 9px;
+            height: 9px;
+            display: block;
+            background: var(--login-burgundy);
+            transform: rotate(45deg);
+        }
+
+        .admin-login-title {
+            margin: 0 0 28px;
+            color: var(--login-burgundy-dark);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(31px, 7vw, 39px);
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.18;
+            text-align: center;
+        }
+
+        .admin-login-form {
+            margin: 0;
+        }
+
+        .admin-login-form label {
+            display: block;
+            margin: 0 0 8px;
+            color: var(--login-ink);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .admin-login-form input[type="email"],
+        .admin-login-form input[type="password"] {
+            display: block;
+            width: 100%;
+            height: 49px;
+            margin: 0 0 20px;
+            padding: 0 14px;
+            border: 1px solid #AFA49B;
+            border-radius: 8px;
+            outline: none;
+            background: rgba(255,255,255,.3);
+            color: var(--login-ink);
+            font: 16px/1.4 Arial, sans-serif;
+            box-shadow: inset 0 1px 2px rgba(40, 25, 20, .025);
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .admin-login-form input::placeholder {
+            color: #9A9088;
+        }
+
+        .admin-login-form input:focus {
+            border-color: var(--login-burgundy);
+            background: #FFFCF8;
+            box-shadow: 0 0 0 3px rgba(110, 34, 53, .10);
+        }
+
+        .admin-login-forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            margin: -7px 0 26px;
+        }
+
+        .admin-login-forgot {
+            padding: 3px 0;
+            border: 0;
+            background: transparent;
+            color: var(--login-burgundy-dark);
+            font: 600 14px/1.5 Georgia, "Times New Roman", serif;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+            cursor: pointer;
+            transition: color .2s ease;
+        }
+
+        .admin-login-forgot:hover {
+            color: #8A3048;
+        }
+
+        .admin-login-forgot:focus-visible,
+        .admin-login-language button:focus-visible,
+        .admin-login-submit:focus-visible {
+            outline: 2px solid var(--login-burgundy);
+            outline-offset: 4px;
+        }
+
+        .admin-login-forgot:disabled {
+            opacity: .55;
+            cursor: wait;
+        }
+
+        .admin-login-submit {
+            display: block;
+            width: 100%;
+            min-height: 60px;
+            padding: 12px 20px;
+            border: 1px solid var(--login-burgundy);
+            border-radius: 8px;
+            background: var(--login-burgundy);
+            color: #FFFCF8;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 25px;
+            font-weight: 600;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease, transform .2s ease;
+        }
+
+        .admin-login-submit:hover {
+            border-color: var(--login-burgundy-dark);
+            background: var(--login-burgundy-dark);
+        }
+
+        .admin-login-submit:active {
+            transform: translateY(1px);
+        }
+
+        .admin-login-submit:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none;
+        }
+
+        .admin-login-message {
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            color: var(--login-burgundy-dark);
+            font: 13px/1.55 Arial, sans-serif;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-login-message:not(:empty) {
+            margin-top: 17px;
+            padding: 11px 13px;
+            border-left: 2px solid var(--login-burgundy);
+            background: rgba(110, 34, 53, .055);
+        }
+
+        .admin-login-footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 25px;
+            padding: 19px 0 0;
+            border-top: 1px solid #D9D0C8;
+            background: transparent;
+        }
+
+        .admin-login-language {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .admin-login-language button {
+            padding: 2px 0;
+            border: 0;
+            background: transparent;
+            color: #5D554F;
+            font: 600 16px/1.4 Georgia, "Times New Roman", serif;
+            cursor: pointer;
+            transition: color .2s ease;
+        }
+
+        .admin-login-language button[aria-pressed="true"] {
+            color: var(--login-burgundy);
+        }
+
+        .admin-login-language button:hover {
+            color: var(--login-burgundy);
+        }
+
+        .admin-login-language-divider {
+            width: 1px;
+            height: 19px;
+            background: #AFA49B;
+        }
+
+        @media (max-width: 480px) {
+            body.admin-login-page {
+                padding: 22px 15px;
+                align-items: center;
+            }
+
+            .admin-login {
+                padding: 32px 23px 23px;
+                border-radius: 13px;
+            }
+
+            .admin-login-brand {
+                font-size: 16px;
+                letter-spacing: .13em;
+            }
+
+            .admin-login-ornament {
+                margin: 18px auto 23px;
+            }
+
+            .admin-login-title {
+                margin-bottom: 25px;
+                font-size: 32px;
+            }
+
+            .admin-login-form label {
+                font-size: 16px;
+            }
+
+            .admin-login-submit {
+                min-height: 56px;
+                font-size: 23px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .admin-login *,
+            .admin-login *::before,
+            .admin-login *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
 <body class="admin-login-page">
+    <main class="admin-login" aria-labelledby="loginTitle">
+        <p class="admin-login-brand" data-i18n="brand">Сайт журналіста</p>
+        <div class="admin-login-ornament" aria-hidden="true"><span></span></div>
+        <h1 class="admin-login-title" id="loginTitle" data-i18n="title">Вхід до адмінпанелі</h1>
 
-    <main class="admin-login">
-        <h1>Вхід в адмінпанель</h1>
-        <p>Увійдіть, щоб керувати матеріалами сайту.</p>
-
-        <form id="loginForm">
-            <label for="email">Електронна пошта</label>
+        <form class="admin-login-form" id="loginForm">
+            <label for="email" data-i18n="emailLabel">Електронна пошта</label>
             <input
                 type="email"
                 id="email"
                 name="email"
                 autocomplete="username"
                 placeholder="Ваша електронна пошта"
+                data-i18n-placeholder="emailPlaceholder"
                 required
             >
 
-            <label for="password">Пароль</label>
+            <label for="password" data-i18n="passwordLabel">Пароль</label>
             <input
                 type="password"
                 id="password"
                 name="password"
                 autocomplete="current-password"
                 placeholder="Ваш пароль"
+                data-i18n-placeholder="passwordPlaceholder"
                 required
             >
 
-            <button type="submit" id="loginButton">Увійти</button>
-            <p id="loginMessage" role="alert"></p>
+            <div class="admin-login-forgot-row">
+                <button type="button" id="forgotPasswordButton" class="admin-login-forgot" data-i18n="forgot">Забули пароль?</button>
+            </div>
+
+            <button type="submit" id="loginButton" class="admin-login-submit" data-i18n="submit">Увійти</button>
+            <p id="loginMessage" class="admin-login-message" role="alert" aria-live="polite"></p>
         </form>
+
+        <footer class="admin-login-footer">
+            <div class="admin-login-language" aria-label="Language">
+                <button type="button" id="languageUk" aria-pressed="true">UA</button>
+                <span class="admin-login-language-divider" aria-hidden="true"></span>
+                <button type="button" id="languageEn" aria-pressed="false">EN</button>
+            </div>
+        </footer>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -55,9 +366,80 @@
             }
         );
 
+        const translations = {
+            uk: {
+                brand: "Сайт журналіста",
+                title: "Вхід до адмінпанелі",
+                emailLabel: "Електронна пошта",
+                emailPlaceholder: "Ваша електронна пошта",
+                passwordLabel: "Пароль",
+                passwordPlaceholder: "Ваш пароль",
+                forgot: "Забули пароль?",
+                submit: "Увійти",
+                submitting: "Входимо…",
+                sending: "Надсилаємо…",
+                enterEmail: "Спочатку введіть електронну пошту, на яку створено обліковий запис.",
+                recoverySent: "Якщо для цієї адреси існує обліковий запис, лист із посиланням для відновлення надіслано. Перевірте пошту та папку «Спам».",
+                recoveryError: "Не вдалося надіслати лист: ",
+                loginError: "Не вдалося увійти. Перевірте пошту та пароль."
+            },
+            en: {
+                brand: "Journalist Website",
+                title: "Admin Panel Login",
+                emailLabel: "Email address",
+                emailPlaceholder: "Your email address",
+                passwordLabel: "Password",
+                passwordPlaceholder: "Your password",
+                forgot: "Forgot password?",
+                submit: "Sign in",
+                submitting: "Signing in…",
+                sending: "Sending…",
+                enterEmail: "Please enter the email address associated with your account first.",
+                recoverySent: "If an account exists for this address, a password reset email has been sent. Please check your inbox and spam folder.",
+                recoveryError: "Could not send the email: ",
+                loginError: "Sign-in failed. Please check your email and password."
+            }
+        };
+
+        let currentLanguage = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "uk";
+
         const form = document.getElementById("loginForm");
         const button = document.getElementById("loginButton");
         const message = document.getElementById("loginMessage");
+        const forgotButton = document.getElementById("forgotPasswordButton");
+        const emailInput = document.getElementById("email");
+        const languageUk = document.getElementById("languageUk");
+        const languageEn = document.getElementById("languageEn");
+
+        function setLanguage(language) {
+            currentLanguage = language === "en" ? "en" : "uk";
+            const copy = translations[currentLanguage];
+
+            document.documentElement.lang = currentLanguage;
+            document.title = copy.title;
+
+            document.querySelectorAll("[data-i18n]").forEach((element) => {
+                const key = element.dataset.i18n;
+                if (copy[key]) element.textContent = copy[key];
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+                const key = element.dataset.i18nPlaceholder;
+                if (copy[key]) element.placeholder = copy[key];
+            });
+
+            languageUk.setAttribute("aria-pressed", String(currentLanguage === "uk"));
+            languageEn.setAttribute("aria-pressed", String(currentLanguage === "en"));
+
+            const url = new URL(window.location.href);
+            if (currentLanguage === "en") url.searchParams.set("lang", "en");
+            else url.searchParams.delete("lang");
+            window.history.replaceState({}, "", url);
+        }
+
+        languageUk.addEventListener("click", () => setLanguage("uk"));
+        languageEn.addEventListener("click", () => setLanguage("en"));
+        setLanguage(currentLanguage);
 
         client.auth.getSession().then(({ data, error }) => {
             if (!error && data.session) {
@@ -65,14 +447,44 @@
             }
         });
 
+        forgotButton.addEventListener("click", async () => {
+            const copy = translations[currentLanguage];
+            const email = emailInput.value.trim();
+
+            if (!email) {
+                message.textContent = copy.enterEmail;
+                emailInput.focus();
+                return;
+            }
+
+            forgotButton.disabled = true;
+            forgotButton.textContent = copy.sending;
+            message.textContent = "";
+
+            const { error } = await client.auth.resetPasswordForEmail(email, {
+                redirectTo: window.location.origin + "/admin/reset-password.html"
+            });
+
+            if (error) {
+                message.textContent = copy.recoveryError + error.message;
+                console.error("Помилка відновлення пароля:", error);
+            } else {
+                message.textContent = copy.recoverySent;
+            }
+
+            forgotButton.disabled = false;
+            forgotButton.textContent = copy.forgot;
+        });
+
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
 
+            const copy = translations[currentLanguage];
             button.disabled = true;
-            button.textContent = "Входимо...";
+            button.textContent = copy.submitting;
             message.textContent = "";
 
-            const email = document.getElementById("email").value.trim();
+            const email = emailInput.value.trim();
             const password = document.getElementById("password").value;
 
             const { error } = await client.auth.signInWithPassword({
@@ -81,11 +493,10 @@
             });
 
             if (error) {
-                message.textContent =
-                    "Не вдалося увійти. Перевірте пошту та пароль.";
+                message.textContent = copy.loginError;
                 console.error("Помилка входу:", error);
                 button.disabled = false;
-                button.textContent = "Увійти";
+                button.textContent = copy.submit;
                 return;
             }
 

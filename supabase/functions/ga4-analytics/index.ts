@@ -24,6 +24,7 @@ Deno.serve(async(req)=>{
     const url=Deno.env.get("SUPABASE_URL")!,anon=Deno.env.get("SUPABASE_ANON_KEY")!,service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const caller=createClient(url,anon,{global:{headers:{Authorization:auth}}});const {data:{user}}=await caller.auth.getUser();if(!user)return json({error:"Unauthorized"},401);
     const admin=createClient(url,service);const {data:profile}=await admin.from("profiles").select("role").eq("id",user.id).maybeSingle();if(profile?.role!=="admin")return json({error:"Admin access required"},403);
+    if(Deno.env.get("GA4_ENABLED")!=="true")return json({error:"GA4 analytics is disabled in this environment."},503);
     const propertyId=Deno.env.get("GA4_PROPERTY_ID"),saRaw=Deno.env.get("GA4_SERVICE_ACCOUNT_JSON");if(!propertyId||!saRaw)return json({error:"GA4 is not configured yet. Add GA4_PROPERTY_ID and GA4_SERVICE_ACCOUNT_JSON Supabase secrets."},503);
     const sa=JSON.parse(saRaw);const token=await googleToken(sa);
     const endpoint=`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`;

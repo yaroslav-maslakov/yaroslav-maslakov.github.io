@@ -34,7 +34,8 @@
             >
 
             <button type="submit" id="loginButton">Увійти</button>
-            <p id="loginMessage" role="alert"></p>
+            <button type="button" id="forgotPasswordButton" class="admin-button" style="margin-top:10px;background:transparent;color:#6e2235;border:1px solid #cdb7b8">Забули пароль?</button>
+            <p id="loginMessage" role="alert" aria-live="polite"></p>
         </form>
     </main>
 
@@ -58,11 +59,39 @@
         const form = document.getElementById("loginForm");
         const button = document.getElementById("loginButton");
         const message = document.getElementById("loginMessage");
+        const forgotButton = document.getElementById("forgotPasswordButton");
 
         client.auth.getSession().then(({ data, error }) => {
             if (!error && data.session) {
                 window.location.replace("/admin/index.html");
             }
+        });
+
+        forgotButton.addEventListener("click", async () => {
+            const email = document.getElementById("email").value.trim();
+            if (!email) {
+                message.textContent = "Спочатку введіть електронну пошту, на яку створено обліковий запис.";
+                document.getElementById("email").focus();
+                return;
+            }
+
+            forgotButton.disabled = true;
+            forgotButton.textContent = "Надсилаємо…";
+            message.textContent = "";
+
+            const { error } = await client.auth.resetPasswordForEmail(email, {
+                redirectTo: window.location.origin + "/admin/reset-password.html"
+            });
+
+            if (error) {
+                message.textContent = "Не вдалося надіслати лист: " + error.message;
+                console.error("Помилка відновлення пароля:", error);
+            } else {
+                message.textContent = "Якщо для цієї адреси існує обліковий запис, лист із посиланням для відновлення надіслано. Перевірте пошту та папку «Спам».";
+            }
+
+            forgotButton.disabled = false;
+            forgotButton.textContent = "Забули пароль?";
         });
 
         form.addEventListener("submit", async (event) => {

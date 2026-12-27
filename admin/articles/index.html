@@ -513,7 +513,7 @@
                             id="applyArticleFilters"
                             class="admin-button admin-button-primary"
                         >
-                            ЗАСТОСУВАТИ ФІЛЬТРИ
+                            ЗАСТОСУВАТИ
                         </button>
 
                         <button
@@ -521,8 +521,8 @@
                             id="resetArticleFilters"
                             class="admin-button"
                         >
-                            СКИНУТИ ФІЛЬТРИ
-                        </button>
+                            СКИНУТИ
+                        </button><button type="button" class="admin-button admin-collapse-filters" data-collapse-filters>ЗГОРНУТИ</button>
 
                     </div>
 
@@ -4933,7 +4933,9 @@
 
         loadArticles();
 
-    </script>
+    
+document.querySelector('[data-collapse-filters]')?.addEventListener('click',()=>{const panel=document.getElementById('articleFiltersPanel');if(panel){panel.style.display='none';panel.setAttribute('aria-hidden','true');}const toggle=document.getElementById('toggleArticleFilters');if(toggle)toggle.setAttribute('aria-expanded','false');});
+</script>
 
 
 

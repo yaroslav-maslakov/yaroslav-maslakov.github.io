@@ -94,6 +94,14 @@
 
     updateCertificateTabs();
 
+    function localizedCertificateField(certificate, baseField, englishField) {
+        const isEnglish = document.documentElement.lang === "en";
+        const current = isEnglish ? certificate[englishField] : certificate[baseField];
+        const alternate = isEnglish ? certificate[baseField] : certificate[englishField];
+        const hasValue = value => value !== null && value !== undefined && String(value).trim() !== "";
+        return hasValue(current) ? current : hasValue(alternate) ? alternate : "";
+    }
+
     async function loadCertificates() {
 
         try {
@@ -141,19 +149,13 @@
                     return `
                         <article class="certificate-card">
 
-                            <h3>
-                                ${escapeHtml(
-                                    certificate.title_en ||
-                                    certificate.title
-                                )}
-                            </h3>
+                            ${localizedCertificateField(certificate, "title", "title_en") ? `
+                            <h3>${escapeHtml(localizedCertificateField(certificate, "title", "title_en"))}</h3>
+                            ` : ""}
 
-                            <p class="certificate-organization">
-                                ${escapeHtml(
-                                    certificate.organization_en ||
-                                    certificate.organization
-                                )}
-                            </p>
+                            ${localizedCertificateField(certificate, "organization", "organization_en") ? `
+                            <p class="certificate-organization">${escapeHtml(localizedCertificateField(certificate, "organization", "organization_en"))}</p>
+                            ` : ""}
 
                             <p class="certificate-meta">
                                 ${date}
@@ -165,25 +167,7 @@
                                     : ""}
                             </p>
 
-                            ${
-                                certificate.description_en
-                                ? `
-                                    <p>
-                                        ${escapeHtml(
-                                            certificate.description_en
-                                        )}
-                                    </p>
-                                `
-                                : certificate.description
-                                ? `
-                                    <p>
-                                        ${escapeHtml(
-                                            certificate.description
-                                        )}
-                                    </p>
-                                `
-                                : ""
-                            }
+                            ${localizedCertificateField(certificate, "description", "description_en") ? `<p>${escapeHtml(localizedCertificateField(certificate, "description", "description_en"))}</p>` : ""}
 
                             ${
                                 certificate.file_url

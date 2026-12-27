@@ -1,1 +1,238 @@
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#061311}body{min-height:100vh;display:grid;place-items:center;padding:0;font-family:Georgia,serif}.eldaria-scene{position:relative;width:min(100vw,1536px);aspect-ratio:3/2;overflow:hidden;background:#071b19;box-shadow:0 24px 90px #000a}.book-art{display:block;width:100%;height:100%;object-fit:cover}.book-hotspot{position:absolute;top:64.4%;height:9.2%;width:31.5%;display:grid;place-items:center;text-decoration:none;color:transparent;border-radius:999px;outline:1px solid transparent;transition:filter .2s,outline-color .2s,box-shadow .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.book-hotspot.read{left:15.5%}.book-hotspot.adventure{left:53.5%}.book-hotspot span{position:absolute;inset:0;display:block;font-size:0}.book-hotspot:hover,.book-hotspot:focus-visible{outline:2px solid #f3d58b;outline-offset:3px;filter:brightness(1.13);box-shadow:0 0 24px #f4c96b99}.book-hotspot:focus-visible{outline-width:3px}.book-hotspot:active,.book-hotspot.pressed{filter:brightness(1.28);transform:scale(.985)}.account-link{position:absolute;right:2.5%;top:2.8%;padding:9px 15px;border:1px solid #e1c17a88;border-radius:3px;background:#071b19bb;color:#f5dfac;text-decoration:none;font:600 clamp(9px,1vw,13px) Arial,sans-serif;letter-spacing:.08em;opacity:.9}.account-link:hover{background:#123b32}.account-link span{margin-left:7px;color:#e6bd6a}.scene-caption{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);margin:0;color:#e8d39d;font:clamp(7px,.8vw,11px) Arial,sans-serif;letter-spacing:.25em;text-shadow:0 2px 5px #000;white-space:nowrap}@media(max-width:600px){body{display:block}.eldaria-scene{width:100vw;min-height:100svh;aspect-ratio:auto;display:flex;align-items:center}.book-art{width:100%;height:auto;object-fit:contain}.book-hotspot{top:64.2%;height:9.4%;min-height:42px;width:32%}.book-hotspot.read{left:15.3%}.book-hotspot.adventure{left:53.4%}.account-link{top:10px;right:10px;padding:8px 10px}.scene-caption{bottom:8px}}@media(prefers-reduced-motion:reduce){.book-hotspot{transition:none}}
+:root {
+  color-scheme: dark;
+  --gold: #f2d28b;
+  --deep-green: #071b19;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: #061311;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: Georgia, serif;
+}
+
+.eldaria-scene {
+  position: relative;
+  width: min(100vw, 1536px, 150svh);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  isolation: isolate;
+  background: #071b19;
+  box-shadow: 0 24px 90px #000a;
+}
+
+.book-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Активні зони задані у відсотках від оригінальної ілюстрації 3:2.
+   Тому їхні координати й розміри масштабуються разом із книгою. */
+.book-hotspot {
+  position: absolute;
+  z-index: 2;
+  top: 67.8%;
+  height: 12.0%;
+  display: block;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: transparent;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease,
+    transform 140ms ease;
+}
+
+.book-hotspot.read {
+  left: 15.2%;
+  width: 30.0%;
+}
+
+.book-hotspot.adventure {
+  left: 54.3%;
+  width: 32.0%;
+}
+
+/* М’який золотий відблиск поверх намальованої кнопки — без різкої рамки. */
+@media (hover: hover) and (pointer: fine) {
+  .book-hotspot:hover {
+    background: radial-gradient(ellipse at center, #ffe7a52b 0%, #e9b95717 58%, transparent 78%);
+    border-color: #f5d99555;
+    box-shadow:
+      inset 0 0 18px #ffe7a52b,
+      0 0 22px #e6bd6b35;
+    filter: brightness(1.07);
+  }
+}
+
+.book-hotspot:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  background: #f4d28b20;
+  box-shadow: inset 0 0 16px #ffe7a52b, 0 0 18px #e6bd6b35;
+}
+
+.book-hotspot:active {
+  background: #f5d99538;
+  box-shadow: inset 0 0 22px #ffe7a555;
+  filter: brightness(1.12);
+  transform: scale(.985);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.account-link {
+  position: absolute;
+  z-index: 3;
+  top: 2.8%;
+  right: 2.5%;
+  padding: 9px 15px;
+  border: 1px solid #e1c17a88;
+  border-radius: 3px;
+  background: #071b19bb;
+  color: #f5dfac;
+  text-decoration: none;
+  font: 600 clamp(9px, 1vw, 13px) Arial, sans-serif;
+  letter-spacing: .08em;
+  opacity: .92;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.account-link:hover,
+.account-link:focus-visible {
+  background: #123b32;
+  border-color: #f2d28b;
+}
+
+.account-link span {
+  margin-left: 7px;
+  color: #e6bd6a;
+}
+
+.scene-caption {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 1.5%;
+  transform: translateX(-50%);
+  margin: 0;
+  color: #e8d39d;
+  font: clamp(7px, .8vw, 11px) Arial, sans-serif;
+  letter-spacing: .25em;
+  text-shadow: 0 2px 5px #000;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* На мобільних і компактних планшетах портретний режим просить повернути пристрій. */
+.orientation-notice {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 1024px) and (pointer: coarse) {
+  body { display: block; }
+
+  .eldaria-scene {
+    display: none;
+  }
+
+  .orientation-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+    background:
+      radial-gradient(ellipse at 50% 42%, #174237 0%, #0a211d 48%, #040d0c 100%);
+    color: #f3dfb2;
+    text-align: center;
+  }
+
+  .orientation-card {
+    width: min(100%, 360px);
+    padding: 32px 24px;
+    border: 1px solid #c8a45d66;
+    background: linear-gradient(145deg, #102d26dd, #071512ee);
+    box-shadow: 0 18px 60px #0008, inset 0 0 32px #d7b66a0d;
+  }
+
+  .orientation-icon {
+    width: 76px;
+    height: 76px;
+    margin-bottom: 18px;
+    color: #e8c77f;
+    animation: gentle-tilt 2.8s ease-in-out infinite;
+  }
+
+  .orientation-card h1 {
+    margin: 0 0 12px;
+    font-size: clamp(23px, 6vw, 29px);
+    font-weight: 500;
+    color: #f4dfad;
+  }
+
+  .orientation-card p {
+    margin: 0;
+    color: #d6c49e;
+    font: 15px/1.65 Arial, sans-serif;
+  }
+}
+
+@keyframes gentle-tilt {
+  0%, 18%, 100% { transform: rotate(0deg); }
+  45%, 72% { transform: rotate(90deg); }
+}
+
+@media (orientation: landscape) and (pointer: coarse) {
+  .eldaria-scene {
+    width: min(100vw, 1536px, 150svh);
+  }
+
+  .account-link {
+    padding: clamp(5px, 1.1vh, 9px) clamp(8px, 1.2vw, 15px);
+  }
+}
+
+@media (max-height: 430px) and (orientation: landscape) {
+  .scene-caption { bottom: .8%; }
+  .account-link { top: 2%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

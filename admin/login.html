@@ -5,7 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Вхід в адмінпанель</title>
     <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="/assets/css/enhancements.css"></head>
+<link rel="stylesheet" href="/assets/css/enhancements.css">
+    <style>
+        .admin-login .forgot-password-row {
+            display: flex;
+            justify-content: flex-end;
+            margin: -2px 0 22px;
+        }
+
+        .admin-login .forgot-password-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 0;
+            border: 0;
+            background: transparent;
+            color: #6E2235;
+            font: 600 13px/1.4 Arial, sans-serif;
+            cursor: pointer;
+            transition: color .2s ease, opacity .2s ease;
+        }
+
+        .admin-login .forgot-password-link:hover {
+            color: #4A1725;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .admin-login .forgot-password-link:focus-visible {
+            outline: 2px solid #6E2235;
+            outline-offset: 4px;
+            border-radius: 2px;
+        }
+
+        .admin-login .forgot-password-link:disabled {
+            opacity: .55;
+            cursor: wait;
+        }
+
+        .admin-login .forgot-password-link svg {
+            width: 15px;
+            height: 15px;
+            flex: 0 0 15px;
+        }
+    </style>
+</head>
 <body class="admin-login-page">
 
     <main class="admin-login">
@@ -33,8 +77,16 @@
                 required
             >
 
+            <div class="forgot-password-row">
+                <button type="button" id="forgotPasswordButton" class="forgot-password-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="8" cy="15" r="4"></circle>
+                        <path d="m11 12 8-8 3 3-2 2-2-2-2 2 2 2-2 2"></path>
+                    </svg>
+                    <span>Забули пароль?</span>
+                </button>
+            </div>
             <button type="submit" id="loginButton">Увійти</button>
-            <button type="button" id="forgotPasswordButton" class="admin-button" style="margin-top:10px;background:transparent;color:#6e2235;border:1px solid #cdb7b8">Забули пароль?</button>
             <p id="loginMessage" role="alert" aria-live="polite"></p>
         </form>
     </main>

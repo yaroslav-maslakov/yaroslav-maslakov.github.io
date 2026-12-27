@@ -96,6 +96,16 @@
     </section>
   </main>
 
+  <button class="back-to-top" type="button" aria-label="Повернутися на початок сторінки" title="На початок сторінки"><span aria-hidden="true">↑</span></button>
+  <script>
+    (() => {
+      const button = document.querySelector(".back-to-top");
+      const update = () => button.classList.toggle("is-visible", window.scrollY > 320);
+      window.addEventListener("scroll", update, { passive: true });
+      update();
+      button.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    })();
+  </script>
   <footer class="site-footer"><a class="brand footer-brand" href="/eldaria/"><span class="brand-mark">✧</span><span><strong>ЕЛЬДАРІЯ</strong><small>ХРОНІКИ ЗАБУТИХ КОРОЛІВСТВ</small></span></a><span>Історія триває там, де починається твій вибір.</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">На початок ↑</a></footer>
 </body>
 </html>

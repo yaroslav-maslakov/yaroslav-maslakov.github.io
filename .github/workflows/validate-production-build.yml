@@ -1,6 +1,9 @@
 name: Validate production build (no deployment)
 
 on:
+  push:
+    branches:
+      - production/prepare-env-config
   workflow_dispatch:
 
 permissions:

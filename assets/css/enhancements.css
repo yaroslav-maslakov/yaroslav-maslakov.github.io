@@ -492,3 +492,55 @@ body:has(.admin-nav) .admin-header-actions .admin-logout-link {
   }
 }
 
+/* Individual material page: responsive headline and tighter intro-to-body rhythm */
+.material-article > .page-header {
+  margin-bottom: 24px;
+}
+
+.material-article > .page-header h1 {
+  max-width: 100%;
+  font-size: clamp(1.85rem, 4.8vw, 3rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.material-article > .page-header .material-lead {
+  margin-top: 12px;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.material-article > .material-cover {
+  margin-top: 22px;
+  margin-bottom: 24px;
+}
+
+.material-article > .material-body {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .material-article > .page-header {
+    margin-bottom: 18px;
+  }
+
+  .material-article > .page-header h1 {
+    font-size: clamp(1.65rem, 7vw, 2.25rem);
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+  }
+
+  .material-article > .page-header .material-lead {
+    margin-top: 9px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .material-article > .material-cover {
+    margin-top: 16px;
+    margin-bottom: 18px;
+  }
+}

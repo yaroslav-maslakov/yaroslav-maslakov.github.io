@@ -81,6 +81,8 @@ button{font:inherit}
 .spread.single-page .chapter-ribbon{margin-bottom:10px}
 .spread.single-page .right-page .gold-divider{margin:12px auto 18px}
 .spread.single-page .folio-number{bottom:5%}
+.tome:has(.spread.single-page) + .book-controls{left:34%;width:32%;gap:clamp(5px,1vw,14px);padding-inline:8px}
+.tome:has(.spread.single-page) + .book-controls .book-tool{font-size:clamp(10px,.95vw,14px)}
 .library.night .spread{filter:brightness(.78) sepia(.12)}.library.night .library-light{opacity:.35}
 @media(max-width:760px){
  .library{padding:0}

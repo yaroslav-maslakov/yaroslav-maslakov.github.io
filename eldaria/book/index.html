@@ -49,12 +49,15 @@
         </article>
         <div class="gutter"></div>
         <div class="clasp clasp-left"><span>◆</span></div><div class="clasp clasp-right"><span>◆</span></div>
+        <button type="button" class="page-turn page-turn-prev" id="page-prev" aria-label="Попередня сторінка" title="Назад"><span aria-hidden="true">‹</span></button>
+        <button type="button" class="page-turn page-turn-next" id="page-next" aria-label="Наступна сторінка" title="Вперед"><span aria-hidden="true">›</span></button>
       </div>
       <div class="bookmark" aria-hidden="true"><span>♧</span></div>
     </div>
     <div class="book-controls">
       <button type="button" class="book-tool" id="contents-toggle"><span>❧</span> Зміст</button>
       <button type="button" class="book-tool" data-font="down">A−</button><span class="tool-label">РОЗМІР ЛІТЕР</span><button type="button" class="book-tool" data-font="up">A+</button>
+      <label class="page-jump" for="page-number"><span>СТОР.</span><input id="page-number" type="number" min="1" step="1" value="7" inputmode="numeric" aria-label="Номер сторінки"><span class="page-total">/ —</span></label>
       <button type="button" class="book-tool" id="view-toggle"><span>▤</span> Одна сторінка</button>
       <button type="button" class="book-tool moon-tool" id="light-toggle" aria-label="Змінити освітлення">☾</button>
     </div>

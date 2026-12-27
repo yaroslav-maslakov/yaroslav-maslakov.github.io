@@ -123,7 +123,6 @@
         type="text"
         id="title"
         placeholder="Назва сертифіката"
-        required
     >
 
 </div>
@@ -1007,12 +1006,14 @@ const searchOrganizationEn =
         item.className = "certificate-card";
         item.dataset.certificateId = certificate.id;
 
+        const titleValue = [certificate.title, certificate.title_en].find(value => value != null && String(value).trim() !== "");
+        const organizationValue = [certificate.organization, certificate.organization_en].find(value => value != null && String(value).trim() !== "");
         const title = document.createElement("h3");
-        title.textContent = certificate.title;
+        title.textContent = titleValue || "";
 
         const organization = document.createElement("p");
         organization.className = "certificate-organization";
-        organization.textContent = certificate.organization;
+        organization.textContent = organizationValue || "";
 
         const date = document.createElement("p");
         date.className = "certificate-date";
@@ -1240,13 +1241,6 @@ editButton.addEventListener("click", function() {
         const newOrganizationEn = organizationEnInput.value.trim();
         const newDescriptionEn = descriptionEnInput.value.trim();
 
-        if (!newTitle) {
-            titleInput.classList.add("admin-field-invalid");
-            titleInput.focus();
-            alert("Назва сертифіката не може бути порожньою.");
-            return;
-        }
-
         if (!newOrganization) {
             organizationInput.classList.add("admin-field-invalid");
             organizationInput.focus();
@@ -1356,8 +1350,14 @@ editButton.addEventListener("click", function() {
 
         const titleElement = card.querySelector("h3");
 
-        if (titleElement) {
+        if (titleElement && newTitle) {
             titleElement.textContent = newTitle;
+        } else if (titleElement) {
+            titleElement.remove();
+        } else if (newTitle) {
+            const heading = document.createElement("h3");
+            heading.textContent = newTitle;
+            card.insertBefore(heading, card.firstChild);
         }
 
         const categoryElement = card.querySelector(".certificate-category");
@@ -1488,8 +1488,8 @@ editButton.addEventListener("click", function() {
         category.textContent = certificate.certificate_type === "participation" ? "Сертифікати підтвердження участі" : "Освітні сертифікати";
 
         item.appendChild(category);
-        item.appendChild(title);
-        item.appendChild(organization);
+        if (titleValue) item.appendChild(title);
+        if (organizationValue) item.appendChild(organization);
         item.appendChild(date);
         item.appendChild(details);
         item.appendChild(publishLabel);

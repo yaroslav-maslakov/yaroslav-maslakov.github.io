@@ -2554,7 +2554,17 @@ document.addEventListener("DOMContentLoaded", function () {
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',reorder,{once:true}); else reorder();
 })();
 </script>
-<script src="/assets/js/admin-ui.js">document.querySelector('[data-collapse-filters]')?.addEventListener('click',()=>{const panel=document.getElementById('filtersPanel');if(panel){panel.style.display='none';panel.setAttribute('aria-hidden','true');}const toggle=document.getElementById('filtersToggle');if(toggle)toggle.setAttribute('aria-expanded','false');});
+<script src="/assets/js/admin-ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const collapseButton=document.querySelector('[data-collapse-filters]');
+  collapseButton?.addEventListener('click',()=>{
+    const panel=document.getElementById('filtersPanel');
+    if(panel){panel.style.display='none';panel.setAttribute('aria-hidden','true');}
+    const toggle=document.getElementById('filtersToggle');
+    if(toggle)toggle.setAttribute('aria-expanded','false');
+  });
+});
 </script>
 </body>
 

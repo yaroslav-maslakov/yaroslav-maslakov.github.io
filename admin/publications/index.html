@@ -4688,7 +4688,8 @@ loadPublications();
 })();
 </script>
 
-<script src="/assets/js/admin-ui.js">
+<script src="/assets/js/admin-ui.js"></script>
+<script>
 document.querySelector('[data-collapse-filters]')?.addEventListener('click',()=>{const panel=document.getElementById('publicationFiltersPanel');if(panel){panel.style.display='none';panel.setAttribute('aria-hidden','true');}const toggle=document.getElementById('togglePublicationFilters');if(toggle)toggle.setAttribute('aria-expanded','false');});
 </script>
 </body>

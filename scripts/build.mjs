@@ -32,12 +32,16 @@ if (process.argv.includes("--check-only")) {
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 const excluded = new Set([".git", "node_modules", "dist", ".wrangler"]);
-fs.cpSync(root, out, {
-  recursive: true,
-  filter: source => !excluded.has(path.basename(source)) &&
-    !source.includes(path.sep + ".git" + path.sep) &&
-    !source.includes(path.sep + "node_modules" + path.sep)
-});
+for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+  if (excluded.has(entry.name)) continue;
+  const source = path.join(root, entry.name);
+  fs.cpSync(source, path.join(out, entry.name), {
+    recursive: true,
+    filter: item => !item.includes(path.sep + ".git" + path.sep) &&
+      !item.includes(path.sep + "node_modules" + path.sep) &&
+      !item.includes(path.sep + "dist" + path.sep)
+  });
+}
 const configPath = path.join(out, "assets", "js", "app-config.js");
 fs.mkdirSync(path.dirname(configPath), { recursive: true });
 fs.writeFileSync(configPath, `// Generated during build. Public browser configuration only.

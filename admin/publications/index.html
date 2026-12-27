@@ -4649,11 +4649,18 @@ loadPublications();
         const source=form.querySelector(sourceSel),target=form.querySelector(targetSel);
         if(!source||!target||source.dataset.translationAction==='1') return;
         const button=makeButton(label,source,target,lang);
-        source.insertAdjacentElement('afterend',button); source.dataset.translationAction='1';
+        button.dataset.translationSource=sourceSel;
+        button.dataset.translationTarget=targetSel;
+        button.dataset.translationLanguage=lang;
+        target.insertAdjacentElement('afterend',button);
+        source.dataset.translationAction='1';
       });
       const titleUA=form.querySelector('.edit-title-ua'),titleEN=form.querySelector('.edit-title-en');
       if(titleUA&&titleEN&&!titleUA.dataset.translationAction){
         const button=makeButton('ЗАПРОПОНУВАТИ УКРАЇНСЬКУ',titleEN,titleUA,'UK');
+        button.dataset.translationSource='.edit-title-en';
+        button.dataset.translationTarget='.edit-title-ua';
+        button.dataset.translationLanguage='UK';
         titleUA.insertAdjacentElement('afterend',button);titleUA.dataset.translationAction='1';
       }
     });

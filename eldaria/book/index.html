@@ -1,83 +1,68 @@
 <!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07110f">
-  <meta name="description" content="Відкрий старовинну книгу Ельдарії — Хроніки Забутих Королівств.">
-  <title>Хроніки Забутих Королівств — Ельдарія</title>
-  <link rel="stylesheet" href="/eldaria/eldaria.css">
-  <link rel="stylesheet" href="/eldaria/book/book.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07130f"><meta name="description" content="Хроніки Забутих Королівств — книга світу Ельдарії">
+<title>Ельдарія — Хроніки Забутих Королівств</title>
+<link rel="stylesheet" href="/eldaria/book/book.css">
 </head>
-<body class="book-page">
-  <main class="library" id="library">
-    <div class="library-haze" aria-hidden="true"></div>
-    <div class="library-stars" aria-hidden="true"></div>
-    <a class="back-to-world" href="/eldaria/" aria-label="Повернутися до світу Ельдарії"><span>✧</span> До Ельдарії</a>
-
-    <section class="book-experience" aria-label="Старовинна книга Ельдарії">
-      <div class="book-intro" id="book-intro">
-        <p class="intro-overline"><span>✦</span> ЗАПОВІТ ЗАБУТИХ ЧАСІВ <span>✦</span></p>
-        <h1>Хроніки<br><em>Забутих Королівств</em></h1>
-        <p class="intro-subtitle">Деякі історії не зникають. Вони лише чекають, поки хтось наважиться їх відкрити.</p>
-        <button class="open-book" id="open-book" type="button">
-          <span class="open-book-art" aria-hidden="true">
-            <span class="cover-spine"></span><span class="cover-jewel">✧</span>
-            <span class="cover-title">ХРОНІКИ<br><i>ЗАБУТИХ</i><br>КОРОЛІВСТВ</span>
-            <span class="cover-subtitle">ЕЛЬДАРІЯ</span>
-          </span>
-          <span class="open-invitation">Відкрити книгу <i>✧</i></span>
-        </button>
-        <p class="intro-whisper">Натисни на книгу, щоб розгорнути її сторінки</p>
+<body class="folio">
+<main class="library">
+  <div class="library-light" aria-hidden="true"></div><div class="library-shelves" aria-hidden="true"></div>
+  <a class="back-link" href="/eldaria/"><span>‹</span> Повернутися до Ельдарії</a>
+  <section class="tome-wrap" aria-label="Книга Ельдарії">
+    <div class="tome-top"><span>✦</span> ХРОНІКИ ЗАБУТИХ КОРОЛІВСТВ <span>✦</span></div>
+    <div class="tome" id="tome">
+      <div class="tome-edge"></div><div class="tome-cover">
+        <div class="cover-ridge"></div>
+        <div class="cover-plate"><span class="cover-tree">♧</span><span>ХРОНІКИ ЗАБУТИХ КОРОЛІВСТВ</span><small>ЕЛЬДАРІЯ</small></div>
+        <div class="cover-gem"></div>
       </div>
-
-      <section class="open-volume" id="open-volume" aria-label="Відкрита книга" hidden>
-        <div class="volume-topline">
-          <span class="volume-sigil">✧</span>
-          <span>ХРОНІКИ ЗАБУТИХ КОРОЛІВСТВ</span>
-          <button type="button" id="close-book" class="close-book" aria-label="Закрити книгу">×</button>
-        </div>
-
-        <div class="book-spread" id="book-spread">
-          <aside class="book-page-leaf contents-leaf">
-            <div class="page-ornament top-ornament">❧</div>
-            <p class="page-kicker">ЛІТОПИС ЕЛЬДАРІЇ</p>
-            <h2>Зміст</h2>
-            <div class="contents-rule"><span>✦</span></div>
-            <p class="contents-note">Шлях цієї оповіді ще не відкрито.</p>
-            <p class="contents-detail">Коли розділи роману будуть готові, вони з’являться на цих сторінках — у правильному порядку, як і належить справжньому літопису.</p>
-            <div class="page-bottom-mark">✧</div>
-            <span class="folio-number">I</span>
-          </aside>
-
-          <article class="book-page-leaf story-leaf">
-            <div class="page-ornament top-ornament">❧</div>
-            <p class="page-kicker">ПРОЛОГ</p>
-            <h2 id="chapter-title">Усе починається<br>з невідомого</h2>
-            <div class="illuminated-rule"><span>✦</span></div>
-            <p class="story-placeholder">На цій сторінці почнеться історія мандрівки до Ельдарії. Авторський текст буде додано після узгодження початку роману — без поспішних сюжетних рішень і вигаданих уривків.</p>
-            <div class="page-bottom-mark">❦</div>
-            <span class="folio-number">1</span>
-          </article>
-          <div class="book-gutter" aria-hidden="true"></div>
-        </div>
-
-        <div class="volume-controls">
-          <div class="ribbon-tabs" role="group" aria-label="Режим читання">
-            <button type="button" class="ribbon-tab active" data-view="pages" aria-pressed="true">Розворот</button>
-            <button type="button" class="ribbon-tab" data-view="scroll" aria-pressed="false">Суцільний текст</button>
+      <div class="spread" id="spread">
+        <aside class="page left-page">
+          <div class="page-frame"></div><div class="leaf-corner corner-a">❧</div><div class="leaf-corner corner-b">❧</div>
+          <div class="tree-emblem" aria-label="Сонячне дерево"><span>✺</span><b>♧</b></div>
+          <h1>Ельдарія</h1><p class="book-subtitle">Хроніки Забутих Королівств</p>
+          <div class="gold-divider"><i></i><span>✥</span><i></i></div>
+          <h2 class="contents-heading">Зміст</h2>
+          <nav class="contents" aria-label="Зміст книги">
+            <button type="button" class="chapter-link active"><span>I.</span><b>Пробудження Плетива</b><i></i><em>7</em></button>
+            <button type="button" class="chapter-link"><span>II.</span><b>Тіні минулого</b><i></i><em>41</em></button>
+            <button type="button" class="chapter-link"><span>III.</span><b>Серце Долин</b><i></i><em>78</em></button>
+            <button type="button" class="chapter-link"><span>IV.</span><b>Вогняні Гори</b><i></i><em>112</em></button>
+            <button type="button" class="chapter-link"><span>V.</span><b>Зоряні Ліси</b><i></i><em>149</em></button>
+          </nav>
+          <div class="page-landscape" aria-hidden="true"><span>♜</span><i></i><span>♧</span></div>
+          <span class="folio-number">✦ I ✦</span>
+        </aside>
+        <article class="page right-page">
+          <div class="page-frame"></div><div class="leaf-corner corner-c">❧</div><div class="leaf-corner corner-d">❧</div>
+          <div class="chapter-ribbon">РОЗДІЛ ПЕРШИЙ</div>
+          <h2 id="chapter-title">Пробудження Плетива</h2>
+          <div class="gold-divider"><i></i><span>✥</span><i></i></div>
+          <div class="story-copy">
+            <p class="dropcap">Тут почнеться історія мандрівки до Ельдарії. Сторінки цього літопису чекатимуть на справжній авторський текст — без поспішних сюжетних рішень і вигаданих уривків.</p>
+            <p>Коли рукопис буде готовий, кожен розділ матиме власний початок, а його сторінки збережуть єдину мову старовинного фоліанта: пергамент, золоте листя, смарагдові акценти та тихе світло Плетива.</p>
           </div>
-          <div class="page-tools" aria-label="Налаштування тексту">
-            <button type="button" data-font="down" aria-label="Зменшити літери">A−</button>
-            <span>РОЗМІР ТЕКСТУ</span>
-            <button type="button" data-font="up" aria-label="Збільшити літери">A+</button>
-          </div>
-        </div>
-        <p class="book-colophon"><span>✧</span> КНИГА ПЕРША <span>·</span> ЕЛЬДАРІЯ <span>✧</span></p>
-      </section>
-    </section>
-    <div class="library-footer"><span>СВІТ ЕЛЬДАРІЇ</span><i>✦</i><span>ІСТОРІЇ, ЩО НЕ ЗНИКАЮТЬ</span></div>
-  </main>
-  <script src="/eldaria/book/book.js" defer></script>
-</body>
-</html>
+          <div class="page-landscape right-landscape" aria-hidden="true"><span>♜</span><i></i><span>♧</span></div>
+          <span class="folio-number">✦ 7 ✦</span>
+        </article>
+        <div class="gutter"></div>
+        <div class="clasp clasp-left"><span>◆</span></div><div class="clasp clasp-right"><span>◆</span></div>
+      </div>
+      <div class="bookmark" aria-hidden="true"><span>♧</span></div>
+    </div>
+    <div class="book-controls">
+      <button type="button" class="book-tool back-tool" onclick="location.href='/eldaria/'">‹ До Ельдарії</button>
+      <span class="tool-divider"></span>
+      <button type="button" class="book-tool" id="contents-toggle"><span>❧</span> Зміст</button>
+      <button type="button" class="book-tool" data-font="down">A−</button><span class="tool-label">РОЗМІР ЛІТЕР</span><button type="button" class="book-tool" data-font="up">A+</button>
+      <button type="button" class="book-tool" id="view-toggle"><span>▤</span> Розворот</button>
+      <button type="button" class="book-tool moon-tool" id="light-toggle" aria-label="Змінити освітлення">☾</button>
+    </div>
+    <p class="tome-caption">КНИГА ПЕРША <span>✦</span> ЛІТОПИСИ ЕЛЬДАРІЇ</p>
+  </section>
+  <div class="library-candle candle-left" aria-hidden="true"></div><div class="library-candle candle-right" aria-hidden="true"></div>
+</main>
+<script src="/eldaria/book/book.js" defer></script>
+</body></html>

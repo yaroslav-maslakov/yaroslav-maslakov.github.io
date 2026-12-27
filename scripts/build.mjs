@@ -94,7 +94,8 @@ const wireGA4 = (dir, isAdmin = false) => {
       const configTag = '<script src="/assets/js/ga4-config.js"></script>';
       const loaderTag = '<script src="/assets/js/ga4-loader.js"></script>';
       if (!html.includes(configTag)) {
-        html = html.replace("</body>", configTag + (isAdmin ? "" : loaderTag) + "</body>");
+        html = html.replace("</head>", configTag + "</head>");
+        if (!isAdmin) html = html.replace("</body>", loaderTag + "</body>");
       } else if (!isAdmin && !html.includes(loaderTag)) {
         html = html.replace("</body>", loaderTag + "</body>");
       }

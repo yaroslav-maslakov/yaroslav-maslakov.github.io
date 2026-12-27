@@ -85,7 +85,7 @@ const scan = (dir) => {
       if (/https:\/\/[a-z0-9]+\.supabase\.co/i.test(text) || /sb_publishable_[A-Za-z0-9_-]+/.test(text)) {
         throw new Error(`Hard-coded Supabase configuration found in ${path.relative(out, file)}`);
       }
-      if (/SUPABASE_SERVICE_ROLE_KEY\\s*=|service_role\\s*[:=]\\s*["\x27`]/i.test(text)) {
+      if (/SUPABASE_SERVICE_ROLE_KEY\s*=|service_role\s*[:=]\s*["\x27`]/i.test(text)) {
         throw new Error(`Privileged service-role reference found in ${path.relative(out, file)}`);
       }
     }

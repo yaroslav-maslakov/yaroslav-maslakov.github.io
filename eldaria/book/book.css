@@ -15,25 +15,25 @@ button{font:inherit}
 .tome-wrap{width:min(100%,1500px);position:relative;margin:auto;filter:drop-shadow(0 26px 28px #000b)}
 .tome-top{text-align:center;margin:0 0 12px;color:#d7b66c;font:10px 'Cormorant Garamond',serif;letter-spacing:.35em}
 .tome-top span{padding:0 12px;color:#f1d58c}
-.tome{position:relative;padding:clamp(13px,1.7vw,26px);background:linear-gradient(90deg,#29180c,#98672d 1%,#d2aa5d 1.5%,#4d2d13 2.5%,#26170e 4%,#4a2d15 96%,#d2aa5d 98.5%,#95612c 99%,#21140c);border:2px solid #9a6b31;box-shadow:inset 0 0 0 3px #e0bd7166,inset 0 0 0 8px #301b0d,0 25px 55px #000b}
-.tome:before{content:"";position:absolute;inset:5px;border:1px solid #e5c77d;pointer-events:none;z-index:5}
-.tome-edge{position:absolute;left:1%;right:1%;bottom:-15px;height:20px;background:repeating-linear-gradient(0deg,#2b1a10 0 2px,#c6a05c 3px,#5b391a 4px);border-radius:0 0 45% 45%;z-index:-1}
-.tome-cover{position:absolute;inset:0;pointer-events:none;z-index:4;border:9px solid transparent;border-image:linear-gradient(135deg,#e0bd70,#573315,#c79b4b,#42250f) 1;box-shadow:inset 0 0 20px #170d08}
+.tome{position:relative;padding:0;background:transparent;border:0;box-shadow:none}
+.tome:before{display:none}
+.tome-edge{display:none}
+.tome-cover{display:none}
 .cover-ridge{position:absolute;inset:8px;border:1px solid #d9b86e;outline:1px solid #a77736;outline-offset:5px}
 .cover-plate{position:absolute;top:4%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;color:#d8b56b;font-size:8px;letter-spacing:.2em}
 .cover-tree{font-size:27px;color:#f2d28a;text-shadow:0 0 12px #f4d17b}
 .cover-plate small{font-size:7px;margin-top:3px}
 .cover-gem{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%) rotate(45deg);width:18px;height:18px;background:linear-gradient(135deg,#2b986a,#06462d);border:2px solid #e2bd6c;box-shadow:0 0 14px #27a66a77}
-.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:min(66vh,760px);overflow:visible;border:2px solid #a97b3c;background:#dfc18a;box-shadow:0 0 0 3px #301b0d,0 0 0 5px #d2ae69}
-.page{position:relative;min-width:0;overflow:hidden;padding:clamp(32px,4vw,66px) clamp(28px,4.2vw,72px) 48px;color:var(--ink);background-color:var(--paper);background-image:radial-gradient(ellipse at 10% 12%,#fff4cfcc,transparent 43%),radial-gradient(ellipse at 90% 90%,#946a332b,transparent 43%),repeating-linear-gradient(0deg,#7753290b 0 1px,transparent 1px 4px);box-shadow:inset 0 0 35px #7d54272b}
-.left-page{border-right:1px solid #9a733f;background-image:linear-gradient(90deg,#9c71352e,transparent 10%),radial-gradient(ellipse at 10% 12%,#fff4cfcc,transparent 43%),radial-gradient(ellipse at 90% 90%,#946a332b,transparent 43%),repeating-linear-gradient(0deg,#7753290b 0 1px,transparent 1px 4px)}
-.right-page{background-image:linear-gradient(270deg,#9c71352e,transparent 10%),radial-gradient(ellipse at 10% 12%,#fff4cfcc,transparent 43%),radial-gradient(ellipse at 90% 90%,#946a332b,transparent 43%),repeating-linear-gradient(0deg,#7753290b 0 1px,transparent 1px 4px)}
-.page-frame{position:absolute;inset:13px;border:1px solid #a67b3e;outline:1px solid #b28b4f66;outline-offset:4px;pointer-events:none}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;aspect-ratio:3/2;min-height:0;overflow:hidden;border:0;background:#d9b879 url("../assets/book/eldaria-folio-base.webp") center/100% 100% no-repeat;box-shadow:none}
+.page{position:relative;min-width:0;min-height:0;overflow:hidden;padding:14% 9% 12%;color:var(--ink);background:transparent;box-shadow:none}
+.left-page{border:0}
+.right-page{background:transparent}
+.page-frame{display:none}
 .page-frame:before,.page-frame:after{content:"❧";position:absolute;color:#a27a3c;font-size:34px}
 .page-frame:before{top:-13px;left:8px}.page-frame:after{right:8px;bottom:-13px;transform:rotate(180deg)}
-.leaf-corner{position:absolute;color:#a77935;font-size:38px;line-height:1}
+.leaf-corner{display:none}
 .corner-a{top:18px;left:21px}.corner-b{bottom:20px;left:21px;transform:rotate(-90deg)}.corner-c{top:18px;right:21px;transform:scaleX(-1)}.corner-d{bottom:20px;right:21px;transform:rotate(90deg)}
-.tree-emblem{width:76px;height:76px;margin:0 auto 4px;display:grid;place-items:center;position:relative;border:1px solid #b38a43;border-radius:50%;color:#9a702e;background:radial-gradient(circle,#f8e5b6,#c7a15d);box-shadow:0 0 0 4px #e8d3a0,0 0 0 5px #a37a3a}
+.tree-emblem{display:none}
 .tree-emblem span{position:absolute;top:2px;font-size:55px;color:#9b6c27}.tree-emblem b{font-size:43px;color:#76501d;z-index:1}
 .left-page h1{text-align:center;margin:2px 0 0;font:500 clamp(38px,5vw,72px)/.95 'IM Fell English',Georgia,serif;color:#5b3514;text-shadow:1px 1px #fff0c6,-1px -1px #a87939}
 .book-subtitle{text-align:center;margin:10px 0 0;font:600 clamp(16px,2vw,25px) 'Cormorant Garamond',serif;color:#51351e}
@@ -46,9 +46,9 @@ button{font:inherit}
 .chapter-link{display:flex;align-items:baseline;gap:9px;width:100%;border:0;background:transparent;padding:7px 9px;color:#493019;text-align:left;font:clamp(14px,1.45vw,21px) 'Cormorant Garamond',serif;cursor:pointer}
 .chapter-link span{font-weight:600}.chapter-link b{font-weight:600;white-space:nowrap}.chapter-link i{flex:1;border-bottom:1px dotted #8c6738;min-width:12px}.chapter-link em{font-style:normal}
 .chapter-link.active{background:linear-gradient(90deg,#0d4a31,#073b28);color:#f3d98f;border:1px solid #c79c4d;box-shadow:0 2px 7px #56371955;border-radius:3px}
-.page-landscape{position:absolute;bottom:34px;left:10%;right:10%;height:17%;border-bottom:1px solid #96703c;background:linear-gradient(0deg,#9d7c4b22,transparent);display:flex;align-items:end;justify-content:space-between;color:#866337;font-size:54px;opacity:.72;pointer-events:none}
+.page-landscape{display:none}
 .page-landscape i{height:1px;background:#94703d;flex:1;margin:0 9px 12px}
-.right-page{padding-top:clamp(45px,6vw,82px)}
+.right-page{padding-top:16%}
 .chapter-ribbon{width:max-content;max-width:85%;margin:0 auto 16px;padding:8px 35px;color:#5b3919;font:600 13px 'Cormorant Garamond',serif;letter-spacing:.12em;background:#d6b775;border:1px solid #9d7138;clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%)}
 .right-page h2{text-align:center;margin:0;color:#4c2d15;font:italic 500 clamp(29px,3.5vw,48px)/1.12 'IM Fell English',Georgia,serif}
 .right-page .gold-divider{margin:17px auto 24px}
@@ -57,11 +57,11 @@ button{font:inherit}
 .story-copy .dropcap:first-letter{float:left;padding:3px 10px 0 0;font:700 68px/.78 'IM Fell English',serif;color:#0d5739;text-shadow:1px 1px #d8b66c,-1px -1px #8b642f}
 .right-landscape{opacity:.32;bottom:27px;height:14%;z-index:0}
 .folio-number{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#8d672e;font:15px 'IM Fell English',serif;white-space:nowrap}
-.gutter{position:absolute;z-index:3;top:0;bottom:0;left:50%;width:38px;transform:translateX(-50%);background:linear-gradient(90deg,#49301900,#5d3c1d55 28%,#4b2d16aa 50%,#5d3c1d55 72%,#49301900);pointer-events:none}
-.clasp{position:absolute;z-index:6;top:43%;width:40px;height:78px;border:3px double #e1bc68;background:linear-gradient(135deg,#593714,#d4a84d,#6c431a);box-shadow:0 4px 10px #0008;display:grid;place-items:center}
+.gutter{display:none}
+.clasp{display:none}
 .clasp span{width:23px;height:23px;transform:rotate(45deg);display:grid;place-items:center;color:#b7f3d5;background:radial-gradient(circle at 35% 30%,#54dba2,#075235 65%,#02291c);border:2px solid #f1d58c;box-shadow:0 0 12px #35b77b77}
 .clasp-left{left:-26px;border-radius:7px 0 0 7px}.clasp-right{right:-26px;border-radius:0 7px 7px 0}
-.bookmark{position:absolute;z-index:7;left:29%;bottom:-75px;width:88px;height:155px;background:linear-gradient(90deg,#052b20,#0a6543 48%,#063423);border:3px double #d4ae5d;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 7px 15px #0008;display:grid;place-items:start center;padding-top:20px;color:#edcb79}
+.bookmark{display:none}
 .bookmark:before{content:"";position:absolute;inset:6px 7px 24px;border:1px solid #d8b86e}
 .bookmark span{font-size:43px;text-shadow:0 0 8px #e5bd5d}
 .book-controls{display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.8vw,27px);margin:22px auto 0;padding:9px 15px;border-top:1px solid #9b763d;border-bottom:1px solid #9b763d;background:linear-gradient(90deg,transparent,#08160fbb 12%,#08160fbb 88%,transparent);color:#d9bc78}
@@ -81,16 +81,13 @@ button{font:inherit}
  .tome-wrap{margin:auto 0;width:100%}
  .tome-top{font-size:8px}
  .tome{padding:9px}
- .spread{min-height:70vh;min-height:70svh;display:block}
+ .spread{width:100%;aspect-ratio:3/4;min-height:0;display:block;background-size:200% 100%;background-position:right center}
  .left-page{display:none}
- .page{min-height:70vh;min-height:70svh;padding:54px 28px 55px}
+ .page{min-height:0;height:100%;padding:17% 13% 15%}
  .right-page{border:0}
  .right-page h2{font-size:clamp(29px,8vw,40px)}
  .story-copy{font-size:clamp(17px,4.2vw,20px);line-height:1.65}
- .bookmark{left:12%;width:62px;height:115px;bottom:-55px}
- .bookmark span{font-size:31px}
- .clasp{width:27px;height:58px}.clasp-left{left:-17px}.clasp-right{right:-17px}
- .clasp span{width:17px;height:17px}
+
  .book-controls{flex-wrap:wrap;gap:10px 17px;margin-top:19px;padding:9px 4px}
  .tool-label{display:none}
  .book-tool{font-size:12px}

@@ -10,11 +10,13 @@
   if(matchMedia('(max-width:760px)').matches){left.style.display=left.style.display==='block'?'none':'block';document.querySelector('.right-page').style.display=left.style.display==='block'?'none':'block';}
   else left.scrollIntoView({behavior:'smooth',block:'nearest'});
  });
- document.getElementById('view-toggle').addEventListener('click',()=>{
-  const active=spread.classList.toggle('single-page');
-  document.getElementById('view-toggle').innerHTML=active?'<span>▤</span> Одна сторінка':'<span>▤</span> Розворот';
-  document.querySelector('.left-page').style.display=active?'none':'';
-  document.querySelector('.right-page').style.gridColumn=active?'1 / -1':'';
+ const viewToggle=document.getElementById('view-toggle');
+ viewToggle.addEventListener('click',()=>{
+  const singlePage=spread.classList.toggle('single-page');
+  viewToggle.innerHTML=singlePage?'<span>▤</span> Розворот':'<span>▤</span> Одна сторінка';
+  viewToggle.setAttribute('aria-label',singlePage?'Перейти до вигляду розворотом':'Перейти до вигляду однією сторінкою');
+  document.querySelector('.left-page').style.display=singlePage?'none':'';
+  document.querySelector('.right-page').style.gridColumn='';
  });
  document.getElementById('light-toggle').addEventListener('click',()=>{
   library.classList.toggle('night');

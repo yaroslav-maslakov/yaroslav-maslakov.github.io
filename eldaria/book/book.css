@@ -289,3 +289,96 @@ button{font:inherit}
 }
 
 [hidden]{display:none!important}
+
+
+/* Proportional page safe-areas: text follows the inner floral frame at every viewport. */
+.spread{--safe-top:17.2%;--safe-bottom:14.2%;--safe-left:10.4%;--safe-right:10.4%}
+.page{
+ padding:0!important;
+}
+.page > :not(.page-frame):not(.leaf-corner):not(.tree-emblem):not(.page-landscape):not(.folio-number){
+ position:relative;
+}
+.left-page > h1{margin-top:var(--safe-top)}
+.left-page > h1,
+.left-page > .book-subtitle,
+.left-page > .gold-divider,
+.left-page > .contents-heading,
+.left-page > .contents{
+ width:calc(100% - var(--safe-left) - var(--safe-right));
+ margin-left:var(--safe-left);
+ margin-right:var(--safe-right);
+}
+.left-page > .contents{max-height:calc(100% - var(--safe-top) - var(--safe-bottom) - 170px)}
+.right-page > .chapter-ribbon,
+.right-page > h2,
+.right-page > .gold-divider,
+.right-page > .story-copy{
+ width:calc(100% - var(--safe-left) - var(--safe-right));
+ margin-left:var(--safe-left);
+ margin-right:var(--safe-right);
+}
+.right-page > .chapter-ribbon{margin-top:var(--safe-top);margin-bottom:clamp(8px,1.2vw,18px)}
+.right-page > h2{margin-top:0}
+.right-page > .story-copy{
+ max-height:calc(100% - var(--safe-top) - var(--safe-bottom) - 155px);
+ overflow:auto;
+ padding:0 clamp(2px,.35vw,6px) 8px;
+}
+.page > .folio-number{bottom:calc(var(--safe-bottom)*.42)}
+/* The arrows sit on the book's two side mounts, not over the reading area. */
+.page-turn{
+ top:50%!important;
+ width:clamp(26px,3.1vw,44px)!important;
+ height:clamp(58px,8.5vw,112px)!important;
+ display:grid;
+ place-items:center;
+ border:1px solid #b28a47!important;
+ border-radius:7px 7px 5px 5px!important;
+ background:linear-gradient(90deg,#6f4a20,#e2c47e 24%,#a47735 48%,#f0d99b 72%,#795222)!important;
+ box-shadow:0 2px 5px #3e281477,inset 0 0 0 2px #f5dfaa55,inset 0 0 9px #56371499!important;
+ filter:none!important;
+}
+.page-turn:before{inset:5px 4px!important;border:1px solid #f3d994!important;border-radius:3px!important;transform:none!important;opacity:.8}
+.page-turn:after{content:"";display:none}
+.page-turn span{
+ display:grid;place-items:center;
+ width:72%;height:78%;
+ border:1px solid #f0d48b;
+ border-radius:50%;
+ color:#f7e5b4!important;
+ background:radial-gradient(circle at 35% 28%,#397c55,#10452f 65%,#08291e);
+ font:clamp(27px,3vw,40px)/1 Georgia,serif!important;
+ text-shadow:0 1px 3px #000!important;
+ margin:0!important;
+}
+.page-turn i{
+ position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+ color:#f4d58c!important;font:9px 'IM Fell English',serif!important;font-style:normal;
+}
+.page-turn-prev{left:1.15%!important;right:auto!important}
+.page-turn-next{right:1.15%!important;left:auto!important}
+.page-turn:hover{transform:translateY(-50%) scale(1.04)!important;filter:brightness(1.12)!important}
+.page-turn:active{transform:translateY(-50%) scale(.97)!important}
+.page-turn:disabled{opacity:.35!important}
+/* Keep the text inset tied to the folio artwork in single-leaf mode too. */
+.spread.single-page{--safe-top:13%;--safe-bottom:12%;--safe-left:11%;--safe-right:11%}
+.spread.single-page .right-page{padding:0!important}
+.spread.single-page .right-page > .chapter-ribbon{margin-top:var(--safe-top)}
+.spread.single-page .right-page > .story-copy{max-height:calc(100% - var(--safe-top) - var(--safe-bottom) - 150px)}
+.spread.single-page .page-turn-prev{left:-5.5%!important}
+.spread.single-page .page-turn-next{right:-5.5%!important}
+@media(max-width:760px){
+ .spread{--safe-top:17%;--safe-bottom:13%;--safe-left:10%;--safe-right:10%}
+ .left-page > h1{margin-top:var(--safe-top)}
+ .left-page > .contents{max-height:calc(100% - var(--safe-top) - var(--safe-bottom) - 125px)}
+ .right-page > .chapter-ribbon{margin-top:var(--safe-top);margin-bottom:clamp(5px,1vw,10px)}
+ .right-page > .story-copy{max-height:calc(100% - var(--safe-top) - var(--safe-bottom) - 125px)}
+ .page-turn{width:clamp(20px,4.3vw,30px)!important;height:clamp(46px,10vw,68px)!important}
+ .page-turn span{font-size:clamp(21px,4.4vw,30px)!important}
+ .page-turn-prev{left:.7%!important}
+ .page-turn-next{right:.7%!important}
+ .spread.single-page{--safe-top:15%;--safe-bottom:13%;--safe-left:11%;--safe-right:11%}
+ .spread.single-page .page-turn-prev{left:-5.5%!important}
+ .spread.single-page .page-turn-next{right:-5.5%!important}
+}

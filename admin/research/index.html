@@ -604,6 +604,7 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/app-config.js"></script>
 
 
 <link
@@ -627,11 +628,7 @@
  * =========================
  */
 
-const SUPABASE_URL =
-    "https://fjdwyhzfqchrnxozeitv.supabase.co";
-
-const SUPABASE_KEY =
-    "sb_publishable_FC0q0WxXkHjTN73GucTQng_bx8g3cmC";
+const { supabaseUrl: SUPABASE_URL, supabaseAnonKey: SUPABASE_KEY } = window.APP_CONFIG || {};
 
 
 const { createClient } =

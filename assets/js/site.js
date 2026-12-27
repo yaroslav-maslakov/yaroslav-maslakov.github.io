@@ -1,6 +1,5 @@
 (() => {
-  const SUPABASE_URL = "https://fjdwyhzfqchrnxozeitv.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_FC0q0WxXkHjTN73GucTQng_bx8g3cmC";
+  const { supabaseUrl: SUPABASE_URL, supabaseAnonKey: SUPABASE_KEY } = window.APP_CONFIG || {};
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const isEN = document.documentElement.lang === 'en';
   const t = (ua, en) => isEN ? en : ua;

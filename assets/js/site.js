@@ -1,22 +1,25 @@
 (() => {
-  const SUPABASE_URL = "https://jtplvfweyguheyqyewal.supabase.co";
-  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0cGx2ZndleWd1aGV5cXlld2FsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA4NzEyMzIsImV4cCI6MjEwNjQ0NzIzMn0.VLbGVDdAGbCqIMK2DxfEm7ZS0cITPboqiHjeVbTtU5I";
+  const { supabaseUrl: SUPABASE_URL, supabaseAnonKey: SUPABASE_KEY } = window.APP_CONFIG || {};
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const isEN = document.documentElement.lang === 'en';
   const t = (ua, en) => isEN ? en : ua;
   const escapeHTML = (value='') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dateField = { articles:'publication_date', research:'research_date', publications:'publication_date' };
-  const titleField = () => isEN ? 'title_en' : 'title_ua';
-  const excerptField = () => isEN ? 'excerpt_en' : 'excerpt_ua';
-  const captionField = () => isEN ? 'caption_en' : 'caption_ua';
+  const hasLocalizedValue = value => value !== null && value !== undefined && String(value).trim() !== '';
+  const localizedValue = (row, uaField, enField) => {
+    const current = isEN ? row[enField] : row[uaField];
+    const alternate = isEN ? row[uaField] : row[enField];
+    return hasLocalizedValue(current) ? current : hasLocalizedValue(alternate) ? alternate : '';
+  };
   const normalize = row => {
     const source = row.__source;
-    const title = row[titleField()] || row.title_ua || row.title_en || row.publication_name_ua || row.publication_name_en || '';
-    const excerpt = row[excerptField()] || row.description_ua || row.description_en || row.excerpt_ua || row.excerpt_en || '';
+    const publicationName = localizedValue(row, 'publication_name_ua', 'publication_name_en');
+    const title = localizedValue(row, 'title_ua', 'title_en') || publicationName;
+    const excerpt = localizedValue(row, 'excerpt_ua', 'excerpt_en') || localizedValue(row, 'description_ua', 'description_en');
     const category = source==='articles' || source==='research'
       ? (row.category || '')
-      : (isEN ? (row.publication_name_en || row.publication_type || 'Publication') : (row.publication_name_ua || row.publication_type || 'Публікація'));
-    return { ...row, source, title, excerpt, category, date:row[dateField[source]], image:row.main_image, imageAlt:row[captionField()] || title, slug:row.slug };
+      : (publicationName || (isEN ? 'Publication' : 'Публікація'));
+    return { ...row, source, title, excerpt, category, date:row[dateField[source]], image:row.main_image, imageAlt:localizedValue(row, 'caption_ua', 'caption_en') || title, imageCaption:localizedValue(row, 'caption_ua', 'caption_en'), slug:row.slug };
   };
   async function fetchPublished(source, pageSize=500) {
     const all=[]; let from=0;
@@ -37,10 +40,10 @@
   function cardHTML(item, compact=false, detailSection='') {
     const img=item.image ? `<img class="page-card-image" loading="lazy" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.imageAlt||item.title)}">` : '';
     const date=item.date ? new Date(item.date+'T00:00:00').toLocaleDateString(isEN?'en-GB':'uk-UA') : '';
-    const collection = item.source === 'publications' ? (isEN ? item.publication_name_en : item.publication_name_ua) : '';
+    const collection = item.source === 'publications' ? (item.publication_name_en?.trim() ? (isEN ? item.publication_name_en : (item.publication_name_ua?.trim() ? item.publication_name_ua : item.publication_name_en)) : item.publication_name_ua) : '';
     const materialType = item.source === 'publications' ? (item.publication_type === 'academic' ? t('Академічна публікація','Academic publication') : t('Медійна публікація','Media publication')) : item.category;
-    if(compact) return `<a class="page-card material-card latest-material-card no-image" href="${detailURL(item,detailSection)}"><div class="page-card-copy"><div class="page-card-type">${escapeHTML(materialType||'')}</div><h2>${escapeHTML(item.title)}</h2>${collection?`<p class="latest-collection">${escapeHTML(collection)}</p>`:''}</div></a>`;
-    return `<a class="page-card material-card${item.image?'':' no-image'}" href="${detailURL(item,detailSection)}">${img}<div class="page-card-copy"><div class="page-card-type">${escapeHTML(item.category)}</div><h2>${escapeHTML(item.title)}</h2>${item.excerpt?`<p class="page-card-excerpt">${escapeHTML(item.excerpt)}</p>`:''}<span class="material-date">${escapeHTML(date)}</span></div></a>`;
+    if(compact) return `<a class="page-card material-card latest-material-card no-image" href="${detailURL(item,detailSection)}"><div class="page-card-copy"><div class="page-card-type">${escapeHTML(materialType||'')}</div>${item.title?`<h2>${escapeHTML(item.title)}</h2>`:''}${collection?`<p class="latest-collection">${escapeHTML(collection)}</p>`:''}</div></a>`;
+    return `<a class="page-card material-card${item.image?'':' no-image'}" href="${detailURL(item,detailSection)}">${img}<div class="page-card-copy">${item.category?`<div class="page-card-type">${escapeHTML(item.category)}</div>`:'' }${item.title?`<h2>${escapeHTML(item.title)}</h2>`:'' }${item.excerpt?`<p class="page-card-excerpt">${escapeHTML(item.excerpt)}</p>`:''}<span class="material-date">${escapeHTML(date)}</span></div></a>`;
   }
   function renderList(node, items, emptyText, compact=false, detailSection='') {
     if(!node) return;
@@ -97,7 +100,7 @@
     if(!item){node.innerHTML=`<p>${t('Матеріал не знайдено або він ще не опублікований.','Material not found or not published.')}</p>`;return;}
     const title=item.title || t('Без назви','Untitled');
     document.title=`${title} — ${t('Ярослав Маслаков','Yaroslav Maslakov')}`;
-    const body=(isEN?(item.content_en||item.content_ua||''):(item.content_ua||item.content_en||''));
+    const body=localizedValue(item, 'content_ua', 'content_en');
     const plainBody=body.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
     const desc=(item.excerpt||plainBody||title).slice(0,155);
     document.querySelector('meta[name="description"]')?.setAttribute('content',desc);
@@ -108,7 +111,8 @@
     const date=item.date?new Date(item.date+'T00:00:00').toLocaleDateString(isEN?'en-GB':'uk-UA'):'';
     document.querySelector('meta[property="og:image"]')?.setAttribute('content',item.image||'https://yaroslav-maslakov.github.io/images/profile/profile_photo.webp');
     const safeBody=window.DOMPurify?DOMPurify.sanitize(body,{ADD_TAGS:['iframe','video','source'],ADD_ATTR:['allow','allowfullscreen','frameborder','scrolling','controls','poster','src','type','width','height']}):body;
-    node.innerHTML=`<article class="material-article"><div class="page-header"><div class="page-card-type">${escapeHTML(item.category)}</div><h1>${escapeHTML(title)}</h1><p class="material-date">${escapeHTML(date)}</p>${item.excerpt?`<p class="material-lead">${escapeHTML(item.excerpt)}</p>`:''}</div>${item.image?`<figure class="material-cover"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.imageAlt||title)}">${item.imageAlt?`<figcaption>${escapeHTML(item.imageAlt)}</figcaption>`:''}</figure>`:''}<div class="material-body">${safeBody||`<p>${escapeHTML(item.excerpt||'')}</p>`}</div><div class="material-share"><button type="button" data-copy-link>${t('КОПІЮВАТИ ПОСИЛАННЯ','COPY LINK')}</button><a target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${encodeURIComponent(title)}">Telegram</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}">Facebook</a><a target="_blank" rel="noopener" href="viber://forward?text=${encodeURIComponent(title+' '+location.href)}">Viber</a><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(title+' '+location.href)}">WhatsApp</a><button type="button" data-native-share>${t('ПОШИРИТИ','SHARE')}</button></div><p class="copy-feedback" aria-live="polite"></p><section class="related-section"><h2>${t('Читайте також','Related materials')}</h2><div class="page-cards" data-related-list></div></section></article>`;
+    const bodyHTML=safeBody || (item.excerpt ? `<p>${escapeHTML(item.excerpt)}</p>` : '');
+    node.innerHTML=`<article class="material-article"><div class="page-header"><div class="page-card-type">${escapeHTML(item.category)}</div><h1>${escapeHTML(title)}</h1><p class="material-date">${escapeHTML(date)}</p>${item.excerpt?`<p class="material-lead">${escapeHTML(item.excerpt)}</p>`:''}</div>${item.image?`<figure class="material-cover"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.imageAlt||title)}">${item.imageCaption?`<figcaption>${escapeHTML(item.imageCaption)}</figcaption>`:''}</figure>`:''}${bodyHTML?`<div class="material-body">${bodyHTML}</div>`:''}<div class="material-share"><button type="button" data-copy-link>${t('КОПІЮВАТИ ПОСИЛАННЯ','COPY LINK')}</button><a target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${encodeURIComponent(title)}">Telegram</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}">Facebook</a><a target="_blank" rel="noopener" href="viber://forward?text=${encodeURIComponent(title+' '+location.href)}">Viber</a><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(title+' '+location.href)}">WhatsApp</a><button type="button" data-native-share>${t('ПОШИРИТИ','SHARE')}</button></div><p class="copy-feedback" aria-live="polite"></p><section class="related-section"><h2>${t('Читайте також','Related materials')}</h2><div class="page-cards" data-related-list></div></section></article>`;
     node.querySelector('[data-copy-link]')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);node.querySelector('.copy-feedback').textContent=t('Посилання скопійовано.','Link copied.');}catch{node.querySelector('.copy-feedback').textContent=location.href;}});
     node.querySelector('[data-native-share]')?.addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title,url:location.href});}catch{}}else{await navigator.clipboard.writeText(location.href);node.querySelector('.copy-feedback').textContent=t('Посилання скопійовано.','Link copied.');}});
     const related=(await fetchAllPublished()).filter(x=>x.slug!==slug && x.category===item.category).slice(0,3);

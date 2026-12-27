@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111610"><title>Ельдарія — Жива книга</title><link rel="stylesheet" href="/eldaria/living-book.css"></head>
+<body class="living-book">
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="spark-field" aria-hidden="true"></div>
+<header class="living-header"><a href="/eldaria/" class="mini-brand">✧ ЕЛЬДАРІЯ <small>ХРОНІКИ ЗАБУТИХ КОРОЛІВСТВ</small></a><span class="header-whisper">LIBER MEMORIAE · ТОМ I</span><a href="/eldaria/login/" class="login-seal">УВІЙТИ <b>↗</b></a></header>
+<main>
+<section class="book-stage" aria-label="Відкрита магічна книга">
+<div class="book-aura"></div><div class="book-shadow"></div>
+<div class="open-book" id="openBook">
+<div class="book-cover"></div>
+<article class="paper-page page-left">
+<div class="corner corner-tl">❧</div><div class="corner corner-br">❧</div>
+<div class="folio-top">✦ &nbsp; CHRONICA ELDARIA &nbsp; ✦</div>
+<div class="page-emblem">✧</div>
+<p class="manuscript-kicker">ЛІТОПИС ЗАБУТИХ КОРОЛІВСТВ</p>
+<h1>ЕЛЬДАРІЯ</h1>
+<div class="gold-rule"><span>✥</span></div>
+<p class="left-intro">Світ, у якому пам’ять старша за корони,<br>а кожна правда має свою ціну.</p>
+<div class="ink-illustration"><svg viewBox="0 0 420 180" role="img" aria-label="Орнаментальна ілюстрація гір, замку та стародавнього дерева"><path d="M15 150L92 54l39 50 43-72 67 91 43-45 121 72" fill="none" stroke="#817044" stroke-width="2"/><path d="M28 150Q105 130 170 150T395 150" fill="none" stroke="#9a8050"/><path d="M182 111V76l28-23 28 23v35M193 111V87h12v24M216 88h10v12h-10" fill="none" stroke="#806b42" stroke-width="2"/><path d="M86 132V76m0 14Q53 78 57 52q24 2 29 30 5-28 31-35 2 28-27 43" fill="none" stroke="#6d805a" stroke-width="3"/><circle cx="86" cy="51" r="3" fill="#9e834e"/><path d="M20 158H400" stroke="#a38a58"/></svg></div>
+<p class="dedication">«Не все, що було забуте, перестало існувати»</p>
+<div class="folio-number">— Ⅰ —</div>
+</article>
+<article class="paper-page page-right">
+<div class="corner corner-tr">❧</div><div class="corner corner-bl">❧</div>
+<div class="folio-top">КАРТА ВІДОМОГО СВІТУ</div>
+<div class="map-art"><div class="map-orbit"></div><div class="map-compass">✥</div><div class="map-mountain m1"></div><div class="map-mountain m2"></div><div class="map-forest"></div><span class="place p1">ВАЛЬДҐРІМ</span><span class="place p2">ЛІОРЕН</span><span class="place p3">АСТЕРВАЛЬ</span><span class="place p4">ДОРНҐАРД</span><span class="place p5">САХАРІЯ</span><span class="map-sea">MARE TENEBRARUM</span></div>
+<div class="right-caption">ШІСТЬ ЗЕМЕЛЬ · БЕЗЛІЧ НЕВІДОМИХ ШЛЯХІВ</div>
+<div class="page-call">Перегорни сторінку.<br><em>Історія чекає.</em></div>
+<div class="folio-number">— Ⅱ —</div>
+</article>
+<div class="book-spine"></div>
+<div class="page-turn" id="pageTurn" aria-hidden="true"><div class="turn-front"></div><div class="turn-back"></div></div>
+</div>
+<div class="floating-sigil sigil-a">ᚨ</div><div class="floating-sigil sigil-b">ᛟ</div><div class="floating-sigil sigil-c">✧</div>
+</section>
+<div class="book-controls"><span class="control-line"></span><button id="prevPage" disabled aria-label="Попередня сторінка">←</button><span id="pageCount">01 / 03</span><button id="nextPage" aria-label="Наступна сторінка">→</button><span class="control-line"></span></div>
+<section class="next-leaf" id="nextLeaf"><div class="leaf-kicker">НАСТУПНА СТОРІНКА · ЗАПРОШЕННЯ</div><h2>Твоя історія<br><em>починається тут.</em></h2><p>Можеш прочитати хроніки так, як їх було записано. А можеш увійти до світу й залишити в ньому власний слід.</p><div class="leaf-choices"><a href="/eldaria/book/" class="choice choice-book"><span class="choice-icon">❧</span><b>ЧИТАТИ КНИГУ</b><small>Відкрити авторську історію</small><i>↗</i></a><a href="/eldaria/adventure/" class="choice choice-adventure"><span class="choice-icon">✧</span><b>РОЗПОЧАТИ ПРИГОДУ</b><small>Кидки D20 · рішення · наслідки</small><i>↗</i></a></div><div class="leaf-note">ДЛЯ ПРИГОДИ МОЖНА БУДЕ СТВОРИТИ ОКРЕМИЙ АКАУНТ МАНДРІВНИКА</div></section>
+</main>
+<footer class="living-footer"><span>✧ ЕЛЬДАРІЯ</span><span>ПАМ’ЯТЬ — ЦЕ ТЕЖ МАГІЯ</span><a href="/eldaria/">ІНШІ КОНЦЕПЦІЇ</a></footer>
+<button class="return-top" aria-label="На початок">↑</button>
+<script>
+(()=>{const turn=document.getElementById('pageTurn'),next=document.getElementById('nextPage'),prev=document.getElementById('prevPage'),count=document.getElementById('pageCount');let page=1;function setPage(n){page=Math.max(1,Math.min(3,n));turn.classList.toggle('turned',page>1);count.textContent='0'+page+' / 03';prev.disabled=page===1;next.disabled=page===3;if(page===2)document.getElementById('nextLeaf').scrollIntoView({behavior:'smooth',block:'center'});}next.addEventListener('click',()=>setPage(page+1));prev.addEventListener('click',()=>setPage(page-1));const top=document.querySelector('.return-top');const upd=()=>top.classList.toggle('visible',scrollY>350);addEventListener('scroll',upd,{passive:true});upd();top.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));})();
+</script></body></html>

@@ -2418,3 +2418,68 @@ main.page #article-content .article-navigation-link {
 .certificate-tabs { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 28px; }
 .certificate-tab { border:1px solid #d8cfc5; background:#faf7f2; color:#4a1725; border-radius:999px; padding:10px 18px; cursor:pointer; font:inherit; }
 .certificate-tab.active { background:#6e2235; border-color:#6e2235; color:#fff; }
+
+/* Admin usability: compact filter actions, safe long URLs and required-field feedback */
+.admin-filter-actions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-filter-actions .admin-button {
+  min-width: 0;
+}
+
+.admin-collapse-filters {
+  margin-left: auto;
+}
+
+.admin-item a,
+.admin-item p,
+.admin-item dd,
+.admin-system-info,
+.materials-admin-list a,
+.materials-admin-list p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.admin-form :user-invalid,
+.admin-form .admin-field-invalid,
+form :user-invalid,
+.admin-field-invalid {
+  border-color: #b42318 !important;
+  box-shadow: 0 0 0 2px rgba(180, 35, 24, .12);
+}
+
+.admin-form-group:has(:user-invalid) label,
+.admin-form-group:has(.admin-field-invalid) label {
+  color: #b42318;
+}
+
+.admin-certificates .certificate-filters {
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .admin-toolbar-left {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .admin-certificates-toolbar .admin-toolbar-left {
+    gap: 8px;
+  }
+
+  .admin-filter-actions {
+    gap: 8px;
+  }
+
+  .admin-filter-actions .admin-button {
+    flex: 1 1 auto;
+  }
+
+  .admin-collapse-filters {
+    margin-left: 0;
+  }
+}

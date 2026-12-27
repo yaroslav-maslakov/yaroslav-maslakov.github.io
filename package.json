@@ -1,0 +1,9 @@
+{
+  "name": "journalist-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:config": "node scripts/build.mjs --check-only"
+  }
+}

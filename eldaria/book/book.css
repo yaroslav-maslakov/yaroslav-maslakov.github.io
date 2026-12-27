@@ -12,7 +12,7 @@ button{font:inherit}
 .library-shelves{position:absolute;inset:0;z-index:-2;opacity:.45;pointer-events:none;background:linear-gradient(90deg,transparent 3%,#020705 4%,transparent 5%,transparent 95%,#020705 96%,transparent 97%),repeating-linear-gradient(90deg,transparent 0 5.5%,#bd8d3a18 5.7%,transparent 6.2% 11%),repeating-linear-gradient(0deg,transparent 0 24%,#c18b3a14 24.5%,transparent 25%)}
 .back-link{position:absolute;top:25px;left:clamp(24px,4vw,65px);color:#d8bd7d;text-decoration:none;font:11px 'Cormorant Garamond',serif;letter-spacing:.12em}
 .back-link span{font-size:24px;vertical-align:-3px;margin-right:8px}
-.tome-wrap{width:min(100%,1500px);position:relative;margin:auto;filter:drop-shadow(0 26px 28px #000b)}
+.tome-wrap{width:min(100%,1500px,115svh);position:relative;margin:auto;filter:drop-shadow(0 26px 28px #000b)}
 .tome-top{text-align:center;margin:0 0 12px;color:#d7b66c;font:10px 'Cormorant Garamond',serif;letter-spacing:.35em}
 .tome-top span{padding:0 12px;color:#f1d58c}
 .tome{position:relative;padding:0;background:transparent;border:0;box-shadow:none}

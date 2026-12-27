@@ -287,3 +287,5 @@ button{font:inherit}
  .spread.single-page{width:min(54vw,78svh);aspect-ratio:3/4}
  .spread.single-page .right-page{padding-top:12%;padding-bottom:15%}
 }
+
+[hidden]{display:none!important}

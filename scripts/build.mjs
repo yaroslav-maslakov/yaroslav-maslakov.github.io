@@ -6,6 +6,7 @@ const out = path.join(root, "dist");
 const env = process.env.APP_ENV;
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+const ga4MeasurementId = env === "production" ? (process.env.GA4_MEASUREMENT_ID || "") : "";
 const expectedRefs = {
   staging: "fjdwyhzfqchrnxozeitv",
   production: "jtplvfweyguheyqyewal"
@@ -74,6 +75,31 @@ const wireConfig = (dir) => {
   }
 };
 wireConfig(out);
+
+// Generate environment-specific GA4 config. Staging is always disabled.
+const ga4ConfigPath = path.join(out, "assets", "js", "ga4-config.js");
+fs.mkdirSync(path.dirname(ga4ConfigPath), { recursive: true });
+if (env === "production" && ga4MeasurementId && !/^G-[A-Z0-9]+$/.test(ga4MeasurementId)) {
+  throw new Error("GA4_MEASUREMENT_ID must be a valid GA4 Measurement ID (G-XXXXXXXXXX).");
+}
+fs.writeFileSync(ga4ConfigPath, `// Generated during build. GA4 is enabled only in production.\nwindow.GA4_MEASUREMENT_ID = ${JSON.stringify(ga4MeasurementId)};\nwindow.GA4_ENABLED = ${JSON.stringify(env === "production" && Boolean(ga4MeasurementId))};\n`, "utf8");
+
+// Load GA4 config on all pages and tracking loader on public pages only.
+const wireGA4 = (dir, isAdmin = false) => {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) wireGA4(file, isAdmin || entry.name === "admin");
+    else if (entry.name.endsWith(".html")) {
+      let html = fs.readFileSync(file, "utf8");
+      const configTag = '<script src="/assets/js/ga4-config.js"></script>';
+      const loaderTag = '<script src="/assets/js/ga4-loader.js"></script>';
+      if (!html.includes(configTag)) html = html.replace("</head>", configTag + "</head>");
+      if (!isAdmin && !html.includes(loaderTag)) html = html.replace("</body>", loaderTag + "</body>");
+      fs.writeFileSync(file, html, "utf8");
+    }
+  }
+};
+wireGA4(out);
 
 // Verify that no hard-coded Supabase project URL remains in built application source.
 const scan = (dir) => {

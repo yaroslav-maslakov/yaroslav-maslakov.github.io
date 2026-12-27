@@ -48,6 +48,29 @@ window.APP_CONFIG = Object.freeze({
 });
 `, "utf8");
 
+// Ensure every page loads the generated config before shared or inline Supabase code.
+const wireConfig = (dir) => {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) wireConfig(file);
+    else if (entry.name.endsWith(".html")) {
+      let html = fs.readFileSync(file, "utf8");
+      const tag = '<script src="/assets/js/app-config.js"></script>';
+      if (html.includes("/assets/js/site.js") && !html.includes(tag)) {
+        html = html.replace('<script src="/assets/js/site.js"></script>', tag + '<script src="/assets/js/site.js"></script>');
+      }
+      if (html.includes("/assets/js/admin-common.js") && !html.includes(tag)) {
+        html = html.replace('<script src="/assets/js/admin-common.js"></script>', tag + '<script src="/assets/js/admin-common.js"></script>');
+      }
+      if (/window\.APP_CONFIG/.test(html) && !html.includes(tag)) {
+        html = html.replace('</head>', tag + '</head>');
+      }
+      fs.writeFileSync(file, html, "utf8");
+    }
+  }
+};
+wireConfig(out);
+
 // Verify that no hard-coded Supabase project URL remains in built application source.
 const scan = (dir) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

@@ -535,7 +535,7 @@
                     id="applyResearchFilters"
                     class="admin-button admin-button-primary"
                 >
-                    ЗАСТОСУВАТИ ФІЛЬТРИ
+                    ЗАСТОСУВАТИ
                 </button>
 
 
@@ -544,8 +544,8 @@
                     id="resetResearchFilters"
                     class="admin-button"
                 >
-                    СКИНУТИ ФІЛЬТРИ
-                </button>
+                    СКИНУТИ
+                </button><button type="button" class="admin-button admin-collapse-filters" data-collapse-filters>ЗГОРНУТИ</button>
 
             </div>
 
@@ -3649,6 +3649,8 @@ checkSession();
 loadResearch();
 
 
+
+document.querySelector('[data-collapse-filters]')?.addEventListener('click',()=>{const panel=document.getElementById('researchFiltersPanel');if(panel){panel.style.display='none';panel.setAttribute('aria-hidden','true');}const toggle=document.getElementById('toggleResearchFilters');if(toggle)toggle.setAttribute('aria-expanded','false');});
 </script>
 
 

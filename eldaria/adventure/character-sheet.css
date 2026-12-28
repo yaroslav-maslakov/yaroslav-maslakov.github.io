@@ -8,6 +8,7 @@
 .folio-page-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:0}
 .folio-page-content{position:absolute;z-index:2;inset:11.5% 8.2% 13.2%;color:#50351d;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(8px,.88vw,14px);pointer-events:none}
 .folio-page-content>*{position:absolute;pointer-events:auto;min-width:0;overflow:hidden}
+.folio-person,.folio-development,.folio-abilities,.folio-knowledge,.folio-equipment{inset:0}
 .folio-panel-title{margin:0;text-align:center;color:#f5e5b8;font:clamp(8px,.88vw,14px) Marcellus,Georgia,serif;letter-spacing:.07em;text-transform:uppercase;text-shadow:0 1px 2px #081a10;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .folio-field{display:flex;align-items:center;gap:5px;min-width:0;color:#654a29;font-size:clamp(7px,.72vw,12px)}
 .folio-field>span{flex:0 0 auto;color:#80623a}
@@ -35,7 +36,7 @@
 .folio-meter{display:grid;grid-template-columns:58px 1fr 28px;align-items:center;gap:5px;font-size:clamp(7px,.75vw,12px)}
 .folio-meter input{width:100%;accent-color:#23583b;height:12px}.folio-meter b{font-size:10px}
 /* Page 2 — development */
-.folio-development{inset:11% 8% 14%}
+.folio-development{inset:0}
 .folio-dev-top{left:1%;top:0;width:98%;height:19%;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
 .folio-dev-top>div{display:flex;flex-direction:column;gap:5px;font-size:clamp(9px,.95vw,14px)}
 .folio-dev-top b{color:#55391d}.folio-dev-top span{color:#87683a}
@@ -54,7 +55,7 @@
 .folio-dev-rewards{left:3%;top:82%;width:94%;height:13%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .folio-dev-rewards .folio-panel-title{grid-column:1/-1}
 /* Page 3 — abilities */
-.folio-abilities{inset:11% 8% 14%}
+.folio-abilities{inset:0}
 .folio-ability-feature{left:1%;top:0;width:98%;height:27%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px 1fr;gap:4px 16px}
 .folio-ability-feature .folio-panel-title{grid-column:1/-1}
 .folio-ability-row{display:grid;grid-template-columns:32% 1fr;gap:5px;align-items:center}
@@ -70,7 +71,7 @@
 .folio-talent{display:flex;align-items:center;gap:5px;padding:3px;border-right:1px solid #b99458;font-size:clamp(7px,.72vw,11px)}
 .folio-talent input{accent-color:#24553a}.folio-talent span{display:flex;flex-direction:column}.folio-talent small{color:#80623a}
 /* Page 4 — knowledge */
-.folio-knowledge{inset:11% 8% 14%}
+.folio-knowledge{inset:0}
 .folio-knowledge-top{left:1%;top:0;width:98%;height:25%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px repeat(2,1fr);gap:3px 18px}
 .folio-knowledge-top .folio-panel-title{grid-column:1/-1}
 .folio-knowledge-places{left:1%;top:30%;width:47%;height:30%;display:grid;grid-template-rows:18px repeat(3,1fr);gap:4px}
@@ -78,7 +79,7 @@
 .folio-knowledge-journal{left:1%;top:64%;width:98%;height:30%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px repeat(2,1fr);gap:4px 18px}
 .folio-knowledge-journal .folio-panel-title{grid-column:1/-1}
 /* Page 5 — equipment */
-.folio-equipment{inset:11% 8% 14%}
+.folio-equipment{inset:0}
 .folio-gear-slots{left:0;top:1%;width:29%;height:96%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px repeat(5,1fr);gap:4px}
 .folio-gear-slots .folio-panel-title{grid-column:1/-1}
 .folio-slot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;text-align:center;border-bottom:1px solid #c0a16b;font-size:clamp(7px,.7vw,10px)}

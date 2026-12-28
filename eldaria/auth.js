@@ -150,6 +150,8 @@
       catch (error) { say(error.message, "error"); }
     }
     renderMode();
+  }
+
   async function initAccount() {
     const db = getClient();
     const { data: { session }, error } = await db.auth.getSession();

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1120">
+<defs>
+ <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142d25"/><stop offset=".35" stop-color="#50351f"/><stop offset=".7" stop-color="#1b3329"/><stop offset="1" stop-color="#090f0c"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68451e"/><stop offset=".22" stop-color="#e5c579"/><stop offset=".5" stop-color="#9b7137"/><stop offset=".78" stop-color="#f0d99b"/><stop offset="1" stop-color="#65431e"/></linearGradient>
+ <linearGradient id="paperL" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d2bd91"/><stop offset=".08" stop-color="#f2e6c9"/><stop offset=".78" stop-color="#f4e9ce"/><stop offset="1" stop-color="#d4bd8e"/></linearGradient>
+ <linearGradient id="paperR" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#d2bd91"/><stop offset=".08" stop-color="#f2e6c9"/><stop offset=".78" stop-color="#f4e9ce"/><stop offset="1" stop-color="#d4bd8e"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff7df" stop-opacity=".55"/><stop offset="1" stop-color="#b79860" stop-opacity="0"/></radialGradient>
+ <pattern id="grain" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M2 7l5-1m9 12l4-2m3-10l3 1" stroke="#8c754e" opacity=".12" stroke-width="1.5"/></pattern>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<!-- deep shadow and leather cover -->
+<ellipse cx="600" cy="1055" rx="500" ry="28" fill="#000" opacity=".5" filter="url(#shadow)"/>
+<path d="M52 88Q54 38 112 32L568 48Q600 20 632 48L1088 32Q1146 38 1148 88L1160 1015Q1158 1070 1102 1075L635 1058Q600 1090 565 1058L98 1075Q42 1070 40 1015Z" fill="url(#leather)" stroke="#090f0c" stroke-width="18"/>
+<path d="M68 95Q70 54 118 52L570 65Q600 43 630 65L1082 52Q1130 54 1132 95L1142 1005Q1140 1048 1096 1052L632 1036Q600 1060 568 1036L104 1052Q60 1048 58 1005Z" fill="none" stroke="url(#gold)" stroke-width="12"/>
+<path d="M87 105Q88 70 124 69L574 80Q600 63 626 80L1076 69Q1112 70 1113 105L1122 995Q1120 1025 1085 1028L630 1015Q600 1035 570 1015L115 1028Q80 1025 78 995Z" fill="none" stroke="#70502b" stroke-width="3"/>
+<!-- parchment leaves -->
+<path d="M126 118Q132 91 168 91L584 104Q600 91 616 104L616 1005Q600 1018 584 1005L168 1018Q132 1018 126 985Z" fill="url(#paperL)" stroke="url(#gold)" stroke-width="7"/>
+<path d="M616 104Q632 91 648 104L1032 91Q1068 91 1074 118L1122 985Q1118 1018 1082 1018L648 1005Q632 1018 616 1005Z" fill="url(#paperR)" stroke="url(#gold)" stroke-width="7"/>
+<path d="M126 118Q132 91 168 91L584 104Q600 91 616 104L616 1005Q600 1018 584 1005L168 1018Q132 1018 126 985Z" fill="url(#grain)" opacity=".8"/>
+<path d="M616 104Q632 91 648 104L1032 91Q1068 91 1074 118L1122 985Q1118 1018 1082 1018L648 1005Q632 1018 616 1005Z" fill="url(#grain)" opacity=".8"/>
+<ellipse cx="260" cy="170" rx="240" ry="150" fill="url(#glow)"/><ellipse cx="950" cy="180" rx="230" ry="160" fill="url(#glow)"/>
+<!-- clear gold page rules -->
+<path d="M158 138Q164 119 184 120L574 132M642 132L1016 120Q1036 119 1042 138" fill="none" stroke="#b18b4e" stroke-width="2" opacity=".8"/>
+<path d="M158 974Q164 993 184 992L574 980M642 980L1016 992Q1036 993 1042 974" fill="none" stroke="#b18b4e" stroke-width="2" opacity=".8"/>
+<!-- central binding -->
+<path d="M580 92Q600 80 620 92L620 1020Q600 1040 580 1020Z" fill="#6d4b28" opacity=".55"/>
+<path d="M596 110Q600 100 604 110V1000Q600 1010 596 1000Z" fill="#76532d" opacity=".65"/>
+<path d="M588 120V990M612 120V990" stroke="#e4c780" stroke-width="2" opacity=".55"/>
+<!-- corner ornaments, symmetric -->
+<g fill="none" stroke="url(#gold)" stroke-width="5">
+ <path d="M145 170q0-35 35-35h45m-80 0v45m0-20q25-25 48 0t-2 48m-46-2q25 0 25 25t-25 25"/>
+ <path d="M1055 170q0-35-35-35h-45m80 0v45m0-20q-25-25-48 0t2 48m46-2q-25 0-25 25t25 25"/>
+ <path d="M145 950q0 35 35 35h45m-80 0v-45m0 20q25 25 48 0t-2-48m-46 2q25 0 25-25t-25-25"/>
+ <path d="M1055 950q0 35-35 35h-45m80 0v-45m0 20q-25 25-48 0t2-48m46 2q-25 0-25-25t25-25"/>
+</g>
+<!-- small emerald clasps -->
+<g stroke="url(#gold)" stroke-width="5">
+ <path d="M48 360L88 335L112 370L88 405Z" fill="#123d30"/><path d="M1152 360L1112 335L1088 370L1112 405Z" fill="#123d30"/>
+ <path d="M48 760L88 735L112 770L88 805Z" fill="#123d30"/><path d="M1152 760L1112 735L1088 770L1112 805Z" fill="#123d30"/>
+</g>
+<g fill="#d6b86e"><circle cx="88" cy="370" r="8"/><circle cx="1112" cy="370" r="8"/><circle cx="88" cy="770" r="8"/><circle cx="1112" cy="770" r="8"/></g>
+<!-- top central sun-tree emblem -->
+<g transform="translate(600 52)" fill="none" stroke="url(#gold)" stroke-width="4">
+ <circle r="27"/><path d="M0-19V19M-19 0H19M-13-13L13 13M13-13L-13 13M0-19q-20-18-23-4m23 4q20-18 23-4M0-2q-25 0-30 15m30-15q25 0 30 15"/>
+</g>
+<!-- bottom central bookmark -->
+<path d="M560 1032L560 1110L600 1085L640 1110L640 1032" fill="#71451e" stroke="url(#gold)" stroke-width="6"/>
+<path d="M574 1040V1080L600 1064L626 1080V1040" fill="#123b2e" stroke="#d9b96d" stroke-width="3"/>
+</svg>

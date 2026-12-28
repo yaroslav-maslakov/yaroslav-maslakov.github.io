@@ -88,3 +88,32 @@ body[data-eldaria-auth-page="protected"] > .portal {
   min-height: 100svh;
   min-height: 100dvh;
 }
+
+
+/* Desktop adventure landing is a single-screen composition.
+   Keep the viewport itself fixed when the gateway fits; allow scrolling only
+   when an expandable information panel is opened. */
+@media (min-width: 761px) {
+  html:has(body[data-eldaria-auth-page="protected"]),
+  body[data-eldaria-auth-page="protected"] {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body[data-eldaria-auth-page="protected"] > .portal {
+    height: 100vh;
+    height: 100svh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body[data-eldaria-auth-page="protected"]:has(.info-panel:not([hidden])) {
+    overflow-y: auto;
+  }
+  body[data-eldaria-auth-page="protected"]:has(.info-panel:not([hidden])) > .portal {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: visible;
+  }
+}

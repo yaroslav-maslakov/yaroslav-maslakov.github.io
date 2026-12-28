@@ -1,0 +1,93 @@
+:root {
+  --auth-gold: #e8c77f;
+  --auth-gold-soft: #c7a65e;
+  --auth-ink: #f3e4bd;
+  --auth-muted: #c5b58e;
+  --auth-panel: rgba(7, 27, 25, .88);
+  --auth-line: rgba(220, 185, 112, .45);
+}
+html.eldaria-auth-pending body { visibility: hidden; }
+body.eldaria-auth-page {
+  min-height: 100vh; min-height: 100svh; margin: 0; padding: 28px 18px;
+  display: grid; place-items: center; overflow-x: hidden;
+  color: var(--auth-ink); font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(ellipse at 50% 35%, #174236 0%, #0a211d 48%, #040d0c 100%);
+}
+.auth-shell { width: min(100%, 520px); position: relative; }
+.auth-home {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 17px;
+  color: #e9d39e; text-decoration: none; font: 13px/1.5 Arial, sans-serif;
+  letter-spacing: .06em; opacity: .9;
+}
+.auth-home:hover { color: #fff0c8; }
+.auth-panel {
+  position: relative; overflow: hidden; padding: clamp(27px, 6vw, 46px);
+  border: 1px solid var(--auth-line); background:
+    linear-gradient(145deg, rgba(17, 51, 42, .96), rgba(5, 19, 17, .96));
+  box-shadow: 0 24px 80px #0008, inset 0 0 50px rgba(232,199,127,.045);
+}
+.auth-panel::before, .auth-panel::after {
+  content: "✦"; position: absolute; color: #c5a45f88; font-size: 18px;
+}
+.auth-panel::before { top: 13px; left: 16px; }
+.auth-panel::after { right: 16px; bottom: 13px; }
+.auth-crest { display:flex; align-items:center; justify-content:center; gap:13px; color:var(--auth-gold); font-size:18px; }
+.auth-crest i { width: min(42%, 150px); height:1px; background:linear-gradient(90deg,transparent,var(--auth-line),transparent); }
+.auth-kicker { margin: 18px 0 9px; color: #d5b975; text-align:center; font: 10px/1.5 Arial,sans-serif; letter-spacing:.23em; }
+.auth-panel h1 { margin:0; color:#f2dfb0; text-align:center; font-size:clamp(28px,6vw,38px); font-weight:400; line-height:1.2; }
+.auth-intro { max-width:370px; margin:14px auto 27px; color:var(--auth-muted); text-align:center; font:14px/1.7 Arial,sans-serif; }
+.auth-form { display:grid; gap:11px; }
+.auth-form label { color:#ead7a9; font-size:15px; }
+.auth-form input {
+  width:100%; min-height:49px; padding:0 14px; border:1px solid #b99c5d66;
+  border-radius:2px; outline:none; box-sizing:border-box; background:#061713aa;
+  color:#fff2cf; font:15px Arial,sans-serif;
+}
+.auth-form input:focus { border-color:var(--auth-gold); box-shadow:0 0 0 3px #e8c77f20; }
+.auth-form input::placeholder { color:#9e947a; }
+.auth-primary {
+  min-height:53px; margin-top:12px; padding:12px 18px; border:1px solid #d5b66f;
+  border-radius:2px; background:linear-gradient(135deg,#d6b56d,#9b773b);
+  color:#17231b; font:600 17px Georgia,serif; cursor:pointer;
+  box-shadow:0 5px 20px #0003; transition:filter .2s, transform .2s;
+}
+.auth-primary:hover { filter:brightness(1.1); }
+.auth-primary:active { transform:translateY(1px); }
+.auth-primary:disabled { opacity:.6; cursor:wait; }
+.auth-links { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:18px; }
+.auth-text-button { padding:3px 0; border:0; background:none; color:#e3c77f; font:13px Arial,sans-serif; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.auth-text-button:hover { color:#fff0c8; }
+.auth-message { min-height:0; margin:0; color:#ead7a9; font:13px/1.6 Arial,sans-serif; overflow-wrap:anywhere; }
+.auth-message:not(:empty) { margin-top:17px; padding:11px 13px; border-left:2px solid var(--auth-gold); background:#e8c77f0d; }
+.auth-message[data-kind="error"] { border-color:#d98778; color:#f2b7a8; }
+.auth-message[data-kind="success"] { border-color:#91bd91; color:#c5e3b9; }
+.auth-footnote { margin:22px 0 0; color:#a99d7e; text-align:center; font:11px/1.6 Arial,sans-serif; }
+.account-panel { width:min(100%,720px); }
+.account-header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:23px; }
+.account-identity { min-width:0; }
+.account-identity .auth-kicker { text-align:left; margin:0 0 5px; }
+.account-identity h1 { text-align:left; font-size:clamp(27px,5vw,35px); }
+.account-email { margin:7px 0 0; color:#c7b98f; font:13px Arial,sans-serif; overflow-wrap:anywhere; }
+.account-role { display:inline-block; margin-top:10px; padding:6px 10px; border:1px solid var(--auth-line); color:#e9d39e; font:11px Arial,sans-serif; letter-spacing:.06em; }
+.account-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.account-tile { display:flex; flex-direction:column; min-height:112px; padding:18px; border:1px solid #c7a65e44; background:#06171370; color:#f0dfb8; text-decoration:none; transition:border-color .2s,background .2s; }
+.account-tile:hover { border-color:#e8c77f; background:#15382e; }
+.account-tile strong { margin-bottom:8px; font-size:17px; font-weight:500; }
+.account-tile span { color:#bcae88; font:12px/1.55 Arial,sans-serif; }
+.account-section { margin-top:23px; padding-top:21px; border-top:1px solid #c7a65e44; }
+.account-section h2 { margin:0 0 15px; color:#ead7a9; font-size:20px; font-weight:400; }
+.account-profile-form { display:grid; gap:10px; }
+.account-profile-form label { color:#d9c99f; font-size:14px; }
+.account-profile-form input { min-height:46px; padding:0 12px; border:1px solid #b99c5d66; background:#061713aa; color:#fff2cf; font:15px Arial,sans-serif; }
+.account-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:14px; }
+.account-actions .auth-primary { min-width:180px; margin:0; }
+.account-logout { border:0; background:none; color:#d9b978; font:13px Arial,sans-serif; text-decoration:underline; cursor:pointer; }
+@media(max-width:520px) {
+  body.eldaria-auth-page { padding:18px 13px; }
+  .account-grid { grid-template-columns:1fr; }
+  .auth-links { justify-content:center; }
+  .account-actions { align-items:stretch; flex-direction:column; }
+  .account-actions .auth-primary { width:100%; }
+  .account-logout { align-self:center; padding:8px; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms!important; } }

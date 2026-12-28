@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="Особистий щоденник мандрівника Ельдарії.">
+  <title>Щоденник мандрівника — Ельдарія</title>
+  <link rel="stylesheet" href="/eldaria/adventure/adventure.css">
+</head>
+<body>
+  <main class="adventure-shell">
+    <header class="topbar">
+      <a class="back-link" href="/eldaria/" aria-label="Повернутися до бібліотеки">← <span>Бібліотека</span></a>
+      <div class="brand-mark"><span class="sun-tree">✧</span><span>ХРОНІКИ ЗАБУТИХ КОРОЛІВСТВ</span></div>
+      <button class="quiet-button" type="button" aria-label="Налаштування" title="Налаштування">⚙</button>
+    </header>
+
+    <section class="book-wrap" aria-label="Щоденник мандрівника">
+      <div class="book-spine" aria-hidden="true"></div>
+      <section class="folio left-page">
+        <div class="page-corner corner-left" aria-hidden="true">✧</div>
+        <p class="eyebrow">ОСОБИСТІ ЗАПИСИ МАНДРІВНИКА</p>
+        <h1 class="page-title">Той, хто шукає правду</h1>
+
+        <div class="portrait-frame">
+          <img src="/eldaria/assets/journalist-portrait.svg" alt="Портрет бородатого журналіста — головного героя Ельдарії">
+          <span class="portrait-seal">✦</span>
+        </div>
+        <h2 class="hero-name">Бородатий журналіст</h2>
+        <p class="hero-subtitle">Чужинець із сучасного світу · Початок шляху</p>
+
+        <div class="status-heading"><span>ПОТОЧНИЙ СТАН</span><i></i><span class="status-note">демо-показники</span></div>
+        <div class="vital"><div class="vital-label"><span>Здоров’я</span><b>82 <small>/ 100</small></b></div><div class="meter"><span class="health" style="width:82%"></span></div></div>
+        <div class="vital"><div class="vital-label"><span>Витривалість</span><b>64 <small>/ 100</small></b></div><div class="meter"><span class="stamina" style="width:64%"></span></div></div>
+        <div class="vital"><div class="vital-label"><span>Досвід</span><b>Початківець</b></div><div class="meter"><span class="experience" style="width:12%"></span></div></div>
+
+        <div class="hero-facts">
+          <div><span>Походження</span><strong>Сучасний світ</strong></div>
+          <div><span>Фах</span><strong>Журналіст</strong></div>
+          <div><span>Репутація</span><strong>Поки невідомий</strong></div>
+          <div><span>Плетиво</span><strong>Не опановане</strong></div>
+        </div>
+        <p class="page-footnote">Його найгостріша зброя — уважність до деталей.</p>
+      </section>
+
+      <section class="folio right-page">
+        <div class="page-corner corner-right" aria-hidden="true">✧</div>
+        <div class="right-heading">
+          <p class="eyebrow">ЗАПИСНИК ПРИГОДИ</p>
+          <h2 class="page-title">Мої хроніки</h2>
+          <p class="intro">Тут зберігається все, що відкривається на твоєму шляху.</p>
+        </div>
+
+        <div class="chapter-grid" id="chapterGrid">
+          <button class="chapter-card featured" data-panel="story" type="button">
+            <span class="chapter-icon">✒</span><span class="chapter-copy"><b>Історія</b><small>Поточна сцена та вибори</small></span><span class="chapter-arrow">↗</span>
+          </button>
+          <button class="chapter-card" data-panel="inventory" type="button">
+            <span class="chapter-icon">⌑</span><span class="chapter-copy"><b>Інвентар</b><small>Речі та знахідки</small></span><span class="chapter-arrow">↗</span>
+          </button>
+          <button class="chapter-card" data-panel="journal" type="button">
+            <span class="chapter-icon">▤</span><span class="chapter-copy"><b>Журнал подій</b><small>Рішення, завдання, відкриття</small></span><span class="chapter-arrow">↗</span>
+          </button>
+          <button class="chapter-card" data-panel="map" type="button">
+            <span class="chapter-icon">⌖</span><span class="chapter-copy"><b>Мапа</b><small>Відомі місця та маршрути</small></span><span class="chapter-arrow">↗</span>
+          </button>
+          <button class="chapter-card" data-panel="relations" type="button">
+            <span class="chapter-icon">♧</span><span class="chapter-copy"><b>Знайомства і стосунки</b><small>Люди, довіра, репутація</small></span><span class="chapter-arrow">↗</span>
+          </button>
+          <button class="chapter-card" data-panel="dice" type="button">
+            <span class="chapter-icon">⚄</span><span class="chapter-copy"><b>Історія кидків</b><small>Результати та перевірки</small></span><span class="chapter-arrow">↗</span>
+          </button>
+        </div>
+
+        <section class="detail-panel" id="detailPanel" aria-live="polite" hidden>
+          <button class="panel-back" id="panelBack" type="button">← Усі розділи</button>
+          <p class="eyebrow" id="panelEyebrow">РОЗДІЛ ЩОДЕННИКА</p>
+          <h3 id="panelTitle">Історія</h3>
+          <p id="panelText">Тут з’являтиметься вміст обраного розділу.</p>
+          <div class="panel-placeholder">Цей розділ буде наповнюватися в міру проходження пригоди.</div>
+        </section>
+        <div class="right-bottom"><span>✦</span><span>Кожна правда має свою ціну</span><span>✦</span></div>
+      </section>
+    </section>
+
+    <nav class="trial-nav" aria-label="Швидка навігація">
+      <a class="nav-item active" href="#diary" data-nav="diary"><span>⌂</span><small>Щоденник</small></a>
+      <button class="nav-item" type="button" data-nav="hero"><span>♙</span><small>Персонаж</small></button>
+      <button class="nav-item" type="button" data-nav="bag"><span>⌑</span><small>Речі</small></button>
+      <button class="nav-item" type="button" data-nav="world"><span>⌖</span><small>Мапа</small></button>
+      <button class="nav-item" type="button" data-nav="notes"><span>▤</span><small>Записи</small></button>
+    </nav>
+    <p class="prototype-note">ПРОТОТИП ІНТЕРФЕЙСУ · ПОКАЗНИКИ ТА НАВІГАЦІЯ ПОПЕРЕДНІ</p>
+  </main>
+  <script src="/eldaria/adventure/adventure.js" defer></script>
+</body>
+</html>

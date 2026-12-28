@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071b19">
+<meta name="description" content="Особистий кабінет мандрівника Ельдарії.">
+<title>Особистий кабінет — Ельдарія</title>
+<link rel="stylesheet" href="/eldaria/auth.css">
+<link rel="stylesheet" href="/eldaria/assets/responsive.css">
+<script>document.documentElement.classList.add("eldaria-auth-pending")</script>
+</head>
+<body class="eldaria-auth-page" data-eldaria-auth-page="account">
+<main class="auth-shell account-panel">
+<a class="auth-home" href="/eldaria/">← На головну Ельдарії</a>
+<section class="auth-panel" aria-labelledby="accountTitle">
+<div class="account-header">
+<div class="account-identity">
+<p class="auth-kicker">ОСОБИСТИЙ ПРОСТІР МАНДРІВНИКА</p>
+<h1 id="accountTitle">Твій літопис</h1>
+<p class="account-email" id="accountEmail"></p>
+<span class="account-role" id="accountRole">Мандрівник Ельдарії</span>
+</div>
+<div class="auth-crest" aria-hidden="true">✧</div>
+</div>
+<div class="account-grid">
+<a class="account-tile" href="/eldaria/book/"><strong>❧ Продовжити читання</strong><span>Повернутися до книги та згодом — до збереженої сторінки.</span></a>
+<a class="account-tile" href="/eldaria/adventure/"><strong>✦ Мої пригоди</strong><span>Відкрити власні проходження та продовжити шлях.</span></a>
+<a class="account-tile" href="/eldaria/adventure/journal/"><strong>▤ Щоденник</strong><span>Переглянути записи мандрівки, коли вони будуть доступні.</span></a>
+<a class="account-tile" href="/eldaria/"><strong>⌂ Світ Ельдарії</strong><span>Повернутися до головної брами магічного світу.</span></a>
+</div>
+<section class="account-section">
+<h2>Профіль мандрівника</h2>
+<form class="account-profile-form" id="profileForm">
+<label for="displayName">Ім’я або псевдонім</label>
+<input id="displayName" name="displayName" type="text" maxlength="60" placeholder="Як до тебе звертатися?">
+<div class="account-actions">
+<button class="auth-primary" type="submit">Зберегти профіль</button>
+<button class="account-logout" id="logoutButton" type="button">Вийти з акаунта</button>
+</div>
+</form>
+<p class="auth-message" id="profileMessage" role="status" aria-live="polite"></p>
+</section>
+<p class="auth-footnote">Особисті дані та майбутні збереження пригод доступні лише власнику акаунта.</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/eldaria/auth.js"></script>
+<script src="/eldaria/assets/responsive.js" defer></script>
+</body>
+</html>

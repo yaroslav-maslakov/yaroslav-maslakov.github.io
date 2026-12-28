@@ -145,3 +145,18 @@ body.eldaria-auth-page .auth-footnote { margin-top: clamp(10px, 1.8vh, 18px); }
   body.eldaria-auth-page .auth-kicker { letter-spacing: .15em; }
   body.eldaria-auth-page .auth-text-button { font-size: 12px; }
 }
+
+
+/* Keep the browser scrollbar area in the same dark palette as the login page. */
+html:has(body.eldaria-auth-page) {
+  background: #040d0c;
+  scrollbar-gutter: auto;
+  scrollbar-color: #496b5b #071713;
+}
+html:has(body.eldaria-auth-page)::-webkit-scrollbar { width: 12px; }
+html:has(body.eldaria-auth-page)::-webkit-scrollbar-track { background: #071713; }
+html:has(body.eldaria-auth-page)::-webkit-scrollbar-thumb {
+  background: #496b5b;
+  border: 3px solid #071713;
+  border-radius: 10px;
+}

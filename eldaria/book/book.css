@@ -1301,3 +1301,27 @@ button{font:inherit}
     height:clamp(26px,4.2vw,38px)!important;
   }
 }
+
+
+/* Final clasp-center calibration from the user's marked reader screenshot.
+   Coordinates are relative to the centered 3:2 spread box. */
+.spread:not(.single-page) .page-turn-prev{
+  left:6.55%!important;
+  top:28.5%!important;
+}
+.spread:not(.single-page) .page-turn-next{
+  left:97.2%!important;
+  right:auto!important;
+  top:42.5%!important;
+}
+@media(max-width:760px){
+  .spread:not(.single-page) .page-turn-prev{
+    left:6.55%!important;
+    top:28.5%!important;
+  }
+  .spread:not(.single-page) .page-turn-next{
+    left:97.2%!important;
+    right:auto!important;
+    top:42.5%!important;
+  }
+}

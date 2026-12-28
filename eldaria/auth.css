@@ -207,21 +207,3 @@ body.eldaria-auth-page::before {
 }
 
 
-.auth-social {
-  display:flex; align-items:center; justify-content:center; gap:12px;
-  width:100%; min-height:46px; margin-top:9px; padding:9px 16px;
-  border:1px solid #b99c5d88; border-radius:2px;
-  background:rgba(5,22,17,.78); color:#ead9ad;
-  font:600 14px Arial,sans-serif; cursor:pointer;
-  transition:background .2s,border-color .2s,transform .2s;
-}
-.auth-social:hover { background:rgba(31,65,48,.88); border-color:#d9bc78; }
-.auth-social:active { transform:translateY(1px); }
-.auth-social:disabled { opacity:.6; cursor:wait; }
-.auth-social .social-mark { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; font:bold 22px Arial,sans-serif; }
-.auth-apple .social-mark { color:#fff; font-size:0; }
-.auth-apple .social-mark::before { content:""; display:block; width:17px; height:19px; background:#fff; clip-path:path("M12 3 C10 3 9 5 7 5 C5 5 4 3 2 4 C-1 7 1 14 4 17 C6 19 7 17 9 17 C11 17 12 19 14 17 C16 15 18 11 17 8 C14 8 13 6 12 3 Z"); }
-.auth-facebook .social-mark { color:#fff; font-size:24px; }
-@media(max-height:720px) {
-  body.eldaria-auth-page .auth-social { min-height:39px; margin-top:6px; }
-}

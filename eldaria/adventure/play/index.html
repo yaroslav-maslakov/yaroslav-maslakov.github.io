@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/eldaria/auth.css">
 <link rel="stylesheet" href="/eldaria/assets/responsive.css">
 <link rel="stylesheet" href="/eldaria/adventure/play.css">
+<link rel="stylesheet" href="/eldaria/adventure/character-sheet.css">
 <script>document.documentElement.classList.add("eldaria-auth-pending")</script>
 </head>
 <body data-eldaria-auth-page="protected">
@@ -54,13 +55,70 @@
         <img src="/eldaria/assets/book/special-pages/first-scene-illustration.svg" alt="Журналіст із блокнотом і олівцем перед стародавніми руїнами серед густого лісу">
       </div>
     </section>
-  <nav class="bookmark-actions" aria-label="Дії з пригодою">
-    <a class="bookmark-hit journal-tab" href="/eldaria/adventure/journal/" aria-label="Відкрити журнал гравця" title="Журнал гравця"></a>
-    <button class="bookmark-hit save-tab" type="button" data-action="save" aria-label="Зберегти прогрес" title="Зберегти прогрес"></button>
-    <button class="bookmark-hit exit-tab" type="button" data-action="save-exit" aria-label="Зберегти та вийти" title="Зберегти та вийти"></button>
-  </nav>
+    <nav class="bookmark-actions" aria-label="Дії з пригодою">
+      <a class="bookmark-hit journal-tab" href="/eldaria/adventure/journal/" aria-label="Відкрити журнал гравця" title="Журнал гравця"></a>
+      <button class="bookmark-hit character-tab" type="button" aria-label="Відкрити лист персонажа" title="Лист персонажа"></button>
+      <button class="bookmark-hit save-tab" type="button" data-action="save" aria-label="Зберегти прогрес" title="Зберегти прогрес"></button>
+      <button class="bookmark-hit exit-tab" type="button" data-action="save-exit" aria-label="Зберегти та вийти" title="Зберегти та вийти"></button>
+    </nav>
   </section>
   <p class="save-feedback" id="saveFeedback" role="status" aria-live="polite"></p>
+
+  <section class="character-overlay" id="characterSheet" hidden aria-label="Лист персонажа" aria-modal="true" role="dialog">
+    <div class="character-scroll">
+      <div class="character-content">
+        <header class="character-head">
+          <div class="character-heading">
+            <p class="character-kicker">ОСОБИСТИЙ ЛІТОПИС · ЕЛЬДАРІЯ</p>
+            <h2>Лист мандрівника</h2>
+            <p class="character-subtitle">Те, ким ти є. Те, що несеш із собою. Те, ким стаєш.</p>
+          </div>
+          <button class="character-close" type="button" aria-label="Закрити лист персонажа">×</button>
+        </header>
+        <div class="character-columns">
+          <aside class="character-panel">
+            <div class="character-identity">
+              <figure class="character-portrait"><img src="/eldaria/assets/journalist-portrait.svg" alt="Портрет журналіста"></figure>
+              <h3 class="character-name">Журналіст</h3>
+              <p class="character-origin">Чужинець із сучасного світу</p>
+              <p class="character-identity-note">Спостерігач, який звик шукати правду навіть там, де її воліють приховати.</p>
+            </div>
+            <div class="character-level"><span>Шлях мандрівника</span><strong>Початок шляху</strong></div>
+            <section class="character-section">
+              <h3 class="character-section-title">Основні характеристики</h3>
+              <div class="character-stat-list" id="characterStats"></div>
+              <p class="character-note">Числа та модифікатори розраховуються автоматично. Стартові числа зараз робочі й будуть остаточно збалансовані.</p>
+            </section>
+          </aside>
+          <div class="character-right">
+            <section class="character-panel">
+              <h3 class="character-section-title">Навички</h3>
+              <p class="character-empty" id="characterSkills"></p>
+            </section>
+            <section class="character-panel">
+              <h3 class="character-section-title">Особливі здібності</h3>
+              <p class="character-empty" id="characterAbilities"></p>
+            </section>
+            <section class="character-panel">
+              <h3 class="character-section-title">Знання та відкриття</h3>
+              <div class="character-fact-list" id="characterDiscoveries"></div>
+            </section>
+            <section class="character-panel">
+              <h3 class="character-section-title">Стан мандрівника</h3>
+              <div class="character-fact-list" id="characterCondition"></div>
+            </section>
+            <section class="character-panel wide">
+              <h3 class="character-section-title">Речі та спорядження</h3>
+              <div class="character-inventory" id="characterInventory"></div>
+              <p class="character-note">Властивості предметів зможуть змінювати характеристики або додавати окремі бонуси до перевірок.</p>
+            </section>
+          </div>
+        </div>
+        <p class="character-formula"><strong>Перевірка D20:</strong> кубик + модифікатор характеристики + бонус навички + ефекти предметів і ситуації проти складності.</p>
+        <p class="character-foot">✦ КОЖЕН КРОК ЗАЛИШАЄ СЛІД ✦</p>
+      </div>
+    </div>
+  </section>
 </main>
 <script>
 (() => {
@@ -69,7 +127,6 @@
   const feedback = document.getElementById('choiceFeedback');
   let selectedChoice = null;
   let confirmed = false;
-  // Every choice keeps an internal ID; narrative-facing labels never expose stat effects.
   options.forEach(option => {
     option.addEventListener('click', () => {
       if (confirmed || option.disabled) return;
@@ -97,6 +154,7 @@
   document.querySelector('[data-action="save-exit"]').addEventListener('click', () => { saveFeedback.textContent = 'Спершу підключимо хмарне збереження, щоб безпечно зберігати прогрес перед виходом.'; });
 })();
 </script>
+<script src="/eldaria/adventure/character-sheet.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/app-config.js"></script>
 <script src="/eldaria/auth.js"></script>

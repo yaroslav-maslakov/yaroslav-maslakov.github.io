@@ -123,3 +123,11 @@ body.character-sheet-open{overflow:hidden}
  .folio-save-status{position:sticky;left:0;width:100%;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.character-close,.folio-tabs button{transition:none!important}}
+
+/* The leftmost traveler ribbon on the adventure book opens this five-page folio. */
+@media(min-width:761px){
+ .book-stage .character-tab{left:22.4%;top:81.5%;width:6.4%;height:17%}
+}
+@media(max-width:760px){
+ .book-stage .character-tab{left:auto;top:auto;width:66px;height:64px}
+}

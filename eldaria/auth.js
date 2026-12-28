@@ -93,6 +93,24 @@
       forgot.hidden = signup || recovery;
       say("");
     }
+    const googleButton = document.getElementById("googleAuth");
+    googleButton?.addEventListener("click", async () => {
+      googleButton.disabled = true;
+      say("З’єднуємося з Google…");
+      try {
+        const { error } = await db.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: AUTH_REDIRECT_ORIGIN + LOGIN_PATH + "?next=" + encodeURIComponent(next),
+            queryParams: { prompt: "select_account" }
+          }
+        });
+        if (error) throw error;
+      } catch (error) {
+        say(error.message || "Не вдалося увійти через Google. Спробуй ще раз.", "error");
+        googleButton.disabled = false;
+      }
+    });
     modeSwitch.addEventListener("click", () => { mode = mode === "login" ? "signup" : "login"; renderMode(); });
     forgot.addEventListener("click", async () => {
       const email = document.getElementById("email").value.trim();

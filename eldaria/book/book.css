@@ -762,3 +762,122 @@ button{font:inherit}
  .spread:not(.single-page) .page-turn-next{--clasp-top:35.5%}
  .spread:not(.single-page) .page-turn:after{font-size:10px!important;max-width:100px!important}
 }
+
+
+/* Geometry calibrated to the actual emerald centers and inner parchment field. */
+.spread:not(.single-page) .page{
+ padding:10.5% 0 15%!important;
+ overflow:hidden;
+}
+.spread:not(.single-page) .left-page{
+ --text-inset-left:14%;
+ --text-inset-right:5%;
+}
+.spread:not(.single-page) .right-page{
+ --text-inset-left:5%;
+ --text-inset-right:23%;
+}
+.spread:not(.single-page) .left-page > h1{
+ margin-top:2.2%!important;
+ margin-bottom:0!important;
+}
+.spread:not(.single-page) .left-page > .book-subtitle{
+ margin-top:clamp(3px,.35vw,6px)!important;
+ margin-bottom:0!important;
+}
+.spread:not(.single-page) .left-page > .gold-divider{
+ margin-top:clamp(7px,.8vw,12px)!important;
+ margin-bottom:clamp(8px,1vw,14px)!important;
+}
+.spread:not(.single-page) .left-page > .contents-heading{
+ margin-top:0!important;
+ margin-bottom:clamp(5px,.65vw,9px)!important;
+}
+.spread:not(.single-page) .left-page > .contents{
+ max-height:calc(100% - 3.5rem)!important;
+}
+.spread:not(.single-page) .right-page > .chapter-ribbon{
+ margin-top:0!important;
+ margin-bottom:clamp(4px,.55vw,8px)!important;
+}
+.spread:not(.single-page) .right-page > h2{
+ margin-top:0!important;
+ margin-bottom:0!important;
+}
+.spread:not(.single-page) .right-page > .gold-divider{
+ margin-top:clamp(6px,.65vw,10px)!important;
+ margin-bottom:clamp(8px,.9vw,13px)!important;
+}
+.spread:not(.single-page) .right-page > .story-copy{
+ max-height:calc(100% - 5.5rem)!important;
+ overflow-y:auto;
+ padding:0 2px 8px!important;
+}
+/* Each hit target is centered on the emerald itself: the target's diagonals
+   cross at the center of the pictured gem, not at the edge of the book. */
+.spread:not(.single-page) .page-turn{
+ width:9%!important;
+ height:13.5%!important;
+ min-width:30px!important;
+ max-width:88px!important;
+ border:0!important;
+ border-radius:50%!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ transform:translateY(-50%)!important;
+}
+.spread:not(.single-page) .page-turn-prev{
+ left:1.5%!important;
+ right:auto!important;
+ top:25.5%!important;
+ --clasp-y:50%;
+}
+.spread:not(.single-page) .page-turn-next{
+ right:1.5%!important;
+ left:auto!important;
+ top:45%!important;
+ --clasp-y:50%;
+}
+.spread:not(.single-page) .page-turn:before{
+ left:50%!important;
+ top:50%!important;
+ width:clamp(48px,5.2vw,74px)!important;
+ height:clamp(48px,5.2vw,74px)!important;
+ transform:translate(-50%,-50%) scale(.72)!important;
+}
+.spread:not(.single-page) .page-turn:after{
+ top:-8px!important;
+ left:50%!important;
+ right:auto!important;
+ transform:translate(-50%,-100%)!important;
+ max-width:120px!important;
+ white-space:normal!important;
+}
+.spread:not(.single-page) .page-turn-prev:after{
+ left:50%!important;right:auto!important;
+ transform:translate(-50%,-100%)!important;
+}
+.spread:not(.single-page) .page-turn-next:after{
+ left:50%!important;right:auto!important;
+ transform:translate(-50%,-100%)!important;
+}
+@media(hover:hover) and (pointer:fine){
+ .spread:not(.single-page) .page-turn:hover:before,
+ .spread:not(.single-page) .page-turn:focus-visible:before{
+  transform:translate(-50%,-50%) scale(1.03)!important;
+ }
+ .spread:not(.single-page) .page-turn:hover:after,
+ .spread:not(.single-page) .page-turn:focus-visible:after{
+  transform:translate(-50%,-100%)!important;
+ }
+}
+@media(max-width:760px){
+ .spread:not(.single-page) .page{padding:10.5% 0 15%!important}
+ .spread:not(.single-page) .left-page{--text-inset-left:14%;--text-inset-right:5%}
+ .spread:not(.single-page) .right-page{--text-inset-left:5%;--text-inset-right:23%}
+ .spread:not(.single-page) .page-turn{
+  width:10%!important;height:15%!important;min-width:26px!important
+ }
+ .spread:not(.single-page) .page-turn-prev{top:25.5%!important;left:1.5%!important}
+ .spread:not(.single-page) .page-turn-next{top:45%!important;right:1.5%!important}
+}

@@ -76,16 +76,20 @@
     }
     function renderMode() {
       const signup = mode === "signup";
-      modeTitle.textContent = signup ? "Створи свій обліковий запис" : "Повернення до Ельдарії";
-      modeCopy.textContent = signup
+      const recovery = mode === "recovery";
+      modeTitle.textContent = recovery ? "Задай новий пароль" : signup ? "Створи свій обліковий запис" : "Повернення до Ельдарії";
+      modeCopy.textContent = recovery ? "Обери новий пароль, щоб знову відкрити свій літопис." : signup
         ? "Зроби перший крок — і ми збережемо твою подорож у власному літописі."
         : "Увійди, щоб продовжити читання або повернутися до своєї пригоди.";
       nameField.hidden = !signup;
       document.getElementById("displayName").required = signup;
-      passwordField.autocomplete = signup ? "new-password" : "current-password";
-      submit.textContent = signup ? "Створити акаунт" : "Увійти";
+      passwordField.autocomplete = signup || recovery ? "new-password" : "current-password";
+      document.getElementById("passwordLabel").textContent = recovery ? "Новий пароль" : "Пароль";
+      document.getElementById("password").placeholder = recovery ? "Введи новий пароль" : "Не менше 8 символів";
+      submit.textContent = recovery ? "Зберегти новий пароль" : signup ? "Створити акаунт" : "Увійти";
+      modeSwitch.hidden = recovery;
       modeSwitch.textContent = signup ? "Уже маєш акаунт? Увійти" : "Ще не маєш акаунта? Зареєструватися";
-      forgot.hidden = signup;
+      forgot.hidden = signup || recovery;
       say("");
     }
     modeSwitch.addEventListener("click", () => { mode = mode === "login" ? "signup" : "login"; renderMode(); });
@@ -105,7 +109,13 @@
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
       try {
-        if (mode === "signup") {
+        if (mode === "recovery") {
+          if (password.length < 8) throw new Error("Пароль має містити щонайменше 8 символів.");
+          const { error } = await db.auth.updateUser({ password });
+          if (error) throw error;
+          say("Пароль оновлено. Твій особистий простір знову відкритий.", "success");
+          setTimeout(() => location.replace(ACCOUNT_PATH), 900);
+        } else if (mode === "signup") {
           const displayName = document.getElementById("displayName").value.trim();
           const { data, error } = await db.auth.signUp({
             email, password,
@@ -135,18 +145,11 @@
     });
 
     const { data: { session } } = await db.auth.getSession();
-    if (session) {
-      try { await ensurePlayer(db); location.replace(next); }
+    if (session && mode !== "recovery") {
+      try { await ensurePlayer(db); location.replace(next); return; }
       catch (error) { say(error.message, "error"); }
     }
     renderMode();
-    if (new URLSearchParams(location.search).get("mode") === "recovery") {
-      modeTitle.textContent = "Відновлення доступу";
-      modeCopy.textContent = "Після переходу з листа задай новий пароль у цьому вікні.";
-      mode = "login";
-    }
-  }
-
   async function initAccount() {
     const db = getClient();
     const { data: { session }, error } = await db.auth.getSession();

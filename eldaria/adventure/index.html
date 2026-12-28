@@ -4,75 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071813">
-<meta name="description" content="Щоденник мандрівника Ельдарії.">
-<title>Щоденник мандрівника — Ельдарія</title>
-<link rel="stylesheet" href="/eldaria/adventure/adventure.css">
+<meta name="description" content="Вхід до інтерактивної пригоди в Ельдарії.">
+<title>Пригода — Ельдарія</title>
+<link rel="stylesheet" href="/eldaria/adventure/menu.css">
 </head>
 <body>
-<main class="adventure" aria-label="Щоденник мандрівника">
-  <a class="return" href="/eldaria/"><span>‹</span> До бібліотеки</a>
-  <div class="book-stage">
-    <div class="folio-art" aria-hidden="true"></div>
-    <section class="page-content left-content" aria-labelledby="heroTitle">
-      <p class="kicker">ОСОБИСТИЙ ЛІТОПИС · ЗАПИС № 001</p>
-      <h1 id="heroTitle">Мандрівник</h1>
-      <div class="identity">
-        <figure class="portrait">
-          <img src="/images/profile/profile_photo.webp" alt="Портрет бородатого журналіста">
-          <figcaption>ПОРТРЕТ МАНДРІВНИКА</figcaption>
-        </figure>
-        <div class="identity-copy">
-          <h2>Журналіст</h2>
-          <p class="origin">Чужинець із сучасного світу</p>
-          <div class="ornament"><span>✦</span></div>
-          <p class="motto">«Спершу з’ясуй, що сталося. Потім — хто хоче, щоб ти в це повірив».</p>
-          <p class="standing"><span class="seal"></span> Поки що нікому не відомий у цих землях</p>
-        </div>
-      </div>
-      <div class="status">
-        <div class="section-heading"><span>СТАН МАНДРІВНИКА</span><i></i><small>на цей момент</small></div>
-        <div class="stat-row"><span class="stat-symbol">✧</span><span class="stat-name">Здоров’я</span><span class="stat-value">82 <small>/ 100</small></span><span class="stat-track"><i style="width:82%"></i></span></div>
-        <div class="stat-row"><span class="stat-symbol">◈</span><span class="stat-name">Витривалість</span><span class="stat-value">64 <small>/ 100</small></span><span class="stat-track"><i class="gold" style="width:64%"></i></span></div>
-        <div class="stat-row"><span class="stat-symbol">✦</span><span class="stat-name">Досвід</span><span class="stat-value">Початківець</span><span class="stat-track"><i class="blue" style="width:12%"></i></span></div>
-      </div>
-      <div class="traits">
-        <div><span>Фах</span><b>Журналіст</b></div>
-        <div><span>Сильна сторона</span><b>Спостережливість</b></div>
-        <div><span>Плетиво</span><b>Ще не опановане</b></div>
-        <div><span>Спорядження</span><b>Блокнот і олівець</b></div>
-      </div>
-      <p class="page-number">— 01 —</p>
+<main class="portal">
+  <a class="back-link" href="/eldaria/">← До бібліотеки</a>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <section class="gateway" aria-labelledby="pageTitle">
+    <div class="crest" aria-hidden="true"><span>✦</span><i></i><span>✦</span></div>
+    <p class="eyebrow">МАГІЧНИЙ АРХІВ ЕЛЬДАРІЇ</p>
+    <h1 id="pageTitle">Твоя пригода</h1>
+    <p class="lead">Історія чекає на тебе. Повернися до вже розпочатого шляху або відкрий нову сторінку своєї долі.</p>
+
+    <div class="primary-actions">
+      <button class="action-card continue-card" id="continueButton" type="button" disabled aria-describedby="continueHint">
+        <span class="action-symbol">↶</span>
+        <span class="action-copy"><strong>Продовжити пригоду</strong><small id="continueHint">Поки немає збережених проходжень</small></span>
+        <span class="action-arrow">→</span>
+      </button>
+      <a class="action-card new-card" href="/eldaria/adventure/play/">
+        <span class="action-symbol">✧</span>
+        <span class="action-copy"><strong>Почати нову пригоду</strong><small>Зробити перший крок у невідоме</small></span>
+        <span class="action-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="secondary-actions">
+      <button class="text-action" id="savesToggle" type="button" aria-expanded="false" aria-controls="savesPanel"><span>▤</span> Мої проходження</button>
+      <button class="text-action" id="rulesToggle" type="button" aria-expanded="false" aria-controls="rulesPanel"><span>✧</span> Як відбувається пригода?</button>
+    </div>
+
+    <section class="info-panel" id="savesPanel" hidden>
+      <div class="panel-heading"><span>АРХІВ ТВОЇХ ІСТОРІЙ</span><span class="panel-line"></span></div>
+      <div class="empty-state"><span class="empty-icon">♧</span><div><strong>Тут поки тихо</strong><p>Коли з’явиться перше збережене проходження, воно буде доступне тут. Кожна пригода матиме власний шлях.</p></div></div>
     </section>
 
-    <section class="page-content right-content" aria-labelledby="chaptersTitle">
-      <p class="kicker">ТВОЯ ІСТОРІЯ В ЕЛЬДАРІЇ</p>
-      <h2 id="chaptersTitle">Щоденник мандрівника</h2>
-      <p class="intro">Кожен розділ відкриває частину шляху. Деякі сторінки ще порожні — вони чекатимуть на твої відкриття.</p>
-      <div class="chapter-list" id="chapterList">
-        <button class="chapter" data-section="story" type="button"><span class="chapter-mark">I</span><span class="chapter-icon">✒</span><span class="chapter-text"><b>Історія</b><small>Поточна сцена, події та рішення</small></span><span class="open-mark">↗</span></button>
-        <button class="chapter" data-section="inventory" type="button"><span class="chapter-mark">II</span><span class="chapter-icon">⌑</span><span class="chapter-text"><b>Речі та спорядження</b><small>Те, що мандрівник має при собі</small></span><span class="open-mark">↗</span></button>
-        <button class="chapter" data-section="journal" type="button"><span class="chapter-mark">III</span><span class="chapter-icon">▤</span><span class="chapter-text"><b>Хроніка подій</b><small>Зустрічі, рішення, завдання</small></span><span class="open-mark">↗</span></button>
-        <button class="chapter" data-section="map" type="button"><span class="chapter-mark">IV</span><span class="chapter-icon">⌖</span><span class="chapter-text"><b>Мапа світу</b><small>Відкриті місця й незвідані землі</small></span><span class="open-mark">↗</span></button>
-        <button class="chapter" data-section="relations" type="button"><span class="chapter-mark">V</span><span class="chapter-icon">♧</span><span class="chapter-text"><b>Люди та зв’язки</b><small>Знайомства, довіра, репутація</small></span><span class="open-mark">↗</span></button>
-        <button class="chapter" data-section="dice" type="button"><span class="chapter-mark">VI</span><span class="chapter-icon">⚄</span><span class="chapter-text"><b>Книга випадку</b><small>Кидки кубиків і результати перевірок</small></span><span class="open-mark">↗</span></button>
-      </div>
-      <section class="chapter-detail" id="chapterDetail" hidden aria-live="polite">
-        <button class="detail-back" id="detailBack" type="button">← До змісту</button>
-        <p class="kicker">СТОРІНКА ЩОДЕННИКА</p><h3 id="detailTitle"></h3><p id="detailText"></p>
-        <div class="empty-note">Ця сторінка наповнюватиметься під час пригоди.</div>
-      </section>
-      <div class="right-quote"><span>✧</span> Пам’ять — це теж магія <span>✧</span></div>
-      <p class="page-number">— 02 —</p>
+    <section class="info-panel rules-panel" id="rulesPanel" hidden>
+      <div class="panel-heading"><span>ПРАВИЛА ПОДОРОЖІ</span><span class="panel-line"></span></div>
+      <ul>
+        <li><b>Ти керуєш рішеннями.</b> Журналіст — наш незмінний головний герой, але його шлях залежить від твоїх виборів.</li>
+        <li><b>Світ відповідає на вчинки.</b> Рішення можуть змінювати стосунки, події та подальші можливості.</li>
+        <li><b>Кубик вирішує ризик.</b> У важливих перевірках побачиш кидок D20, складність і результат.</li>
+        <li><b>Історія зберігатиме слід.</b> У межах пригоди можна буде відкрити щоденник із речами, мапою, хронікою та знайомствами.</li>
+      </ul>
     </section>
-  </div>
-  <nav class="ribbon-nav" aria-label="Швидкі розділи щоденника">
-    <button class="ribbon-item active" data-quick="home" type="button"><span>⌂</span><small>Щоденник</small></button>
-    <button class="ribbon-item" data-quick="person" type="button"><span>♙</span><small>Персонаж</small></button>
-    <button class="ribbon-item" data-quick="inventory" type="button"><span>⌑</span><small>Речі</small></button>
-    <button class="ribbon-item" data-quick="map" type="button"><span>⌖</span><small>Мапа</small></button>
-    <button class="ribbon-item" data-quick="journal" type="button"><span>▤</span><small>Хроніка</small></button>
-  </nav>
+
+    <div class="gateway-footer"><span>✦</span> Кожна історія починається з вибору <span>✦</span></div>
+  </section>
 </main>
-<script src="/eldaria/adventure/adventure.js" defer></script>
+<script src="/eldaria/adventure/menu.js" defer></script>
 </body>
 </html>

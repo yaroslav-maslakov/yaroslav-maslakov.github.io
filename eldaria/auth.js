@@ -93,23 +93,30 @@
       forgot.hidden = signup || recovery;
       say("");
     }
-    const googleButton = document.getElementById("googleAuth");
-    googleButton?.addEventListener("click", async () => {
-      googleButton.disabled = true;
-      say("З’єднуємося з Google…");
-      try {
-        const { error } = await db.auth.signInWithOAuth({
-          provider: "google",
-          options: {
-            redirectTo: AUTH_REDIRECT_ORIGIN + LOGIN_PATH + "?next=" + encodeURIComponent(next),
-            queryParams: { prompt: "select_account" }
-          }
-        });
-        if (error) throw error;
-      } catch (error) {
-        say(error.message || "Не вдалося увійти через Google. Спробуй ще раз.", "error");
-        googleButton.disabled = false;
-      }
+    const socialProviders = [
+      { id: "googleAuth", provider: "google", label: "Google", options: { queryParams: { prompt: "select_account" } } },
+      { id: "appleAuth", provider: "apple", label: "Apple", options: {} },
+      { id: "facebookAuth", provider: "facebook", label: "Facebook", options: { scopes: "email" } }
+    ];
+    socialProviders.forEach(({ id, provider, label, options }) => {
+      const button = document.getElementById(id);
+      button?.addEventListener("click", async () => {
+        button.disabled = true;
+        say("З’єднуємося з " + label + "…");
+        try {
+          const { error } = await db.auth.signInWithOAuth({
+            provider,
+            options: {
+              ...options,
+              redirectTo: AUTH_REDIRECT_ORIGIN + LOGIN_PATH + "?next=" + encodeURIComponent(next)
+            }
+          });
+          if (error) throw error;
+        } catch (error) {
+          say(error.message || "Не вдалося увійти через " + label + ". Спробуй ще раз.", "error");
+          button.disabled = false;
+        }
+      });
     });
     modeSwitch.addEventListener("click", () => { mode = mode === "login" ? "signup" : "login"; renderMode(); });
     forgot.addEventListener("click", async () => {

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#ead8ad"/><stop offset="1" stop-color="#c8ae7d"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#f4e8c9" stop-opacity=".12"/><stop offset="1" stop-color="#8b795b" stop-opacity=".42"/></linearGradient>
+ <pattern id="grain" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M2 8l4-1m12 16l5-2m5-13l3 1" stroke="#745d3c" opacity=".18" stroke-width="2"/></pattern>
+</defs>
+<rect width="900" height="1100" fill="url(#paper)"/>
+<rect width="900" height="1100" fill="url(#grain)"/>
+<g fill="none" stroke="#65553d" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 0Q190 120 120 350Q90 530 210 680M900 0Q730 170 790 360Q830 580 710 780" stroke-width="25" opacity=".72"/>
+ <path d="M20 90Q190 80 250 270M80 30Q220 170 300 310M900 100Q740 140 680 310M830 10Q690 150 640 270" stroke-width="9" opacity=".7"/>
+ <path d="M80 230l-55-70m95 130l-65-25m710-70l70-70m-120 170l100-30" stroke-width="7"/>
+ <path d="M0 810Q150 760 270 835T520 820T900 790V1100H0Z" fill="#87785c" opacity=".25" stroke="none"/>
+ <path d="M140 790L180 430L300 310L420 410L460 790M180 430L270 450L300 310M300 310L360 460L420 410M450 790L480 370L610 250L760 370L790 790M480 370L610 405L610 250M610 250L690 430L760 370" stroke-width="18" opacity=".75"/>
+ <path d="M210 790V550Q300 420 390 550V790M525 790V510Q610 390 700 510V790" stroke-width="13"/>
+ <path d="M160 790h650M195 710l80-60 70 60m160-10l90-65 80 65" stroke-width="8" opacity=".65"/>
+</g>
+<g opacity=".55" fill="#4d5a40">
+ <path d="M0 390q90-110 180-30q-90 15-120 90q-30-25-60-60M900 340q-100-120-190-35q95 15 130 100q25-35 60-65"/>
+ <path d="M0 900q120-130 240-50q-90 0-130 100M900 870q-110-120-220-40q100 5 145 90"/>
+</g>
+<rect width="900" height="1100" fill="url(#mist)"/>
+<!-- The journalist, carrying only his notebook and pencil -->
+<g stroke="#40372c" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M120 1100q20-260 165-340l145-15q160 70 180 355" fill="#4b5145" stroke-width="13"/>
+ <path d="M245 770q-55-110-35-250q15-150 135-180q120 25 135 175q10 160-55 250l-100 70z" fill="#65523b" stroke-width="12"/>
+ <path d="M255 555q-15-160 80-205q120-40 155 100l-25 120q-80-65-210-15" fill="#302b25" stroke-width="12"/>
+ <path d="M285 560q-5 100 55 150q70 10 105-80l-5-105q-70-40-155 35" fill="#b18b61" stroke-width="8"/>
+ <path d="M300 610q35-20 65 0m25-5q25-15 45 2" fill="none" stroke-width="8"/>
+ <path d="M360 630l-5 35" fill="none" stroke-width="7"/>
+ <path d="M305 710q55 25 105-5q-10 75-55 80q-40-15-50-75" fill="#6d4932" stroke-width="8"/>
+ <path d="M210 795q-75 130-65 305M475 795q80 130 110 305" fill="none" stroke="#302b25" stroke-width="28"/>
+ <path d="M440 850q90 20 125 120l-30 40q-80-25-125-100" fill="#544735" stroke-width="10"/>
+ <path d="M470 980q70-40 120 20l-10 95H470z" fill="#c7b58e" stroke-width="7"/>
+ <path d="M510 990l-10 85m20-85l-10 85m20-85l-10 85" stroke="#8a704d" stroke-width="3"/>
+ <path d="M590 965l55-150" stroke="#4a3928" stroke-width="8"/>
+</g>
+<g fill="none" stroke="#796442" stroke-width="3" opacity=".65"><path d="M25 25h850v1050H25z"/><path d="M42 42h816v1016H42z"/></g>
+</svg>

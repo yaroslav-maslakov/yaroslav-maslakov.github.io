@@ -282,3 +282,21 @@ body.character-sheet-open{overflow:hidden}
  .folio-modifier{min-height:21px}
  .folio-tree-node{width:28px;height:28px}
 }
+
+/* Refine heading bars and keep identity text on the printed writing line. */
+.folio-person-id{left:18%;top:17.4%;width:27%;height:3.2%;display:block}
+.folio-person-id .folio-field{height:100%}
+.folio-person-id .folio-field>span{display:none}
+.folio-person-id .folio-field input{height:100%;background:transparent;border:0;font-size:clamp(11px,.9vw,14px);font-weight:700}
+.folio-person-stats{top:29.7%;height:37%;grid-template-rows:20px repeat(3,1fr)}
+.folio-person-stats .folio-panel-title{display:block;grid-column:1/-1;align-self:center}
+.folio-person-skills{top:66.4%;height:20%;grid-template-rows:19px repeat(4,1fr)}
+.folio-person-skills .folio-panel-title{display:block;grid-row:1}
+.folio-person-skills .folio-field{height:auto}
+.folio-person-abilities{left:52.5%;top:10.8%;width:39%;height:16%;grid-template-rows:19px repeat(3,1fr)}
+.folio-person-abilities .folio-panel-title{display:block;grid-row:1}
+.folio-person-abilities .folio-compact{height:auto}
+.folio-person-discoveries{left:52.5%;top:26.8%;width:39%;height:15%;grid-template-rows:18px repeat(2,1fr)}
+.folio-person-discoveries .folio-panel-title{display:block;grid-column:1/-1}
+.folio-person-condition{top:41.8%;height:21%}
+.folio-person-gear{top:66.4%;height:20%}

@@ -16,11 +16,11 @@
   <header class="game-top">
     <a class="back-link" href="/eldaria/adventure/">← До вибору пригоди</a>
     <span class="world-mark">✦ ЕЛЬДАРІЯ ✦</span>
-    <a class="journal-link" href="/eldaria/adventure/journal/"><span aria-hidden="true">▤</span> Щоденник</a>
+    <span class="world-mark-spacer" aria-hidden="true"></span>
   </header>
 
   <section class="book-stage" aria-label="Розворот інтерактивної книги">
-    <img class="folio-art" src="/eldaria/assets/book/adventure-folio-portrait.svg" alt="" aria-hidden="true">
+    <img class="folio-art" src="/eldaria/assets/book/adventure-front-facing.svg" alt="" aria-hidden="true">
     <section class="book-page story-page" aria-labelledby="sceneTitle">
       <div class="page-ornament" aria-hidden="true"><span>✦</span></div>
       <p class="scene-kicker">ПЕРША СТОРІНКА · НЕЗНАЙОМИЙ СВІТ</p>
@@ -57,8 +57,12 @@
       <div class="image-page-footer"><span>✦</span><span>ПАМ’ЯТЬ ПРО СВІТ, ЯКИЙ ЗАЛИШИВСЯ ПОЗАДУ</span><span>✦</span></div>
     </section>
   </section>
-
-  
+  <nav class="bookmark-actions" aria-label="Дії з пригодою">
+    <a class="bookmark-hit journal-tab" href="/eldaria/adventure/journal/" aria-label="Відкрити журнал гравця" title="Журнал гравця"></a>
+    <button class="bookmark-hit save-tab" type="button" data-action="save" aria-label="Зберегти прогрес" title="Зберегти прогрес"></button>
+    <button class="bookmark-hit exit-tab" type="button" data-action="save-exit" aria-label="Зберегти та вийти" title="Зберегти та вийти"></button>
+  </nav>
+  <p class="save-feedback" id="saveFeedback" role="status" aria-live="polite"></p>
 </main>
 <script>
 (() => {
@@ -71,8 +75,15 @@
       item.setAttribute('aria-pressed', String(active));
       item.querySelector('.choice-mark').textContent = active ? '✦' : '◇';
     });
-    hint.textContent = 'Обрано варіант ' + option.dataset.choice + '. Це демонстрація оформлення вибору.';
+    hint.textContent = 'Обрано варіант ' + option.dataset.choice + '.';
   }));
+  const feedback = document.getElementById('saveFeedback');
+  document.querySelector('[data-action="save"]').addEventListener('click', () => {
+    feedback.textContent = 'Закладка збереження оформлена. Хмарне збереження підключимо на наступному етапі.';
+  });
+  document.querySelector('[data-action="save-exit"]').addEventListener('click', () => {
+    feedback.textContent = 'Спершу підключимо хмарне збереження, щоб безпечно зберігати прогрес перед виходом.';
+  });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

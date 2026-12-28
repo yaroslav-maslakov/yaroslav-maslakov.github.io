@@ -1252,76 +1252,67 @@ button{font:inherit}
   }
 }
 
-/* Anchor the hover gem to the two emeralds already painted into the side clasps.
-   Coordinates are measured against the 1536x1024 folio artwork (3:2 spread). */
+
+
+
+/* Page-turn controls use the same artwork-overlay model as the landing-page
+   hotspots: native coordinates on the 1536×1024 folio canvas, scaled with it.
+   The button itself stays transparent; hover light sits over the painted gem. */
+.spread:not(.single-page){
+  container-type:inline-size;
+}
 .spread:not(.single-page) .page-turn{
-  width:12%!important;
-  height:16%!important;
+  width:112px!important;
+  height:112px!important;
+  min-width:0!important;
+  max-width:none!important;
   transform:translate(-50%,-50%)!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
 }
 .spread:not(.single-page) .page-turn-prev{
-  left:6.05%!important;
+  left:calc(93 * 100cqw / 1536)!important;
   right:auto!important;
-  top:27.35%!important;
+  top:calc(280 * 100cqw / 1536)!important;
 }
 .spread:not(.single-page) .page-turn-next{
-  left:94.0%!important;
+  left:calc(1444 * 100cqw / 1536)!important;
   right:auto!important;
-  top:44.7%!important;
+  top:calc(458 * 100cqw / 1536)!important;
 }
 .spread:not(.single-page) .page-turn:before{
-  left:50%!important;
-  top:50%!important;
-  width:clamp(28px,3vw,46px)!important;
-  height:clamp(28px,3vw,46px)!important;
-  transform:translate(-50%,-50%) scale(.92)!important;
+  width:72px!important;
+  height:72px!important;
   border-radius:50%!important;
+  transform:translate(-50%,-50%) scale(.9)!important;
+  background:
+    linear-gradient(112deg,transparent 0 43%,#fff0bd 48%,#f0d28a 50%,transparent 56% 100%),
+    radial-gradient(ellipse at center,#a0e4b8 0%,#48a978 18%,#12613f 48%,#063b29 76%,transparent 100%)!important;
+  background-size:220% 100%,100% 100%!important;
+  background-position:130% center,center!important;
+  opacity:0!important;
 }
 @media(hover:hover) and (pointer:fine){
   .spread:not(.single-page) .page-turn:hover:before,
   .spread:not(.single-page) .page-turn:focus-visible:before{
-    transform:translate(-50%,-50%) scale(1.08)!important;
+    opacity:.9!important;
+    transform:translate(-50%,-50%) scale(1)!important;
+    background-position:-15% center,center!important;
+    animation:emerald-awaken 2.2s ease-in-out infinite!important;
   }
+}
+.spread:not(.single-page) .page-turn:after{
+  top:calc(50% - 48px)!important;
 }
 @media(max-width:760px){
   .spread:not(.single-page) .page-turn{
-    width:15%!important;
-    height:18%!important;
-  }
-  .spread:not(.single-page) .page-turn-prev{
-    left:6.05%!important;
-    top:27.35%!important;
-  }
-  .spread:not(.single-page) .page-turn-next{
-    left:94%!important;
-    top:44.7%!important;
+    width:96px!important;
+    height:96px!important;
   }
   .spread:not(.single-page) .page-turn:before{
-    width:clamp(26px,4.2vw,38px)!important;
-    height:clamp(26px,4.2vw,38px)!important;
-  }
-}
-
-
-/* Final clasp-center calibration from the user's marked reader screenshot.
-   Coordinates are relative to the centered 3:2 spread box. */
-.spread:not(.single-page) .page-turn-prev{
-  left:6.55%!important;
-  top:28.5%!important;
-}
-.spread:not(.single-page) .page-turn-next{
-  left:97.2%!important;
-  right:auto!important;
-  top:42.5%!important;
-}
-@media(max-width:760px){
-  .spread:not(.single-page) .page-turn-prev{
-    left:6.55%!important;
-    top:28.5%!important;
-  }
-  .spread:not(.single-page) .page-turn-next{
-    left:97.2%!important;
-    right:auto!important;
-    top:42.5%!important;
+    width:60px!important;
+    height:60px!important;
   }
 }

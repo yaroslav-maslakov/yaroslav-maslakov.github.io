@@ -222,3 +222,11 @@ body{color:#ead9b5;font-family:var(--serif);background:radial-gradient(ellipse a
  .path-name{font-size:17px}
  .path-description{font-size:15px}
 }
+
+/* The symbol and action are the only visible content of each choice. */
+.path-name{display:none!important}
+.path-option{cursor:pointer;pointer-events:auto;position:relative;z-index:2;isolation:isolate}
+.path-symbol,.path-copy{pointer-events:none}
+.path-copy{display:block}
+.path-description{display:block}
+.path-option:disabled{pointer-events:none}

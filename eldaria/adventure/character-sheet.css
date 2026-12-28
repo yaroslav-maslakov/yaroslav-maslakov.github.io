@@ -1,78 +1,125 @@
-/* Character sheet — a clean parchment scroll layered over the active adventure. */
+/* Five-page illustrated character folio. Artwork is decorative; all values are live HTML controls. */
 .character-overlay[hidden]{display:none!important}
-.character-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:clamp(12px,3vw,34px);background:radial-gradient(ellipse at center,#071b13b8,#020906eF);backdrop-filter:blur(3px);overflow:auto}
-.character-scroll{position:relative;width:min(1160px,100%);max-height:min(92svh,980px);overflow:auto;padding:clamp(22px,3vw,42px);color:#49331e;background:radial-gradient(ellipse at 12% 8%,#fff5d4a8,transparent 32%),radial-gradient(ellipse at 88% 92%,#b99a6222,transparent 35%),linear-gradient(145deg,#f2e5c9,#ddc99e 48%,#efe0bd);border:10px solid #173d2d;outline:1px solid #d3b16d;box-shadow:0 24px 90px #000b,inset 0 0 0 2px #c09a57,inset 0 0 0 7px #f6e8c8}
-.character-scroll:before{content:"";position:absolute;inset:8px;border:1px solid #b28b4e;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 31px,#9673410b 32px,#9673410b 33px)}
-.character-scroll:after{content:"";position:absolute;inset:15px;border:1px solid #b28b4e55;pointer-events:none}
-.character-content{position:relative;z-index:1}
-.character-head{display:grid;grid-template-columns:1fr auto;align-items:start;gap:14px;border-bottom:1px solid #b99a65;padding-bottom:14px;margin-bottom:18px}
-.character-heading{text-align:center;padding-left:42px}
-.character-kicker{font:10px Marcellus,Georgia,serif;letter-spacing:.2em;color:#8a6935;margin:0 0 6px}
-.character-heading h2{font:clamp(32px,4vw,48px)/1.02 'IM Fell English',Georgia,serif;font-weight:400;color:#422c18;margin:0}
-.character-subtitle{font:italic 16px 'Cormorant Garamond',Georgia,serif;color:#765a34;margin:6px 0 0}
-.character-close{width:38px;height:38px;border:1px solid #a47b3d;background:linear-gradient(#f5e8ca,#dfc99e);color:#60431e;font:24px/1 Georgia,serif;cursor:pointer;box-shadow:inset 0 0 0 2px #f8edcf}
-.character-close:hover,.character-close:focus-visible{background:#fff0c9;outline:2px solid #b28a4b;outline-offset:2px}
-.character-columns{display:grid;grid-template-columns:minmax(260px,.86fr) minmax(0,1.45fr);gap:22px;align-items:start}
-.character-panel{min-width:0;padding:15px 17px;background:linear-gradient(145deg,#f3e6c9b8,#e7d5b1a8);border:1px solid #b89b68;box-shadow:inset 0 0 0 3px #fff0cf66}
-.character-identity{text-align:center}
-.character-portrait{width:112px;margin:0 auto 10px;padding:4px;background:linear-gradient(135deg,#67451e,#e0bd70 35%,#79521f 70%,#e7ca83);box-shadow:0 4px 12px #4b301b4a;transform:rotate(-1deg)}
-.character-portrait img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 28%;border:1px solid #7c5728}
-.character-name{font:27px/1.05 'IM Fell English',Georgia,serif;color:#49301b;margin:0}
-.character-origin{font:italic 14px 'Cormorant Garamond',Georgia,serif;color:#765d3c;margin:4px 0 10px}
-.character-identity-note{font:14px/1.35 'Cormorant Garamond',Georgia,serif;color:#684d2d;margin:0}
-.character-level{display:flex;justify-content:space-between;gap:12px;margin-top:13px;padding:9px 0;border-top:1px solid #b99d68;border-bottom:1px solid #b99d68;font:13px 'Cormorant Garamond',Georgia,serif;color:#806744}
-.character-level strong{font:600 14px 'Cormorant Garamond',Georgia,serif;color:#49331e}
-.character-section{margin-top:17px}
-.character-section:first-child{margin-top:0}
-.character-section-title{display:flex;align-items:center;gap:9px;margin:0 0 9px;color:#75552a;font:13px Marcellus,Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
-.character-section-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#b89a65,transparent)}
-.character-stat-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.character-stat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 8px;border:1px solid #c4ad7d;background:#f4e8cc9c}
-.character-stat-name{font:600 15px 'Cormorant Garamond',Georgia,serif;color:#4b3521}
-.character-stat-meta{display:flex;align-items:center;gap:7px}
-.character-stat-value{min-width:23px;text-align:center;font:16px 'IM Fell English',Georgia,serif;color:#51381e}
-.character-stat-mod{min-width:27px;padding:2px 4px;text-align:center;border:1px solid #b99a64;background:#ead8b2;color:#75552a;font:13px 'IM Fell English',Georgia,serif}
-.character-stat-level{grid-column:1/-1;margin-top:-4px;font:11px 'Cormorant Garamond',Georgia,serif;color:#8a7049}
-.character-note{font:italic 12px/1.35 'Cormorant Garamond',Georgia,serif;color:#876c43;margin:7px 0 0}
-.character-right{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.character-right .wide{grid-column:1/-1}
-.character-empty{font:italic 14px/1.35 'Cormorant Garamond',Georgia,serif;color:#806744;margin:0}
-.character-fact-list{display:grid;gap:6px;margin:0}
-.character-fact{display:flex;justify-content:space-between;gap:12px;padding-bottom:5px;border-bottom:1px dotted #bba477;font:14px 'Cormorant Garamond',Georgia,serif;color:#765b37}
-.character-fact strong{font-weight:600;color:#4d351f;text-align:right}
-.character-inventory{display:flex;flex-wrap:wrap;gap:7px}
-.character-item{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #b99a65;background:#f4e6c7;color:#594126;font:14px 'Cormorant Garamond',Georgia,serif}
-.character-item:before{content:"✦";color:#a17a3d;font-size:10px}
-.character-formula{margin:15px 0 0;padding:10px 12px;text-align:center;border-top:1px solid #b99a65;border-bottom:1px solid #b99a65;color:#76572f;font:italic 14px 'Cormorant Garamond',Georgia,serif}
-.character-formula strong{font-style:normal;color:#49331e}
-.character-foot{margin:14px 0 0;text-align:center;color:#987744;font:10px Marcellus,Georgia,serif;letter-spacing:.12em}
-/* Transparent click target aligned with the new leftmost traveler ribbon in the book artwork. */
-@media(min-width:761px){
- .character-tab{left:22.4%;top:81.5%;width:6.4%;height:17%;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
- .character-tab:before,.character-tab:after{content:none!important;display:none!important}
- .character-tab:hover{filter:drop-shadow(0 0 7px #f3cb72);transform:translateY(3px)}
-}
+.character-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,28px);overflow:auto;background:radial-gradient(ellipse at center,#061a12df,#020805f5);backdrop-filter:blur(5px)}
+.folio-modal{position:relative;width:min(1480px,100%);margin:auto;padding:24px 0 8px}
+.character-close{position:absolute;z-index:8;right:0;top:-18px;width:40px;height:40px;border:1px solid #d8b76e;border-radius:50%;background:linear-gradient(#f6e8c6,#d6bd88);color:#4b321a;font:26px/1 Georgia,serif;cursor:pointer;box-shadow:0 3px 12px #0009}
+.character-close:hover,.character-close:focus-visible{outline:2px solid #ffe5a1;outline-offset:3px;background:#fff0c8}
+.folio-canvas{position:relative;width:100%;aspect-ratio:3/2;isolation:isolate;filter:drop-shadow(0 18px 35px #0009)}
+.folio-page-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:0}
+.folio-page-content{position:absolute;z-index:2;inset:11.5% 8.2% 13.2%;color:#50351d;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(8px,.88vw,14px);pointer-events:none}
+.folio-page-content>*{position:absolute;pointer-events:auto;min-width:0;overflow:hidden}
+.folio-panel-title{margin:0;text-align:center;color:#f5e5b8;font:clamp(8px,.88vw,14px) Marcellus,Georgia,serif;letter-spacing:.07em;text-transform:uppercase;text-shadow:0 1px 2px #081a10;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folio-field{display:flex;align-items:center;gap:5px;min-width:0;color:#654a29;font-size:clamp(7px,.72vw,12px)}
+.folio-field>span{flex:0 0 auto;color:#80623a}
+.folio-field input,.folio-field textarea{min-width:0;width:100%;height:1.65em;padding:0 3px;border:0;border-bottom:1px solid #9c7b48;border-radius:0;background:#fff8e91c;color:#3f2b18;font:600 clamp(8px,.86vw,13px) 'Cormorant Garamond',Georgia,serif;outline:none}
+.folio-field input:focus,.folio-field textarea:focus{background:#fff5d6a8;border-bottom:2px solid #9b702d}
+.folio-field input[type=number]{text-align:center}
+.folio-field textarea{height:3.5em;resize:vertical}
+.folio-chip{display:inline-block;margin:2px;padding:3px 7px;border:1px solid #b18b4c;border-radius:12px;background:#f5e5c5;color:#61431f;font-size:clamp(7px,.7vw,11px)}
+/* Page 1 — character */
+.folio-person-id{left:1%;top:3%;width:40%;height:14%;display:grid;grid-template-columns:1.5fr .55fr .8fr;align-items:end;gap:8px}
+.folio-person-stats{left:0;top:23%;width:41%;height:39%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px repeat(3,1fr);gap:5px 10px}
+.folio-person-stats .folio-panel-title{grid-column:1/-1}
+.folio-stat-row{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px;align-items:center;gap:4px;padding:2px 4px;border-bottom:1px solid #b99458;color:#563b1f;font-size:clamp(8px,.9vw,14px)}
+.folio-stat-row>span{font-weight:700}
+.folio-stat-row>input{width:100%;min-width:0;height:24px;border:1px solid #b18a4a;border-radius:12px;background:#fff2d7;color:#4b321b;text-align:center;font:700 13px Georgia,serif}
+.folio-modifier{display:grid;place-items:center;min-height:22px;border:1px solid #b18a4a;border-radius:8px;background:#f2dfb8;color:#66451f;font:700 12px Georgia,serif}
+.folio-stat-row small{grid-column:1/-1;color:#8a693a;font-size:9px}
+.folio-person-skills{left:1%;top:66%;width:41%;height:21%;display:grid;grid-template-rows:18px repeat(4,1fr);gap:3px}
+.folio-person-abilities{left:51%;top:1%;width:46%;height:17%;display:flex;flex-direction:column;gap:3px}
+.folio-person-discoveries{left:51%;top:20%;width:46%;height:17%;display:grid;grid-template-rows:17px repeat(4,1fr);gap:2px}
+.folio-person-condition{left:51%;top:40%;width:46%;height:22%;display:flex;flex-direction:column;gap:4px}
+.folio-person-gear{left:51%;top:66%;width:46%;height:21%;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px}
+.folio-compact{display:flex;gap:7px;align-items:baseline;padding:2px 5px;border-bottom:1px solid #b99458;font-size:clamp(7px,.75vw,12px)}
+.folio-compact b{white-space:nowrap}.folio-compact span{overflow:hidden;text-overflow:ellipsis}
+.folio-meter{display:grid;grid-template-columns:58px 1fr 28px;align-items:center;gap:5px;font-size:clamp(7px,.75vw,12px)}
+.folio-meter input{width:100%;accent-color:#23583b;height:12px}.folio-meter b{font-size:10px}
+/* Page 2 — development */
+.folio-development{inset:11% 8% 14%}
+.folio-dev-top{left:1%;top:0;width:98%;height:19%;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.folio-dev-top>div{display:flex;flex-direction:column;gap:5px;font-size:clamp(9px,.95vw,14px)}
+.folio-dev-top b{color:#55391d}.folio-dev-top span{color:#87683a}
+.folio-progress{display:block;height:12px;border:1px solid #a98042;border-radius:10px;background:#e8d5ad;overflow:hidden}
+.folio-progress i{display:block;height:100%;background:linear-gradient(90deg,#174b32,#4f8752);border-radius:10px}
+.folio-dev-skills{left:1%;top:22%;width:98%;height:30%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px repeat(3,1fr);gap:5px 22px}
+.folio-dev-skills .folio-panel-title{grid-column:1/-1}
+.folio-skill{display:grid;grid-template-columns:minmax(0,1fr) 32% 28px;align-items:center;gap:6px;padding:2px 5px;border-bottom:1px solid #b99458}
+.folio-skill .folio-field>span{display:none}.folio-skill input[type=range]{width:100%;accent-color:#24553a}.folio-skill>b{font-size:10px}
+.folio-dev-tree{left:1%;top:55%;width:98%;height:24%;text-align:center}
+.folio-dev-tree .folio-panel-title{margin-bottom:10px}
+.folio-tree-nodes{display:flex;align-items:center;justify-content:space-around;gap:8px;padding:4px 8px}
+.folio-tree-node{width:clamp(24px,3vw,44px);height:clamp(24px,3vw,44px);border:2px solid #a77c3c;border-radius:50%;background:radial-gradient(circle,#fff1d0,#d9bc7d);color:#28583c;font-size:clamp(12px,1.3vw,20px);cursor:pointer;box-shadow:0 2px 4px #5b3b1d55}
+.folio-tree-node.is-open{background:radial-gradient(circle,#fff5c9,#d8a94e);border-color:#6c4a20}
+.folio-dev-tree p{margin:4px auto;color:#7b5b30;font-size:clamp(7px,.7vw,11px)}
+.folio-dev-rewards{left:3%;top:82%;width:94%;height:13%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.folio-dev-rewards .folio-panel-title{grid-column:1/-1}
+/* Page 3 — abilities */
+.folio-abilities{inset:11% 8% 14%}
+.folio-ability-feature{left:1%;top:0;width:98%;height:27%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px 1fr;gap:4px 16px}
+.folio-ability-feature .folio-panel-title{grid-column:1/-1}
+.folio-ability-row{display:grid;grid-template-columns:32% 1fr;gap:5px;align-items:center}
+.folio-ability-row .folio-field{display:block}.folio-ability-row .folio-field>span{display:none}
+.folio-ability-row .folio-area textarea{height:3.4em}
+.folio-ability-list{left:1%;top:32%;width:98%;height:39%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px repeat(3,1fr);gap:5px 18px}
+.folio-ability-list .folio-panel-title{grid-column:1/-1}
+.folio-ability-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;padding:4px 7px;border-bottom:1px solid #b99458}
+.folio-ability-card b{font-size:clamp(8px,.9vw,13px)}.folio-ability-card span,.folio-ability-card small{font-size:clamp(7px,.7vw,10px);color:#80623a}
+.folio-ability-card small{text-align:right}
+.folio-talents{left:1%;top:76%;width:98%;height:17%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:18px 1fr;gap:4px}
+.folio-talents .folio-panel-title{grid-column:1/-1}
+.folio-talent{display:flex;align-items:center;gap:5px;padding:3px;border-right:1px solid #b99458;font-size:clamp(7px,.72vw,11px)}
+.folio-talent input{accent-color:#24553a}.folio-talent span{display:flex;flex-direction:column}.folio-talent small{color:#80623a}
+/* Page 4 — knowledge */
+.folio-knowledge{inset:11% 8% 14%}
+.folio-knowledge-top{left:1%;top:0;width:98%;height:25%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px repeat(2,1fr);gap:3px 18px}
+.folio-knowledge-top .folio-panel-title{grid-column:1/-1}
+.folio-knowledge-places{left:1%;top:30%;width:47%;height:30%;display:grid;grid-template-rows:18px repeat(3,1fr);gap:4px}
+.folio-knowledge-people{left:52%;top:30%;width:46%;height:30%;display:grid;grid-template-rows:18px repeat(3,1fr);gap:4px}
+.folio-knowledge-journal{left:1%;top:64%;width:98%;height:30%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px repeat(2,1fr);gap:4px 18px}
+.folio-knowledge-journal .folio-panel-title{grid-column:1/-1}
+/* Page 5 — equipment */
+.folio-equipment{inset:11% 8% 14%}
+.folio-gear-slots{left:0;top:1%;width:29%;height:96%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:18px repeat(5,1fr);gap:4px}
+.folio-gear-slots .folio-panel-title{grid-column:1/-1}
+.folio-slot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;text-align:center;border-bottom:1px solid #c0a16b;font-size:clamp(7px,.7vw,10px)}
+.folio-slot b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4c351e}
+.folio-inventory{left:31%;top:1%;width:34%;height:96%;display:flex;flex-direction:column;gap:3px}
+.folio-item-row{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 4px;border-bottom:1px solid #c0a16b;font-size:clamp(7px,.75vw,11px)}
+.folio-item-row label{display:flex;align-items:center;gap:4px;min-width:0}.folio-item-row label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folio-item-row input{accent-color:#24553a}.folio-item-row small{color:#80623a}
+.folio-add-item{display:flex;gap:4px;margin-top:auto}
+.folio-add-item input,.folio-add-item select{min-width:0;width:42%;height:24px;border:1px solid #b18a4a;background:#fff2d7;color:#50351d;font-size:10px}
+.folio-add-item button{border:1px solid #8d6b34;background:#17442f;color:#f5e5b8;font-size:10px;padding:3px 7px;cursor:pointer}
+.folio-item-details{left:68%;top:1%;width:30%;height:43%;display:flex;flex-direction:column;gap:3px;overflow:auto}
+.folio-bonus-row{padding:3px 4px;border-bottom:1px solid #c0a16b;font-size:clamp(7px,.72vw,10px)}
+.folio-bonus-row>b{display:block;margin-bottom:3px}
+.folio-bonus-row label{display:inline-flex;align-items:center;gap:2px;margin:1px 4px 1px 0;color:#76572f}
+.folio-bonus-row input{width:26px;height:18px;border:1px solid #b18a4a;background:#fff2d7;text-align:center;color:#50351d;font-size:10px}
+.folio-equipment-total{left:68%;top:51%;width:30%;height:44%;display:flex;flex-direction:column;gap:7px}
+.folio-equipment-total>span{display:flex;justify-content:space-between;padding:3px;border-bottom:1px solid #c0a16b;font-size:clamp(7px,.75vw,11px)}
+.folio-equipment-total b{color:#24553a}
+.folio-tabs{position:absolute;z-index:5;inset:0;pointer-events:none}
+.folio-tabs button{position:absolute;top:90.5%;height:9%;width:5.2%;border:0;background:transparent;cursor:pointer;pointer-events:auto}
+.folio-tabs button:nth-child(1){left:31.8%}
+.folio-tabs button:nth-child(2){left:39.4%}
+.folio-tabs button:nth-child(3){left:47.2%}
+.folio-tabs button:nth-child(4){left:55.1%}
+.folio-tabs button:nth-child(5){left:62.9%}
+.folio-tabs button:focus-visible{outline:3px solid #ffe6a3;outline-offset:2px}
+.folio-save-status{margin:5px 0 0;text-align:center;color:#dfc78f;font:12px 'Cormorant Garamond',Georgia,serif}
+body.character-sheet-open{overflow:hidden}
 @media(max-width:760px){
- .character-tab{left:auto;top:auto;width:66px;height:64px}
+ .character-overlay{align-items:flex-start;padding:8px;overflow:auto}
+ .folio-modal{width:100%;padding-top:40px;margin:auto}
+ .character-close{top:0;right:2px}
+ .folio-canvas{width:100%;min-width:680px}
+ .folio-page-content{font-size:9px}
+ .folio-panel-title{font-size:9px}
+ .folio-field{font-size:8px}
+ .folio-field input,.folio-field textarea{font-size:9px}
+ .folio-stat-row{font-size:9px}.folio-stat-row>input{height:20px;font-size:11px}
+ .folio-modifier{min-height:18px;font-size:10px}
+ .folio-meter{font-size:8px}
+ .folio-save-status{position:sticky;left:0;width:100%;font-size:11px}
 }
-@media(max-width:760px){
- .character-overlay{padding:0;place-items:stretch}
- .character-scroll{width:100%;max-height:100svh;min-height:100svh;padding:22px 15px 28px;border-width:7px;border-left:0;border-right:0}
- .character-scroll:before{inset:6px}.character-scroll:after{inset:11px}
- .character-head{grid-template-columns:1fr auto;gap:8px;margin-bottom:13px}
- .character-heading{padding-left:25px}.character-heading h2{font-size:34px}.character-subtitle{font-size:14px}
- .character-close{width:34px;height:34px}
- .character-columns{grid-template-columns:1fr;gap:13px}
- .character-panel{padding:13px}
- .character-identity{display:grid;grid-template-columns:82px 1fr;column-gap:12px;align-items:center;text-align:left}
- .character-portrait{grid-row:1/4;width:78px;margin:0}
- .character-name{font-size:24px}.character-origin{margin:2px 0 4px}
- .character-identity-note{font-size:13px}
- .character-level{grid-column:1/-1;margin-top:10px}
- .character-right{grid-template-columns:1fr 1fr;gap:10px}
- .character-stat-list{gap:5px}
- .character-stat{padding:6px}
- .character-stat-name{font-size:14px}
-}
-@media(max-width:390px){.character-right{grid-template-columns:1fr}.character-right .wide{grid-column:auto}.character-heading h2{font-size:30px}}
-@media(prefers-reduced-motion:reduce){.character-tab,.character-close{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.character-close,.folio-tabs button{transition:none!important}}

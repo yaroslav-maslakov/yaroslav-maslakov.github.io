@@ -1251,3 +1251,53 @@ button{font:inherit}
     animation:none!important;
   }
 }
+
+/* Anchor the hover gem to the two emeralds already painted into the side clasps.
+   Coordinates are measured against the 1536x1024 folio artwork (3:2 spread). */
+.spread:not(.single-page) .page-turn{
+  width:12%!important;
+  height:16%!important;
+  transform:translate(-50%,-50%)!important;
+}
+.spread:not(.single-page) .page-turn-prev{
+  left:6.05%!important;
+  right:auto!important;
+  top:27.35%!important;
+}
+.spread:not(.single-page) .page-turn-next{
+  left:94.0%!important;
+  right:auto!important;
+  top:44.7%!important;
+}
+.spread:not(.single-page) .page-turn:before{
+  left:50%!important;
+  top:50%!important;
+  width:clamp(28px,3vw,46px)!important;
+  height:clamp(28px,3vw,46px)!important;
+  transform:translate(-50%,-50%) scale(.92)!important;
+  border-radius:50%!important;
+}
+@media(hover:hover) and (pointer:fine){
+  .spread:not(.single-page) .page-turn:hover:before,
+  .spread:not(.single-page) .page-turn:focus-visible:before{
+    transform:translate(-50%,-50%) scale(1.08)!important;
+  }
+}
+@media(max-width:760px){
+  .spread:not(.single-page) .page-turn{
+    width:15%!important;
+    height:18%!important;
+  }
+  .spread:not(.single-page) .page-turn-prev{
+    left:6.05%!important;
+    top:27.35%!important;
+  }
+  .spread:not(.single-page) .page-turn-next{
+    left:94%!important;
+    top:44.7%!important;
+  }
+  .spread:not(.single-page) .page-turn:before{
+    width:clamp(26px,4.2vw,38px)!important;
+    height:clamp(26px,4.2vw,38px)!important;
+  }
+}

@@ -4,6 +4,7 @@
   const SUPABASE_KEY = CONFIG.supabaseAnonKey || CONFIG.publishableKey || CONFIG.anonKey;
   const LOGIN_PATH = "/eldaria/login/";
   const ACCOUNT_PATH = "/eldaria/account/";
+  const AUTH_REDIRECT_ORIGIN = "https://feature-eldaria-interactive.journalist-site-staging.pages.dev";
 
   let client;
   function getClient() {
@@ -97,7 +98,7 @@
       const email = document.getElementById("email").value.trim();
       if (!email) return say("Спершу введи електронну пошту.", "error");
       forgot.disabled = true;
-      const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + LOGIN_PATH + "?mode=recovery" });
+      const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: AUTH_REDIRECT_ORIGIN + LOGIN_PATH + "?mode=recovery" });
       forgot.disabled = false;
       say(error ? error.message : "Якщо для цієї адреси є акаунт, надішлемо лист із посиланням для відновлення пароля.", error ? "error" : "success");
     });
@@ -121,7 +122,7 @@
             email, password,
             options: {
               data: { application: "eldaria", display_name: displayName },
-              emailRedirectTo: location.origin + LOGIN_PATH + "?next=" + encodeURIComponent(next)
+              emailRedirectTo: AUTH_REDIRECT_ORIGIN + LOGIN_PATH + "?next=" + encodeURIComponent(next)
             }
           });
           if (error) throw error;

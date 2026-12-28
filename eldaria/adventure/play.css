@@ -103,3 +103,34 @@ body{color:#ead9b5;font-family:var(--serif);background:radial-gradient(ellipse a
  .choice-option{grid-template-columns:38px minmax(0,1fr);min-height:52px;padding:8px 12px;font-size:18px}
  .choice-number{font-size:18px}
 }
+
+/* Refined, compact choice list: delicate ink lines and all four options inside the left page. */
+@media(min-width:761px){
+ .story-page{padding:1.35% 2.5% 2.2% 2.2%;gap:0}
+ .story-copy{font-size:clamp(13px,.98vw,16px);line-height:1.17;margin:0 0 .65%}
+ .story-copy p{margin:0 0 .42em;text-indent:.9em}
+ .choice-divider{width:78%;margin:1.1% auto 1.25%;gap:6px}
+ .choice-divider:before,.choice-divider:after{height:1px}
+ .choice-divider span{width:12px;height:12px;border-width:1px}
+ .choice-list{gap:4px;padding:0 1% 0 0;flex:0 0 auto}
+ .choice-option{min-height:clamp(27px,2.45vw,35px);padding:3px 8px 3px 5px;grid-template-columns:29px minmax(0,1fr);gap:5px;border-width:1px;background:linear-gradient(180deg,#f2e4c9d9,#e8d7b8d9);box-shadow:inset 0 0 0 1px #f7ebd288;color:#4a3522;font:500 clamp(12px,.98vw,15px)/1.08 var(--serif)}
+ .choice-option:before,.choice-option:after{left:3px;right:3px;height:5px;opacity:.62;background:linear-gradient(135deg,transparent 44%,#a7834f 47%,#a7834f 50%,transparent 53%) left center/6px 6px no-repeat,linear-gradient(225deg,transparent 44%,#a7834f 47%,#a7834f 50%,transparent 53%) right center/6px 6px no-repeat}
+ .choice-number{font:500 clamp(13px,1vw,16px) var(--display)}
+ .choice-option.is-selected{transform:translateX(2px);border-color:#d9b15f;background:linear-gradient(180deg,#fff0c9,#f3dfb4);box-shadow:0 0 0 1px #f8e8c4,0 0 5px 1px #e8bf68a8,inset 0 0 0 1px #fff4d8}
+ .choice-option.is-selected:after{left:-11px;top:50%;bottom:auto;width:8px;height:8px;opacity:1;transform:translateY(-50%) rotate(45deg);border:1px solid #d9ad54;background:#f6d17b;box-shadow:0 0 4px 2px #eac46d}
+ .choice-option.is-selected:before{display:none}
+ .page-number{font-size:8px}
+}
+@media(min-width:761px) and (max-height:720px){
+ .story-copy{font-size:12px;line-height:1.12}
+ .choice-option{min-height:25px;font-size:12px;padding:2px 6px}
+ .choice-list{gap:3px}
+}
+@media(max-width:760px){
+ .story-copy{font-size:17px;line-height:1.32}
+ .story-copy p{margin-bottom:.65em}
+ .choice-divider{margin:14px auto 12px}
+ .choice-list{gap:6px}
+ .choice-option{min-height:42px;padding:6px 9px;font-size:16px;border-width:1px;box-shadow:inset 0 0 0 1px #f7ebd288}
+ .choice-option.is-selected{box-shadow:0 0 0 1px #f8e8c4,0 0 6px 2px #e8bf68a8,inset 0 0 0 1px #fff4d8}
+}

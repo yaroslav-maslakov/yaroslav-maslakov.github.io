@@ -31,8 +31,8 @@
         <button class="choice-option" type="button" data-choice="1" aria-pressed="false">
           <span class="choice-number">1</span><span class="choice-label">Уважно оглянути місцевість.</span><span class="choice-mark" aria-hidden="true">◇</span>
         </button>
-        <button class="choice-option is-selected" type="button" data-choice="2" aria-pressed="true">
-          <span class="choice-number">2</span><span class="choice-label">Перевірити блокнот і зробити перший запис.</span><span class="choice-mark" aria-hidden="true">✦</span>
+        <button class="choice-option" type="button" data-choice="2" aria-pressed="false">
+          <span class="choice-number">2</span><span class="choice-label">Перевірити блокнот і зробити перший запис.</span><span class="choice-mark" aria-hidden="true">◇</span>
         </button>
         <button class="choice-option" type="button" data-choice="3" aria-pressed="false">
           <span class="choice-number">3</span><span class="choice-label">Пошукати воду та безпечне місце.</span><span class="choice-mark" aria-hidden="true">◇</span>
@@ -40,6 +40,10 @@
         <button class="choice-option" type="button" data-choice="4" aria-pressed="false">
           <span class="choice-number">4</span><span class="choice-label">Обережно вирушити до стародавніх руїн.</span><span class="choice-mark" aria-hidden="true">◇</span>
         </button>
+      </div>
+      <div class="choice-confirmation">
+        <button class="confirm-choice" type="button" disabled>Підтвердити вибір <span aria-hidden="true">→</span></button>
+        <p class="choice-feedback" id="choiceFeedback" role="status" aria-live="polite">Обери варіант, щоб продовжити.</p>
       </div>
       <p class="page-number">— 01 —</p>
     </section>
@@ -60,21 +64,34 @@
 <script>
 (() => {
   const options = [...document.querySelectorAll('.choice-option')];
+  const confirm = document.querySelector('.confirm-choice');
+  const feedback = document.getElementById('choiceFeedback');
+  let selectedChoice = null;
+  let confirmed = false;
   options.forEach(option => option.addEventListener('click', () => {
+    if (confirmed) return;
+    selectedChoice = option.dataset.choice;
     options.forEach(item => {
       const active = item === option;
       item.classList.toggle('is-selected', active);
       item.setAttribute('aria-pressed', String(active));
       item.querySelector('.choice-mark').textContent = active ? '✦' : '◇';
     });
+    confirm.disabled = false;
+    feedback.textContent = 'Варіант ' + selectedChoice + ' обрано. Можеш змінити його або підтвердити.';
   }));
-  const feedback = document.getElementById('saveFeedback');
-  document.querySelector('[data-action="save"]').addEventListener('click', () => {
-    feedback.textContent = 'Закладка збереження оформлена. Хмарне збереження підключимо на наступному етапі.';
+  confirm.addEventListener('click', () => {
+    if (!selectedChoice || confirmed) return;
+    confirmed = true;
+    options.forEach(option => { option.disabled = true; option.setAttribute('aria-disabled', 'true'); });
+    confirm.disabled = true;
+    confirm.classList.add('is-confirmed');
+    confirm.innerHTML = 'Рішення підтверджено <span aria-hidden="true">✓</span>';
+    feedback.textContent = 'Твій вибір зафіксовано для цієї демонстрації. Наступну сюжетну сторінку ще не підключено.';
   });
-  document.querySelector('[data-action="save-exit"]').addEventListener('click', () => {
-    feedback.textContent = 'Спершу підключимо хмарне збереження, щоб безпечно зберігати прогрес перед виходом.';
-  });
+  const saveFeedback = document.getElementById('saveFeedback');
+  document.querySelector('[data-action="save"]').addEventListener('click', () => { saveFeedback.textContent = 'Закладка збереження оформлена. Хмарне збереження підключимо на наступному етапі.'; });
+  document.querySelector('[data-action="save-exit"]').addEventListener('click', () => { saveFeedback.textContent = 'Спершу підключимо хмарне збереження, щоб безпечно зберігати прогрес перед виходом.'; });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

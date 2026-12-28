@@ -132,3 +132,153 @@ body.character-sheet-open{overflow:hidden}
 @media(max-width:760px){
  .book-stage .character-tab{left:auto;top:auto;width:66px;height:64px}
 }
+
+/* === Pixel-anchored layout: every control follows a printed cell in the 1536×1024 artwork. === */
+.folio-page-content{inset:0!important;overflow:visible!important;font-size:clamp(10px,.85vw,14px)}
+.folio-person,.folio-development,.folio-abilities,.folio-knowledge,.folio-equipment{inset:0!important}
+.folio-page-content>*{overflow:visible}
+.folio-panel-title{font-size:clamp(9px,.82vw,13px);line-height:1.1;color:#f2dfae}
+.folio-field{font-size:clamp(9px,.72vw,12px);gap:5px}
+.folio-field>span{color:#76552b}
+.folio-field input,.folio-field textarea{height:22px;padding:1px 5px;font-size:clamp(10px,.82vw,13px);background:#fff4db88;border-bottom:1px solid #9e783e}
+.folio-field input:focus,.folio-field textarea:focus{background:#fff8e8;outline:1px solid #a87b35}
+.folio-person-id{left:10%;top:16.5%;width:36%;height:10%;grid-template-columns:1fr;gap:3px}
+.folio-person-id .folio-field:nth-child(2),.folio-person-id .folio-field:nth-child(3){display:none}
+.folio-person-stats{left:9.5%;top:34.5%;width:39%;height:32%;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:5px 9px}
+.folio-person-stats .folio-panel-title{display:none}
+.folio-stat-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 38px 38px;grid-template-rows:1fr 12px;gap:1px 4px;padding:5px 3px 2px;border:0;align-items:center}
+.folio-stat-row>span{font-size:clamp(9px,.76vw,12px);line-height:1.05}
+.folio-stat-row>input{height:27px;width:100%;border:1px solid #b18a4a;border-radius:7px;background:#fff2d7;font:700 14px Georgia,serif}
+.folio-modifier{min-height:25px;border-radius:7px;font-size:12px}
+.folio-stat-row small{grid-column:1/-1;font-size:8px;line-height:1}
+.folio-person-skills{left:10.5%;top:71.5%;width:37%;height:14.5%;grid-template-rows:repeat(4,1fr);gap:3px}
+.folio-person-skills .folio-panel-title{display:none}
+.folio-person-skills .folio-field{height:100%;padding-left:22px}
+.folio-person-skills .folio-field>span{display:none}
+.folio-person-skills .folio-field input{height:100%;background:transparent;border:0;font-size:clamp(9px,.8vw,13px)}
+.folio-person-abilities{left:53%;top:17.2%;width:37%;height:8%;display:grid;grid-template-rows:repeat(3,1fr);gap:0}
+.folio-person-abilities .folio-panel-title{display:none}
+.folio-compact{height:100%;padding:0 4px 0 22px;border:0;font-size:clamp(9px,.72vw,12px);line-height:1.05}
+.folio-compact b{display:none}
+.folio-compact span{white-space:nowrap;text-overflow:ellipsis}
+.folio-person-discoveries{left:53%;top:33.2%;width:38%;height:8%;grid-template-rows:repeat(2,1fr);gap:3px}
+.folio-person-discoveries .folio-panel-title{display:none}
+.folio-person-discoveries .folio-field{height:100%;padding-left:22px}
+.folio-person-discoveries .folio-field>span{display:none}
+.folio-person-discoveries .folio-field input{height:100%;background:transparent;border:0}
+.folio-person-condition{left:62%;top:48%;width:17%;height:14%;gap:5px}
+.folio-person-condition .folio-panel-title{display:none}
+.folio-meter{grid-template-columns:18px 1fr;gap:3px;height:22%;font-size:0}
+.folio-meter span{display:none}
+.folio-meter input{height:15px;accent-color:#2b6544}
+.folio-meter b{display:none}
+.folio-person-gear{left:54%;top:70%;width:38%;height:14%;gap:5px;align-content:center}
+.folio-person-gear .folio-panel-title{display:none}
+.folio-chip{font-size:clamp(9px,.72vw,12px);padding:3px 7px}
+
+/* Development: identity and experience above, six mastery rows, ten-node path, reward footer. */
+.folio-dev-top{left:11%;top:12%;width:78%;height:13%;grid-template-columns:1fr 1.2fr;gap:7%}
+.folio-dev-top>div{font-size:clamp(10px,.85vw,13px)}
+.folio-dev-skills{left:12%;top:29%;width:76%;height:25%;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:3px 13%}
+.folio-dev-skills .folio-panel-title{display:none}
+.folio-skill{height:100%;grid-template-columns:minmax(0,1fr) 36% 30px;gap:4px;padding:0 5px;border:0}
+.folio-skill .folio-field input{height:22px;background:transparent}
+.folio-skill input[type=range]{height:12px;accent-color:#9a6b26}
+.folio-skill>b{font-size:11px}
+.folio-dev-tree{left:20%;top:57%;width:60%;height:15%}
+.folio-dev-tree .folio-panel-title{display:none}
+.folio-tree-nodes{height:100%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:2px 10px;padding:0 4px}
+.folio-tree-node{width:clamp(25px,3.1vw,46px);height:clamp(25px,3.1vw,46px);justify-self:center;align-self:center}
+.folio-dev-tree p{display:none}
+.folio-dev-rewards{left:24%;top:77%;width:52%;height:9%;grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:14px}
+.folio-dev-rewards .folio-panel-title{display:none}
+.folio-dev-rewards .folio-field{display:block}
+.folio-dev-rewards .folio-field>span{display:none}
+
+/* Abilities: three large powers, six techniques, four passive talents. */
+.folio-ability-feature{left:20%;top:13%;width:68%;height:19%;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:2px}
+.folio-ability-feature .folio-panel-title{display:none}
+.folio-ability-row{height:100%;grid-template-columns:24% 1fr;gap:4%;padding-left:14%}
+.folio-ability-row .folio-field input{height:20px;background:transparent}
+.folio-ability-row .folio-area textarea{height:27px;background:transparent;border:0;border-bottom:1px solid #96713d}
+.folio-ability-list{left:19%;top:39%;width:70%;height:28%;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:5px 10%}
+.folio-ability-list .folio-panel-title{display:none}
+.folio-ability-card{height:100%;grid-template-columns:1fr auto;gap:1px 4px;padding:4px 7px 4px 25px;border:0}
+.folio-ability-card b{font-size:clamp(9px,.8vw,12px)}
+.folio-ability-card span,.folio-ability-card small{font-size:clamp(8px,.65vw,10px)}
+.folio-talents{left:12%;top:75%;width:76%;height:12%;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr;gap:3px}
+.folio-talents .folio-panel-title{display:none}
+.folio-talent{height:100%;align-items:flex-end;padding:0 3px 0 28%;border:0;font-size:0}
+.folio-talent input{position:absolute;transform:translate(-24px,-10px);width:16px;height:16px}
+.folio-talent span{width:100%;font-size:clamp(8px,.65vw,10px)}
+.folio-talent small{display:none}
+
+/* Knowledge: discoveries, places, people, journal entries. */
+.folio-knowledge-top{left:25%;top:15%;width:55%;height:13%;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:0}
+.folio-knowledge-top .folio-panel-title{display:none}
+.folio-knowledge-top .folio-field{height:100%;padding-left:18px}
+.folio-knowledge-top .folio-field>span{display:none}
+.folio-knowledge-top .folio-field input{height:100%;background:transparent;border:0}
+.folio-knowledge-places{left:24%;top:43%;width:23%;height:15%;grid-template-rows:repeat(4,1fr);gap:0}
+.folio-knowledge-people{left:63%;top:43%;width:23%;height:15%;grid-template-rows:repeat(4,1fr);gap:0}
+.folio-knowledge-places .folio-panel-title,.folio-knowledge-people .folio-panel-title{display:none}
+.folio-knowledge-places .folio-field,.folio-knowledge-people .folio-field{height:100%;padding-left:18px}
+.folio-knowledge-places .folio-field>span,.folio-knowledge-people .folio-field>span{display:none}
+.folio-knowledge-places .folio-field input,.folio-knowledge-people .folio-field input{height:100%;background:transparent;border:0}
+.folio-knowledge-journal{left:22%;top:68%;width:43%;height:19%;grid-template-columns:1fr;grid-template-rows:repeat(5,1fr);gap:0}
+.folio-knowledge-journal .folio-panel-title{display:none}
+.folio-knowledge-journal .folio-field{height:100%;padding-left:18px}
+.folio-knowledge-journal .folio-field>span{display:none}
+.folio-knowledge-journal .folio-field input{height:100%;background:transparent;border:0}
+
+/* Equipment: ten silhouette slots, 20-cell backpack, item detail and bonuses. */
+.folio-gear-slots{left:8%;top:12%;width:26%;height:75%;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:4px}
+.folio-gear-slots .folio-panel-title{display:none}
+.folio-slot{border:0;justify-content:center;background:transparent;font-size:0}
+.folio-slot:nth-of-type(1){grid-column:2;grid-row:1}
+.folio-slot:nth-of-type(2){grid-column:1;grid-row:2}
+.folio-slot:nth-of-type(3){grid-column:3;grid-row:2}
+.folio-slot:nth-of-type(4){grid-column:1;grid-row:3}
+.folio-slot:nth-of-type(5){grid-column:2;grid-row:2}
+.folio-slot:nth-of-type(6){grid-column:3;grid-row:3}
+.folio-slot:nth-of-type(7){grid-column:1;grid-row:4}
+.folio-slot:nth-of-type(8){grid-column:2;grid-row:4}
+.folio-slot:nth-of-type(9){grid-column:3;grid-row:4}
+.folio-slot:nth-of-type(10){display:none}
+.folio-slot b{display:block;max-width:85%;padding:2px 4px;border-radius:5px;background:#fff0cfdd;font-size:clamp(7px,.62vw,10px);white-space:normal;overflow-wrap:anywhere}
+.folio-inventory{left:37%;top:16%;width:30%;height:67%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr) 25px;gap:5px;padding:2px}
+.folio-inventory .folio-panel-title{display:none}
+.folio-item-row{justify-content:center;align-items:center;min-width:0;height:100%;padding:0;border:0}
+.folio-item-row label{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.folio-item-row label span{display:block;max-width:95%;padding:3px;border-radius:4px;background:#fff0cfcc;color:#54391d;font-size:clamp(7px,.62vw,10px);white-space:normal;text-align:center;overflow-wrap:anywhere}
+.folio-item-row input{position:absolute;opacity:0}
+.folio-item-row input:checked+span{outline:2px solid #2d6946}
+.folio-item-row small{display:none}
+.folio-add-item{grid-column:1/-1;grid-row:5;margin:0;align-items:center;justify-content:center}
+.folio-add-item input,.folio-add-item select{height:22px;width:40%;font-size:9px}
+.folio-item-details{left:72%;top:14%;width:19%;height:23%;overflow:hidden}
+.folio-item-details .folio-panel-title{display:none}
+.folio-bonus-row{font-size:9px}
+.folio-bonus-row label{display:none}
+.folio-equipment-total{left:72%;top:52%;width:19%;height:33%;gap:4px}
+.folio-equipment-total .folio-panel-title{display:none}
+.folio-equipment-total>span{font-size:clamp(8px,.68vw,10px);padding:2px}
+
+/* Tabs are positioned over the five illustrated ribbon bookmarks. */
+.folio-tabs button{top:91.2%;height:8.4%;width:5.5%}
+.folio-tabs button:nth-child(1){left:31.7%}
+.folio-tabs button:nth-child(2){left:39.6%}
+.folio-tabs button:nth-child(3){left:47.4%}
+.folio-tabs button:nth-child(4){left:55.3%}
+.folio-tabs button:nth-child(5){left:63.2%}
+@media(max-width:760px){
+ .folio-canvas{width:100%;min-width:760px;aspect-ratio:3/2}
+ .folio-page-content{font-size:10px}
+ .folio-panel-title{font-size:10px}
+ .folio-field{font-size:9px}
+ .folio-field input,.folio-field textarea{font-size:10px}
+ .folio-stat-row>span{font-size:9px}
+ .folio-stat-row>input{height:23px;font-size:12px}
+ .folio-modifier{min-height:21px}
+ .folio-tree-node{width:28px;height:28px}
+}

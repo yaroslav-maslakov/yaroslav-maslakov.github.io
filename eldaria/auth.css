@@ -160,3 +160,22 @@ html:has(body.eldaria-auth-page)::-webkit-scrollbar-thumb {
   border: 3px solid #071713;
   border-radius: 10px;
 }
+
+
+/* Match the illustrated night-forest backdrop used by the travel journal. */
+body.eldaria-auth-page {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 42%, #244b37 0, #0b261c 48%, #030b08 100%);
+}
+body.eldaria-auth-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(#06150f38, #06150f80),
+    url("/eldaria/assets/eldaria-book.webp") center / cover no-repeat;
+  opacity: .36;
+}

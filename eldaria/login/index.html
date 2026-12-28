@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071b19">
+<meta name="description" content="Вхід і реєстрація в особистому просторі Ельдарії.">
+<title>Увійти до Ельдарії</title>
+<link rel="stylesheet" href="/eldaria/auth.css">
+<link rel="stylesheet" href="/eldaria/assets/responsive.css">
+<script>document.documentElement.classList.add("eldaria-auth-pending")</script>
+</head>
+<body class="eldaria-auth-page" data-eldaria-auth-page="login">
+<main class="auth-shell">
+<a class="auth-home" href="/eldaria/">← На головну Ельдарії</a>
+<section class="auth-panel" aria-labelledby="authTitle">
+<div class="auth-crest" aria-hidden="true"><i></i>✧<i></i></div>
+<p class="auth-kicker">МАГІЧНИЙ АРХІВ ЕЛЬДАРІЇ</p>
+<h1 id="authTitle">Повернення до Ельдарії</h1>
+<p class="auth-intro" id="authIntro">Увійди, щоб продовжити читання або повернутися до своєї пригоди.</p>
+<form class="auth-form" id="authForm">
+<div id="nameField" hidden>
+<label for="displayName">Як до тебе звертатися?</label>
+<input id="displayName" name="displayName" type="text" maxlength="60" autocomplete="name" placeholder="Твоє ім’я">
+</div>
+<label for="email">Електронна пошта</label>
+<input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+<div id="passwordField">
+<label for="password">Пароль</label>
+<input id="password" name="password" type="password" minlength="8" autocomplete="current-password" required placeholder="Не менше 8 символів">
+</div>
+<button class="auth-primary" id="authSubmit" type="submit">Увійти</button>
+</form>
+<div class="auth-links">
+<button class="auth-text-button" id="authModeSwitch" type="button">Ще не маєш акаунта? Зареєструватися</button>
+<button class="auth-text-button" id="forgotPassword" type="button">Забув пароль?</button>
+</div>
+<p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+<p class="auth-footnote">Твій обліковий запис відкриває шлях до книги, щоденника та особистих пригод.</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/eldaria/auth.js"></script>
+<script src="/eldaria/assets/responsive.js" defer></script>
+</body>
+</html>

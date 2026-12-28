@@ -1,98 +1,78 @@
 <!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10251f">
-  <meta name="description" content="Особистий щоденник мандрівника Ельдарії.">
-  <title>Щоденник мандрівника — Ельдарія</title>
-  <link rel="stylesheet" href="/eldaria/adventure/adventure.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071813">
+<meta name="description" content="Щоденник мандрівника Ельдарії.">
+<title>Щоденник мандрівника — Ельдарія</title>
+<link rel="stylesheet" href="/eldaria/adventure/adventure.css">
 </head>
 <body>
-  <main class="adventure-shell">
-    <header class="topbar">
-      <a class="back-link" href="/eldaria/" aria-label="Повернутися до бібліотеки">← <span>Бібліотека</span></a>
-      <div class="brand-mark"><span class="sun-tree">✧</span><span>ХРОНІКИ ЗАБУТИХ КОРОЛІВСТВ</span></div>
-      <button class="quiet-button" type="button" aria-label="Налаштування" title="Налаштування">⚙</button>
-    </header>
-
-    <section class="book-wrap" aria-label="Щоденник мандрівника">
-      <div class="book-spine" aria-hidden="true"></div>
-      <section class="folio left-page">
-        <div class="page-corner corner-left" aria-hidden="true">✧</div>
-        <p class="eyebrow">ОСОБИСТІ ЗАПИСИ МАНДРІВНИКА</p>
-        <h1 class="page-title">Той, хто шукає правду</h1>
-
-        <div class="portrait-frame">
-          <img src="/eldaria/assets/journalist-portrait.svg" alt="Портрет бородатого журналіста — головного героя Ельдарії">
-          <span class="portrait-seal">✦</span>
+<main class="adventure" aria-label="Щоденник мандрівника">
+  <a class="return" href="/eldaria/"><span>‹</span> До бібліотеки</a>
+  <div class="book-stage">
+    <div class="folio-art" aria-hidden="true"></div>
+    <section class="page-content left-content" aria-labelledby="heroTitle">
+      <p class="kicker">ОСОБИСТИЙ ЛІТОПИС · ЗАПИС № 001</p>
+      <h1 id="heroTitle">Мандрівник</h1>
+      <div class="identity">
+        <figure class="portrait">
+          <img src="/images/profile/profile_photo.webp" alt="Портрет бородатого журналіста">
+          <figcaption>ПОРТРЕТ МАНДРІВНИКА</figcaption>
+        </figure>
+        <div class="identity-copy">
+          <h2>Журналіст</h2>
+          <p class="origin">Чужинець із сучасного світу</p>
+          <div class="ornament"><span>✦</span></div>
+          <p class="motto">«Спершу з’ясуй, що сталося. Потім — хто хоче, щоб ти в це повірив».</p>
+          <p class="standing"><span class="seal"></span> Поки що нікому не відомий у цих землях</p>
         </div>
-        <h2 class="hero-name">Бородатий журналіст</h2>
-        <p class="hero-subtitle">Чужинець із сучасного світу · Початок шляху</p>
-
-        <div class="status-heading"><span>ПОТОЧНИЙ СТАН</span><i></i><span class="status-note">демо-показники</span></div>
-        <div class="vital"><div class="vital-label"><span>Здоров’я</span><b>82 <small>/ 100</small></b></div><div class="meter"><span class="health" style="width:82%"></span></div></div>
-        <div class="vital"><div class="vital-label"><span>Витривалість</span><b>64 <small>/ 100</small></b></div><div class="meter"><span class="stamina" style="width:64%"></span></div></div>
-        <div class="vital"><div class="vital-label"><span>Досвід</span><b>Початківець</b></div><div class="meter"><span class="experience" style="width:12%"></span></div></div>
-
-        <div class="hero-facts">
-          <div><span>Походження</span><strong>Сучасний світ</strong></div>
-          <div><span>Фах</span><strong>Журналіст</strong></div>
-          <div><span>Репутація</span><strong>Поки невідомий</strong></div>
-          <div><span>Плетиво</span><strong>Не опановане</strong></div>
-        </div>
-        <p class="page-footnote">Його найгостріша зброя — уважність до деталей.</p>
-      </section>
-
-      <section class="folio right-page">
-        <div class="page-corner corner-right" aria-hidden="true">✧</div>
-        <div class="right-heading">
-          <p class="eyebrow">ЗАПИСНИК ПРИГОДИ</p>
-          <h2 class="page-title">Мої хроніки</h2>
-          <p class="intro">Тут зберігається все, що відкривається на твоєму шляху.</p>
-        </div>
-
-        <div class="chapter-grid" id="chapterGrid">
-          <button class="chapter-card featured" data-panel="story" type="button">
-            <span class="chapter-icon">✒</span><span class="chapter-copy"><b>Історія</b><small>Поточна сцена та вибори</small></span><span class="chapter-arrow">↗</span>
-          </button>
-          <button class="chapter-card" data-panel="inventory" type="button">
-            <span class="chapter-icon">⌑</span><span class="chapter-copy"><b>Інвентар</b><small>Речі та знахідки</small></span><span class="chapter-arrow">↗</span>
-          </button>
-          <button class="chapter-card" data-panel="journal" type="button">
-            <span class="chapter-icon">▤</span><span class="chapter-copy"><b>Журнал подій</b><small>Рішення, завдання, відкриття</small></span><span class="chapter-arrow">↗</span>
-          </button>
-          <button class="chapter-card" data-panel="map" type="button">
-            <span class="chapter-icon">⌖</span><span class="chapter-copy"><b>Мапа</b><small>Відомі місця та маршрути</small></span><span class="chapter-arrow">↗</span>
-          </button>
-          <button class="chapter-card" data-panel="relations" type="button">
-            <span class="chapter-icon">♧</span><span class="chapter-copy"><b>Знайомства і стосунки</b><small>Люди, довіра, репутація</small></span><span class="chapter-arrow">↗</span>
-          </button>
-          <button class="chapter-card" data-panel="dice" type="button">
-            <span class="chapter-icon">⚄</span><span class="chapter-copy"><b>Історія кидків</b><small>Результати та перевірки</small></span><span class="chapter-arrow">↗</span>
-          </button>
-        </div>
-
-        <section class="detail-panel" id="detailPanel" aria-live="polite" hidden>
-          <button class="panel-back" id="panelBack" type="button">← Усі розділи</button>
-          <p class="eyebrow" id="panelEyebrow">РОЗДІЛ ЩОДЕННИКА</p>
-          <h3 id="panelTitle">Історія</h3>
-          <p id="panelText">Тут з’являтиметься вміст обраного розділу.</p>
-          <div class="panel-placeholder">Цей розділ буде наповнюватися в міру проходження пригоди.</div>
-        </section>
-        <div class="right-bottom"><span>✦</span><span>Кожна правда має свою ціну</span><span>✦</span></div>
-      </section>
+      </div>
+      <div class="status">
+        <div class="section-heading"><span>СТАН МАНДРІВНИКА</span><i></i><small>на цей момент</small></div>
+        <div class="stat-row"><span class="stat-symbol">✧</span><span class="stat-name">Здоров’я</span><span class="stat-value">82 <small>/ 100</small></span><span class="stat-track"><i style="width:82%"></i></span></div>
+        <div class="stat-row"><span class="stat-symbol">◈</span><span class="stat-name">Витривалість</span><span class="stat-value">64 <small>/ 100</small></span><span class="stat-track"><i class="gold" style="width:64%"></i></span></div>
+        <div class="stat-row"><span class="stat-symbol">✦</span><span class="stat-name">Досвід</span><span class="stat-value">Початківець</span><span class="stat-track"><i class="blue" style="width:12%"></i></span></div>
+      </div>
+      <div class="traits">
+        <div><span>Фах</span><b>Журналіст</b></div>
+        <div><span>Сильна сторона</span><b>Спостережливість</b></div>
+        <div><span>Плетиво</span><b>Ще не опановане</b></div>
+        <div><span>Спорядження</span><b>Блокнот і олівець</b></div>
+      </div>
+      <p class="page-number">— 01 —</p>
     </section>
 
-    <nav class="trial-nav" aria-label="Швидка навігація">
-      <a class="nav-item active" href="#diary" data-nav="diary"><span>⌂</span><small>Щоденник</small></a>
-      <button class="nav-item" type="button" data-nav="hero"><span>♙</span><small>Персонаж</small></button>
-      <button class="nav-item" type="button" data-nav="bag"><span>⌑</span><small>Речі</small></button>
-      <button class="nav-item" type="button" data-nav="world"><span>⌖</span><small>Мапа</small></button>
-      <button class="nav-item" type="button" data-nav="notes"><span>▤</span><small>Записи</small></button>
-    </nav>
-    <p class="prototype-note">ПРОТОТИП ІНТЕРФЕЙСУ · ПОКАЗНИКИ ТА НАВІГАЦІЯ ПОПЕРЕДНІ</p>
-  </main>
-  <script src="/eldaria/adventure/adventure.js" defer></script>
+    <section class="page-content right-content" aria-labelledby="chaptersTitle">
+      <p class="kicker">ТВОЯ ІСТОРІЯ В ЕЛЬДАРІЇ</p>
+      <h2 id="chaptersTitle">Щоденник мандрівника</h2>
+      <p class="intro">Кожен розділ відкриває частину шляху. Деякі сторінки ще порожні — вони чекатимуть на твої відкриття.</p>
+      <div class="chapter-list" id="chapterList">
+        <button class="chapter" data-section="story" type="button"><span class="chapter-mark">I</span><span class="chapter-icon">✒</span><span class="chapter-text"><b>Історія</b><small>Поточна сцена, події та рішення</small></span><span class="open-mark">↗</span></button>
+        <button class="chapter" data-section="inventory" type="button"><span class="chapter-mark">II</span><span class="chapter-icon">⌑</span><span class="chapter-text"><b>Речі та спорядження</b><small>Те, що мандрівник має при собі</small></span><span class="open-mark">↗</span></button>
+        <button class="chapter" data-section="journal" type="button"><span class="chapter-mark">III</span><span class="chapter-icon">▤</span><span class="chapter-text"><b>Хроніка подій</b><small>Зустрічі, рішення, завдання</small></span><span class="open-mark">↗</span></button>
+        <button class="chapter" data-section="map" type="button"><span class="chapter-mark">IV</span><span class="chapter-icon">⌖</span><span class="chapter-text"><b>Мапа світу</b><small>Відкриті місця й незвідані землі</small></span><span class="open-mark">↗</span></button>
+        <button class="chapter" data-section="relations" type="button"><span class="chapter-mark">V</span><span class="chapter-icon">♧</span><span class="chapter-text"><b>Люди та зв’язки</b><small>Знайомства, довіра, репутація</small></span><span class="open-mark">↗</span></button>
+        <button class="chapter" data-section="dice" type="button"><span class="chapter-mark">VI</span><span class="chapter-icon">⚄</span><span class="chapter-text"><b>Книга випадку</b><small>Кидки кубиків і результати перевірок</small></span><span class="open-mark">↗</span></button>
+      </div>
+      <section class="chapter-detail" id="chapterDetail" hidden aria-live="polite">
+        <button class="detail-back" id="detailBack" type="button">← До змісту</button>
+        <p class="kicker">СТОРІНКА ЩОДЕННИКА</p><h3 id="detailTitle"></h3><p id="detailText"></p>
+        <div class="empty-note">Ця сторінка наповнюватиметься під час пригоди.</div>
+      </section>
+      <div class="right-quote"><span>✧</span> Пам’ять — це теж магія <span>✧</span></div>
+      <p class="page-number">— 02 —</p>
+    </section>
+  </div>
+  <nav class="ribbon-nav" aria-label="Швидкі розділи щоденника">
+    <button class="ribbon-item active" data-quick="home" type="button"><span>⌂</span><small>Щоденник</small></button>
+    <button class="ribbon-item" data-quick="person" type="button"><span>♙</span><small>Персонаж</small></button>
+    <button class="ribbon-item" data-quick="inventory" type="button"><span>⌑</span><small>Речі</small></button>
+    <button class="ribbon-item" data-quick="map" type="button"><span>⌖</span><small>Мапа</small></button>
+    <button class="ribbon-item" data-quick="journal" type="button"><span>▤</span><small>Хроніка</small></button>
+  </nav>
+</main>
+<script src="/eldaria/adventure/adventure.js" defer></script>
 </body>
 </html>

@@ -201,6 +201,11 @@
       if (page === "login") await initLogin();
       if (page === "account") await initAccount();
     } catch (error) {
+      if (page === "protected") {
+        const next = location.pathname + location.search + location.hash;
+        location.replace(LOGIN_PATH + "?next=" + encodeURIComponent(safeNext(next)));
+        return;
+      }
       const message = document.getElementById("authMessage") || document.getElementById("profileMessage");
       if (message) { message.textContent = error.message || "Помилка авторизації."; message.dataset.kind = "error"; }
       document.documentElement.classList.remove("eldaria-auth-pending");

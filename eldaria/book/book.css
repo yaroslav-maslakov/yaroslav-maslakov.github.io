@@ -1078,3 +1078,16 @@ button{font:inherit}
  .spread.single-page .right-page{padding:8% 11% 12%!important}
  .spread.single-page .right-page > .chapter-ribbon{margin-top:0!important}
 }
+
+
+/* Fine vertical alignment requested from the latest reader screenshot. */
+.back-link{
+ top:3.2%!important;
+}
+.spread:not(.single-page) .right-page{
+ --ink-bottom:32%!important;
+}
+@media(max-width:760px){
+ .back-link{top:2.7%!important}
+ .spread:not(.single-page) .right-page{--ink-bottom:32%!important}
+}

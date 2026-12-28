@@ -30,16 +30,16 @@
       <p class="choice-prompt">Який шлях обереш?</p>
       <div class="choice-list path-list" role="group" aria-label="Обери свій шлях">
         <button class="choice-option path-option" type="button" data-choice="1" aria-pressed="false">
-          <span class="path-symbol" aria-hidden="true">✧</span><span class="path-copy"><span class="path-name">I · Пізнання</span><span class="path-description">Уважно оглянути місцевість.</span></span>
+          <span class="path-symbol" aria-hidden="true">✧</span><span class="path-copy"><span class="path-description">Уважно оглянути місцевість.</span></span>
         </button>
         <button class="choice-option path-option" type="button" data-choice="2" aria-pressed="false">
-          <span class="path-symbol" aria-hidden="true">❖</span><span class="path-copy"><span class="path-name">II · Пам’ять</span><span class="path-description">Перевірити блокнот і зробити перший запис.</span></span>
+          <span class="path-symbol" aria-hidden="true">❖</span><span class="path-copy"><span class="path-description">Перевірити блокнот і зробити перший запис.</span></span>
         </button>
         <button class="choice-option path-option" type="button" data-choice="3" aria-pressed="false">
-          <span class="path-symbol" aria-hidden="true">☼</span><span class="path-copy"><span class="path-name">III · Життя</span><span class="path-description">Пошукати воду та безпечне місце.</span></span>
+          <span class="path-symbol" aria-hidden="true">☼</span><span class="path-copy"><span class="path-description">Пошукати воду та безпечне місце.</span></span>
         </button>
         <button class="choice-option path-option" type="button" data-choice="4" aria-pressed="false">
-          <span class="path-symbol" aria-hidden="true">✦</span><span class="path-copy"><span class="path-name">IV · Таємниця</span><span class="path-description">Обережно вирушити до стародавніх руїн.</span></span>
+          <span class="path-symbol" aria-hidden="true">✦</span><span class="path-copy"><span class="path-description">Обережно вирушити до стародавніх руїн.</span></span>
         </button>
       </div>
       <div class="choice-confirmation">
@@ -69,18 +69,20 @@
   const feedback = document.getElementById('choiceFeedback');
   let selectedChoice = null;
   let confirmed = false;
-  options.forEach(option => option.addEventListener('click', () => {
-    if (confirmed) return;
-    selectedChoice = option.dataset.choice;
-    options.forEach(item => {
-      const active = item === option;
-      item.classList.toggle('is-selected', active);
-      item.setAttribute('aria-pressed', String(active));
-      item.querySelector('.choice-mark').textContent = active ? '✦' : '◇';
+  // Every choice keeps an internal ID; narrative-facing labels never expose stat effects.
+  options.forEach(option => {
+    option.addEventListener('click', () => {
+      if (confirmed || option.disabled) return;
+      selectedChoice = option.dataset.choice;
+      options.forEach(item => {
+        const active = item === option;
+        item.classList.toggle('is-selected', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      confirm.disabled = false;
+      feedback.textContent = 'Варіант обрано. Можеш змінити його або підтвердити.';
     });
-    confirm.disabled = false;
-    feedback.textContent = 'Варіант ' + selectedChoice + ' обрано. Можеш змінити його або підтвердити.';
-  }));
+  });
   confirm.addEventListener('click', () => {
     if (!selectedChoice || confirmed) return;
     confirmed = true;

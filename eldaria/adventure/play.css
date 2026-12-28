@@ -50,3 +50,39 @@ body{color:#ead9b5;font-family:var(--serif);background:radial-gradient(ellipse a
 @media(max-height:700px) and (min-width:761px){.game-top{height:30px;min-height:30px;flex-basis:30px}.book-stage,.bookmark-actions{width:min(98vw,calc((100svh - 45px)*1.5))}.story-copy{font-size:clamp(13px,1.1vw,16px);line-height:1.25}.choice-option{min-height:29px;font-size:14px}.choice-number{width:18px;height:18px;font-size:11px}.bookmark-hit{height:115px}}
 @media(max-width:760px){.game-shell{min-height:100svh;padding:10px 10px 24px;display:block}.game-top{height:auto;min-height:0;display:flex;justify-content:space-between;margin-bottom:10px}.world-mark-spacer{width:0}.book-stage{width:100%;aspect-ratio:auto;display:flex;flex-direction:column;gap:12px;filter:none}.folio-art{display:none}.book-page{position:relative;inset:auto;width:100%;height:auto}.story-page,.illustration-page{padding:27px 22px 34px;border:9px solid #49311c;outline:1px solid #c49a53;box-shadow:inset 0 0 0 2px #b88d49,inset 0 0 0 6px #f3e2bd;background:linear-gradient(145deg,#f0e2c4,#d9c294 55%,#ead9b5)}.story-page h1{font-size:36px}.story-copy{font-size:19px;line-height:1.42}.choice-option{grid-template-columns:30px minmax(0,1fr) 16px;min-height:46px;padding:7px 9px;font-size:17px}.choice-number{width:26px;height:26px;font-size:14px}.selection-hint{font-size:12px;margin-top:9px}.illustration-page{min-height:440px}.illustration-frame{height:390px}.bookmark-actions{width:100%;height:70px;display:flex;justify-content:center;gap:12px;margin:12px auto}.bookmark-hit{position:relative;top:auto;left:auto;width:66px;height:64px;border:1px solid #d3ae65;border-radius:0 0 14px 14px;background:linear-gradient(#0c503b,#082b21);box-shadow:inset 0 0 0 3px #173c2c,0 4px 8px #0007}.save-tab,.exit-tab{background:linear-gradient(#64282a,#351517)}.save-feedback{font-size:12px;min-height:30px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+/* Final page composition overrides: content stays inside the printed page area. */
+.book-stage{overflow:visible}
+.story-page{top:14.5%;height:69%;padding:1.55% 2.25% 2.1% 2.0%;overflow:hidden}
+.story-page .page-ornament{margin-bottom:1px;font-size:13px}
+.story-page .scene-kicker{font-size:9px;margin-bottom:2px}
+.story-page h1{font-size:clamp(25px,2.05vw,34px);margin-bottom:5px}
+.story-page .story-copy{font-size:clamp(13px,1.08vw,16px);line-height:1.2}
+.story-page .story-copy p{margin:0 0 .48em;text-indent:.8em}
+.story-page .choice-divider{margin:2px auto;font-size:12px}
+.story-page .choice-prompt{font-size:13px;margin:0 0 3px}
+.story-page .choice-list{gap:3px}
+.story-page .choice-option{grid-template-columns:20px minmax(0,1fr) 12px;gap:6px;min-height:27px;padding:3px 5px;font-size:clamp(12px,1vw,14px);line-height:1.08}
+.story-page .choice-number{width:17px;height:17px;font-size:10px}
+.story-page .choice-mark{font-size:12px}
+.story-page .selection-hint{font-size:9px;margin-top:3px}
+.story-page .page-number{bottom:0}
+.illustration-page{top:14.5%;height:69%;padding:2.0% 2.25%}
+.illustration-frame{height:88%;margin-top:1%}
+.bookmark-actions{position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:6;pointer-events:none}
+.bookmark-hit{position:absolute;top:82%;bottom:auto;height:16%;width:7.2%;pointer-events:auto;background:transparent}
+.journal-tab{left:28.5%}.save-tab{left:45%}.exit-tab{left:61.7%}
+.save-feedback{margin-top:5px}
+@media(max-height:700px) and (min-width:761px){
+ .story-page .story-copy{font-size:clamp(12px,.98vw,14px);line-height:1.16}
+ .story-page .choice-option{min-height:24px;font-size:12px;padding:2px 4px}
+ .bookmark-hit{top:82%;height:16%}
+}
+@media(max-width:760px){
+ .book-stage{overflow:visible}
+ .story-page{overflow:visible}
+ .story-page .story-copy{font-size:19px;line-height:1.42}
+ .story-page .choice-option{min-height:46px;font-size:17px;padding:7px 9px}
+ .bookmark-actions{position:relative;inset:auto;width:100%;height:70px;display:flex;justify-content:center;gap:12px;margin:12px auto;pointer-events:auto}
+ .bookmark-hit{position:relative;top:auto;left:auto;bottom:auto;width:66px;height:64px}
+}

@@ -300,3 +300,32 @@ body.character-sheet-open{overflow:hidden}
 .folio-person-discoveries .folio-panel-title{display:block;grid-column:1/-1}
 .folio-person-condition{top:41.8%;height:21%}
 .folio-person-gear{top:66.4%;height:20%}
+
+/* Put section captions into the actual green cartouches printed on each illustration. */
+.folio-dev-skills{top:27%;height:27%;grid-template-rows:20px repeat(3,1fr)}
+.folio-dev-skills .folio-panel-title{display:block;grid-column:1/-1}
+.folio-dev-tree{top:53.5%;height:19%}
+.folio-dev-tree .folio-panel-title{display:block;margin:0 0 5px}
+.folio-dev-rewards{top:72%;height:15%;grid-template-rows:20px 1fr}
+.folio-dev-rewards .folio-panel-title{display:block;grid-column:1/-1}
+.folio-ability-feature{top:9.5%;height:23%;grid-template-rows:20px repeat(3,1fr)}
+.folio-ability-feature .folio-panel-title{display:block;grid-column:1/-1}
+.folio-ability-list{top:36%;height:31%;grid-template-rows:20px repeat(3,1fr)}
+.folio-ability-list .folio-panel-title{display:block;grid-column:1/-1}
+.folio-talents{top:70.5%;height:17%;grid-template-rows:20px 1fr}
+.folio-talents .folio-panel-title{display:block;grid-column:1/-1}
+.folio-knowledge-top{top:10%;height:19%;grid-template-rows:20px repeat(4,1fr)}
+.folio-knowledge-top .folio-panel-title{display:block;grid-column:1/-1}
+.folio-knowledge-places{top:35%;height:23%;grid-template-rows:20px repeat(4,1fr)}
+.folio-knowledge-people{top:35%;height:23%;grid-template-rows:20px repeat(4,1fr)}
+.folio-knowledge-places .folio-panel-title,.folio-knowledge-people .folio-panel-title{display:block}
+.folio-knowledge-journal{top:62%;height:25%;grid-template-rows:20px repeat(5,1fr)}
+.folio-knowledge-journal .folio-panel-title{display:block;grid-column:1/-1}
+.folio-gear-slots{top:8%;height:79%;grid-template-rows:20px repeat(4,1fr)}
+.folio-gear-slots .folio-panel-title{display:block;grid-column:1/-1}
+.folio-inventory{top:10%;height:73%;grid-template-rows:20px repeat(4,1fr) 25px}
+.folio-inventory .folio-panel-title{display:block;grid-column:1/-1}
+.folio-item-details{top:10%;height:28%}
+.folio-item-details .folio-panel-title{display:block}
+.folio-equipment-total{top:49%;height:36%}
+.folio-equipment-total .folio-panel-title{display:block}

@@ -1021,3 +1021,60 @@ button{font:inherit}
   overflow:hidden!important;
  }
 }
+
+
+/* Single-page reading mode: begin at the top of the leaf and allow scrolling. */
+.spread.single-page{
+ display:block!important;
+ width:min(50%, 720px)!important;
+ height:min(84svh, 980px)!important;
+ aspect-ratio:auto!important;
+ overflow:hidden!important;
+ background-size:200% 100%!important;
+ background-position:right center!important;
+}
+.spread.single-page .right-page{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ box-sizing:border-box!important;
+ padding:7.5% 12% 12%!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ scrollbar-width:thin;
+ scrollbar-color:#a27a3e transparent;
+}
+.spread.single-page .right-page::-webkit-scrollbar{width:6px}
+.spread.single-page .right-page::-webkit-scrollbar-track{background:transparent}
+.spread.single-page .right-page::-webkit-scrollbar-thumb{background:#a27a3e88;border-radius:8px}
+.spread.single-page .right-page > .chapter-ribbon{
+ margin-top:0!important;
+ margin-bottom:clamp(5px,.8vw,12px)!important;
+}
+.spread.single-page .right-page > h2{margin-top:0!important}
+.spread.single-page .right-page > .gold-divider{margin:10px auto 16px!important}
+.spread.single-page .right-page > .story-copy{
+ max-height:none!important;
+ height:auto!important;
+ overflow:visible!important;
+ margin:0 auto!important;
+ padding:0 2px 18px!important;
+}
+.spread.single-page .right-page > .folio-number{
+ position:relative!important;
+ bottom:auto!important;
+ left:auto!important;
+ transform:none!important;
+ display:block!important;
+ width:max-content;
+ margin:20px auto 0!important;
+}
+@media(max-width:760px){
+ .spread.single-page{
+  width:min(82vw, 560px)!important;
+  height:82svh!important;
+  aspect-ratio:auto!important;
+ }
+ .spread.single-page .right-page{padding:8% 11% 12%!important}
+ .spread.single-page .right-page > .chapter-ribbon{margin-top:0!important}
+}

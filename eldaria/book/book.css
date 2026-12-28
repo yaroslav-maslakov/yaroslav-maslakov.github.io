@@ -1091,3 +1091,27 @@ button{font:inherit}
  .back-link{top:2.7%!important}
  .spread:not(.single-page) .right-page{--ink-bottom:32%!important}
 }
+
+
+/* Single-page mode: widen the readable text column within the parchment. */
+.spread.single-page .right-page{
+ padding-left:7%!important;
+ padding-right:7%!important;
+}
+.spread.single-page .right-page > .chapter-ribbon,
+.spread.single-page .right-page > h2,
+.spread.single-page .right-page > .gold-divider,
+.spread.single-page .right-page > .story-copy{
+ width:100%!important;
+ max-width:none!important;
+}
+.spread.single-page .right-page > .story-copy{
+ margin-left:0!important;
+ margin-right:0!important;
+}
+@media(max-width:760px){
+ .spread.single-page .right-page{
+  padding-left:7%!important;
+  padding-right:7%!important;
+ }
+}

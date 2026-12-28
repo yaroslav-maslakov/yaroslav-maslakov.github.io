@@ -46,11 +46,10 @@
 .character-formula{margin:15px 0 0;padding:10px 12px;text-align:center;border-top:1px solid #b99a65;border-bottom:1px solid #b99a65;color:#76572f;font:italic 14px 'Cormorant Garamond',Georgia,serif}
 .character-formula strong{font-style:normal;color:#49331e}
 .character-foot{margin:14px 0 0;text-align:center;color:#987744;font:10px Marcellus,Georgia,serif;letter-spacing:.12em}
-/* The bookmark artwork will be painted into the book background.
-   Keep only a transparent, accessible hit area over its illustrated position. */
-.character-tab{left:39.1%;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important}
-.character-tab:before,.character-tab:after{content:none!important;display:none!important}
-.character-tab:hover{filter:none!important;transform:none!important}
+.character-tab{left:39.1%}
+.character-tab:before{content:"";position:absolute;inset:0;border-radius:0 0 12px 12px;background:linear-gradient(#0d6046,#092b21);border:1px solid #d0ad67;box-shadow:inset 0 0 0 3px #173c2c,0 3px 8px #0008}
+.character-tab:after{content:"✧";position:absolute;inset:0;display:grid;place-items:center;color:#e5c77d;font:24px 'IM Fell English',Georgia,serif;text-shadow:0 1px 5px #0008}
+.character-tab:hover:after{color:#fff0b8;text-shadow:0 0 9px #f1c76c}
 @media(max-width:760px){
  .character-overlay{padding:0;place-items:stretch}
  .character-scroll{width:100%;max-height:100svh;min-height:100svh;padding:22px 15px 28px;border-width:7px;border-left:0;border-right:0}

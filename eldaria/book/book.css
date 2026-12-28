@@ -1115,3 +1115,29 @@ button{font:inherit}
   padding-right:7%!important;
  }
 }
+
+
+/* Darker ink for comfortable reading on warm parchment, in both view modes. */
+.spread .story-copy,
+.spread .story-copy p,
+.spread .story-copy li{
+ color:#382719!important;
+}
+.spread .chapter-title,
+.spread .left-page h1{
+ color:#4a2d1b!important;
+}
+.spread .book-subtitle,
+.spread .chapter-ribbon,
+.spread .contents-heading,
+.spread .contents,
+.spread .contents a{
+ color:#50351f!important;
+}
+.spread .contents a:hover,
+.spread .contents a.active{
+ color:#2f2116!important;
+}
+.spread .story-copy a{
+ color:#315c43!important;
+}

@@ -1,37 +1,63 @@
-/* Shared responsive safeguards for every Eldaria screen. */
-html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-gutter:stable}
-body{min-width:320px;min-height:100svh;overflow-x:hidden}
-img,svg,video,canvas{max-width:100%;height:auto}
-button,a,input{touch-action:manipulation}
-:focus-visible{outline:2px solid #e3c47d;outline-offset:3px}
-@supports(height:100dvh){body{min-height:100dvh}}
-/* The folio should use the available viewport rather than a fixed desktop canvas. */
-@media (max-width:1024px){
-  .portal,.game-shell,.adventure,.library{min-height:100svh}
+/* Shared responsive system for every Eldaria page. */
+:root{color-scheme:dark;scrollbar-gutter:stable}
+*,*::before,*::after{box-sizing:border-box}
+html{min-width:320px;min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+body{min-width:320px;width:100%;min-height:100vh;min-height:100svh;margin:0;overflow-x:clip}
+@supports(min-height:100dvh){body{min-height:100dvh}}
+img,svg,video,canvas{max-width:100%}
+button,a,input,textarea,select{touch-action:manipulation}
+:where(button,a,input,textarea,select):focus-visible{outline:2px solid #e3c47d;outline-offset:3px}
+:where(p,li,small,strong,b,a,button){overflow-wrap:anywhere}
+:where(.portal,.game-shell,.journal-page,.library,.auth-shell,.eldaria-scene){min-width:0;max-width:100%}
+:where(.gateway,.scene-card,.journal-card,.auth-panel,.tome-wrap){min-width:0;max-width:100%}
+:where(.primary-actions,.secondary-actions,.journal-columns,.account-grid,.feature-row){min-width:0}
+:where(.action-card,.chapter,.account-tile){min-width:0}
+:where(.action-copy,.chapter-text,.account-identity){min-width:0}
+.portal{min-height:100svh;min-height:100dvh;overflow-x:clip;overflow-y:visible;align-content:center}
+.gateway{margin-block:auto}
+.game-shell,.journal-page{min-height:100svh;min-height:100dvh;overflow-x:clip}
+.scene-card,.journal-card{margin-bottom:24px}
+.game-top,.journal-top{flex-wrap:wrap}
+.scene-card :where(h1,p),.journal-card :where(h1,h2,p){overflow-wrap:anywhere}
+.account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.account-tile{overflow-wrap:anywhere}
+.auth-shell{margin-inline:auto}
+.auth-panel{width:100%}
+/* Avoid clipping page content on short landscape screens. */
+@media(max-height:620px) and (orientation:landscape) and (pointer:fine){
+ .portal{align-content:start;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ .gateway{margin-block:0}
+ .game-shell,.journal-page{padding-top:16px;padding-bottom:24px}
+ .scene-card,.journal-card{margin-top:24px}
+ .auth-shell{margin-block:12px}
+ body.eldaria-auth-page{place-items:start center;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
 }
-@media (max-width:1024px) and (orientation:portrait){
-  body{display:grid!important;place-items:center!important}
-  .eldaria-scene{display:block!important}
-  .orientation-notice{display:none!important}
+/* Phones and narrow tablets: cards become one column and retain natural document scroll. */
+@media(max-width:760px){
+ .portal{padding: max(64px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));}
+ .gateway{width:100%;max-height:none}
+ .primary-actions{width:100%}
+ .game-shell,.journal-page{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ .game-top,.journal-top{gap:10px}
+ .game-top>a,.journal-top>a{max-width:100%}
+ .scene-card,.journal-card{width:100%;margin-top:24px}
+ .account-grid{grid-template-columns:minmax(0,1fr)}
+ .auth-shell{width:min(100%,520px)}
+ body.eldaria-auth-page{padding: max(18px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));}
+ .auth-panel{padding:clamp(22px,6vw,36px)}
 }
-@media (max-width:760px) and (orientation:portrait){
-  .portal{padding-top:max(64px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
-  .gateway{max-width:100%;max-height:none}
-  .game-shell,.adventure,.library{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+/* Compact phone widths. */
+@media(max-width:420px){
+ .gateway{padding-inline:14px}
+ .action-card{grid-template-columns:40px minmax(0,1fr) 16px;gap:9px;padding-inline:10px}
+ .action-copy strong{font-size:clamp(17px,5vw,21px)}
+ .secondary-actions{flex-wrap:wrap}
+ .scene-card,.journal-card{padding-inline:16px}
+ .feature-row{font-size:14px}
+ .auth-links{flex-direction:column;align-items:flex-start}
 }
-@media (max-width:1024px) and (orientation:landscape){
-  .portal{padding-top:max(56px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
-  .gateway{width:min(94vw,1050px);padding-top:clamp(18px,3vh,34px);padding-bottom:clamp(16px,2.5vh,28px)}
-  .gateway h1{font-size:clamp(30px,5vh,48px)}
-  .lead{margin-bottom:clamp(12px,2vh,22px);font-size:clamp(15px,2.4vh,19px)}
-  .primary-actions{gap:clamp(8px,1.5vh,14px)}
-  .action-card{min-height:clamp(58px,10vh,76px)}
-  .secondary-actions{margin-top:clamp(12px,2vh,20px)}
-  .gateway-footer{margin-top:clamp(12px,2vh,20px)}
-}
-@media (prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}}
-
-.eldaria-orientation{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:#03110ee8;backdrop-filter:blur(7px);opacity:1;visibility:visible;transition:opacity .25s,visibility .25s}
+/* Touch portrait prompt is intentionally dismissible; it must not alter page sizing. */
+.eldaria-orientation{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:max(22px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:#03110ee8;backdrop-filter:blur(7px);opacity:1;visibility:visible;transition:opacity .25s,visibility .25s}
 .eldaria-orientation.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 .eldaria-orientation__panel{position:relative;width:min(100%,380px);padding:32px 25px 28px;text-align:center;color:#49321f;background:linear-gradient(145deg,#f0e2c4,#d9c294 55%,#ead9b5);border:8px solid #3a2919;outline:1px solid #bd9654;box-shadow:inset 0 0 0 2px #b28b4e,inset 0 0 0 6px #f1dfb9,0 18px 50px #0009}
 .eldaria-orientation__panel:before{content:"";position:absolute;inset:6px;border:1px solid #b58e50;pointer-events:none}
@@ -40,4 +66,4 @@ button,a,input{touch-action:manipulation}
 .eldaria-orientation__panel p{margin:10px 0 0;font:italic 18px/1.35 'Cormorant Garamond',Georgia,serif;color:#705536}
 .eldaria-orientation__close{position:absolute;right:9px;top:7px;border:0;background:transparent;color:#785a2f;font:28px/1 Georgia,serif;cursor:pointer}
 @keyframes eldaria-turn{0%,100%{transform:rotate(0)}45%,70%{transform:rotate(90deg)}}
-@media(prefers-reduced-motion:reduce){.eldaria-orientation__panel svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.eldaria-orientation__panel svg{animation:none}.eldaria-orientation{transition:none}}

@@ -81,7 +81,7 @@
       modeTitle.textContent = recovery ? "Відновлення доступу" : signup ? "Створи свій обліковий запис" : "Вхід до Ельдарії";
       modeCopy.textContent = recovery ? "Обери новий пароль, щоб знову відкрити свій літопис." : signup
         ? "Створи акаунт, щоб зберігати свою подорож у світі Ельдарії."
-        : "Увійди, щоб продовжити читання або розпочати власну пригоду.";
+        : "На тебе чекає світ Ельдарії — відкривай його сторінку за сторінкою.";
       nameField.hidden = !signup;
       document.getElementById("displayName").required = signup;
       passwordField.autocomplete = signup || recovery ? "new-password" : "current-password";

@@ -671,3 +671,94 @@ button{font:inherit}
 @media(prefers-reduced-motion:reduce){
  .spread:not(.single-page) .page-turn:hover:before{animation:none!important}
 }
+
+
+/* Final alignment from the supplied viewport screenshot. */
+/* Chapter marker becomes quiet typography, without a banner or filled ribbon. */
+.chapter-ribbon{
+ width:auto!important;
+ max-width:none!important;
+ margin:0 auto clamp(8px,1.1vw,15px)!important;
+ padding:0!important;
+ color:#805b2a!important;
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ clip-path:none!important;
+ box-shadow:none!important;
+ text-align:center!important;
+ font:600 clamp(11px,.95vw,14px)/1.2 'Cormorant Garamond',serif!important;
+ letter-spacing:.18em!important;
+ text-shadow:0 1px 0 #fff1cb88!important;
+}
+/* Actual clickable rectangles are placed over the two pictured clasps,
+   not stretched down the entire outside edge of the book. */
+.spread:not(.single-page) .page-turn{
+ top:var(--clasp-top)!important;
+ bottom:auto!important;
+ width:11.5%!important;
+ height:11.5%!important;
+ min-width:34px;
+ max-width:100px;
+ transform:none!important;
+ border:0!important;
+ border-radius:50%!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ overflow:visible!important;
+ z-index:35!important;
+}
+.spread:not(.single-page) .page-turn-prev{
+ left:0!important;right:auto!important;
+ --clasp-top:21.5%;
+ --clasp-y:50%;
+}
+.spread:not(.single-page) .page-turn-next{
+ right:0!important;left:auto!important;
+ --clasp-top:35.5%;
+ --clasp-y:50%;
+}
+/* Keep the hint in the folio bounds, immediately above the clasp hit area. */
+.spread:not(.single-page) .page-turn:after{
+ top:-9px!important;
+ left:50%!important;
+ right:auto!important;
+ width:max-content!important;
+ max-width:min(150px,42vw)!important;
+ white-space:normal!important;
+ text-align:center!important;
+ padding:5px 9px!important;
+ font-size:clamp(11px,.95vw,14px)!important;
+ line-height:1.05!important;
+ transform:translate(-50%,-100%)!important;
+}
+.spread:not(.single-page) .page-turn-prev:after{left:0!important;transform:translate(0,-100%)!important}
+.spread:not(.single-page) .page-turn-next:after{left:auto!important;right:0!important;transform:translate(0,-100%)!important}
+@media(hover:hover) and (pointer:fine){
+ .spread:not(.single-page) .page-turn:hover:after,
+ .spread:not(.single-page) .page-turn:focus-visible:after{
+  opacity:1!important;visibility:visible!important;
+  transform:translate(0,-100%)!important;
+ }
+}
+.spread:not(.single-page) .page-turn:before{
+ left:50%!important;top:50%!important;
+ width:clamp(48px,5.4vw,76px)!important;
+ height:clamp(48px,5.4vw,76px)!important;
+ transform:translate(-50%,-50%) scale(.72)!important;
+}
+@media(hover:hover) and (pointer:fine){
+ .spread:not(.single-page) .page-turn:hover:before,
+ .spread:not(.single-page) .page-turn:focus-visible:before{
+  transform:translate(-50%,-50%) scale(1.03)!important;
+ }
+}
+@media(max-width:760px){
+ .spread:not(.single-page) .page-turn{
+  width:12.5%!important;height:12.5%!important;
+  min-width:28px;
+ }
+ .spread:not(.single-page) .page-turn-prev{--clasp-top:21.5%}
+ .spread:not(.single-page) .page-turn-next{--clasp-top:35.5%}
+ .spread:not(.single-page) .page-turn:after{font-size:10px!important;max-width:100px!important}
+}

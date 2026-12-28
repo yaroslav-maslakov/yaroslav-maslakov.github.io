@@ -1,30 +1,83 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071813"><meta name="description" content="Активна пригода в Ельдарії.">
-<title>Твоя історія — Ельдарія</title><link rel="stylesheet" href="/eldaria/adventure/play.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071813">
+<meta name="description" content="Інтерактивна пригода в Ельдарії — відкрий наступну сторінку своєї історії.">
+<title>Твоя історія — Ельдарія</title>
+<link rel="stylesheet" href="/eldaria/adventure/play.css">
 <link rel="stylesheet" href="/eldaria/auth.css">
 <script>document.documentElement.classList.add("eldaria-auth-pending")</script>
-  <link rel="stylesheet" href="/eldaria/assets/responsive.css">
+<link rel="stylesheet" href="/eldaria/assets/responsive.css">
 </head>
 <body data-eldaria-auth-page="protected">
 <main class="game-shell">
-  <header class="game-top"><a href="/eldaria/adventure/">← До вибору пригоди</a><span class="world-mark">✦ ЕЛЬДАРІЯ ✦</span><a class="journal-link" href="/eldaria/adventure/journal/"><span>▤</span> Щоденник</a></header>
-  <section class="scene-card">
-    <div class="scene-ornament">✧ ━━━━━━━━━ ✧</div>
-    <p class="eyebrow">НОВИЙ ШЛЯХ · ПІДГОТОВКА</p>
-    <h1>Твоя історія починається</h1>
-    <p class="scene-lead">Попереду — світ, якого ти ще не знаєш. Тут кожне рішення може залишити слід.</p>
-    <div class="scene-divider"><span>✦</span></div>
-    <p class="scene-copy">Це технічна основа активної пригоди. Коли ми затвердимо сюжетні сцени та механіки, тут з’являтимуться оповідь, варіанти рішень і результати перевірок.</p>
-    <div class="feature-row"><span>✒ Журнал рішень</span><span>⚄ Кидки D20</span><span>♧ Світ і знайомства</span></div>
-    <a class="journal-cta" href="/eldaria/adventure/journal/">Відкрити щоденник <span>→</span></a>
-    <p class="technical-note">Поки що це макет активної пригоди без сюжетного наповнення та збереження прогресу.</p>
+  <header class="game-top">
+    <a class="back-link" href="/eldaria/adventure/">← До вибору пригоди</a>
+    <span class="world-mark">✦ ЕЛЬДАРІЯ ✦</span>
+    <a class="journal-link" href="/eldaria/adventure/journal/"><span aria-hidden="true">▤</span> Щоденник</a>
+  </header>
+
+  <section class="book-stage" aria-label="Розворот інтерактивної книги">
+    <img class="folio-art" src="/eldaria/assets/book/eldaria-folio-base.webp" alt="" aria-hidden="true">
+    <section class="book-page story-page" aria-labelledby="sceneTitle">
+      <div class="page-ornament" aria-hidden="true"><span>✦</span></div>
+      <p class="scene-kicker">ПЕРША СТОРІНКА · НЕЗНАЙОМИЙ СВІТ</p>
+      <h1 id="sceneTitle">Пробудження</h1>
+      <div class="story-copy">
+        <p>Ти приходиш до тями в незнайомому світі. Під долонею — волога земля, поруч лежить твій блокнот, а в руці — олівець. Більше нічого зі звичного життя при тобі немає.</p>
+        <p>Навколо здіймаються дерева, а крізь їхнє гілля проступають обриси стародавніх руїн. Ти не знаєш, де опинився і хто може бути поруч. Спершу потрібно зрозуміти, що робити далі.</p>
+      </div>
+      <div class="choice-divider" aria-hidden="true"><span>✧</span></div>
+      <p class="choice-prompt">Твій перший крок</p>
+      <div class="choice-list" role="group" aria-label="Варіанти рішення">
+        <button class="choice-option" type="button" data-choice="1" aria-pressed="false">
+          <span class="choice-number">1</span><span class="choice-label">Уважно оглянути місцевість.</span><span class="choice-mark" aria-hidden="true">◇</span>
+        </button>
+        <button class="choice-option is-selected" type="button" data-choice="2" aria-pressed="true">
+          <span class="choice-number">2</span><span class="choice-label">Перевірити блокнот і зробити перший запис.</span><span class="choice-mark" aria-hidden="true">✦</span>
+        </button>
+        <button class="choice-option" type="button" data-choice="3" aria-pressed="false">
+          <span class="choice-number">3</span><span class="choice-label">Пошукати воду та безпечне місце.</span><span class="choice-mark" aria-hidden="true">◇</span>
+        </button>
+        <button class="choice-option" type="button" data-choice="4" aria-pressed="false">
+          <span class="choice-number">4</span><span class="choice-label">Обережно вирушити до стародавніх руїн.</span><span class="choice-mark" aria-hidden="true">◇</span>
+        </button>
+      </div>
+      <p class="selection-hint" id="selectionHint" aria-live="polite">Обрано варіант 2. Це демонстрація оформлення вибору.</p>
+      <p class="page-number">— 01 —</p>
+    </section>
+
+    <section class="book-page illustration-page" aria-label="Ілюстрація сцени">
+      <div class="illustration-frame">
+        <img src="/eldaria/assets/book/special-pages/first-scene-illustration.svg" alt="Журналіст із блокнотом і олівцем перед стародавніми руїнами серед густого лісу">
+        <span class="illustration-caption">Місце пробудження</span>
+      </div>
+      <div class="image-page-footer"><span>✦</span><span>ПАМ’ЯТЬ ПРО СВІТ, ЯКИЙ ЗАЛИШИВСЯ ПОЗАДУ</span><span>✦</span></div>
+    </section>
   </section>
+
+  <p class="prototype-note">Візуальний прототип розвороту · вибір підсвічується, сюжетні переходи та збереження будуть наступним етапом</p>
 </main>
+<script>
+(() => {
+  const options = [...document.querySelectorAll('.choice-option')];
+  const hint = document.getElementById('selectionHint');
+  options.forEach(option => option.addEventListener('click', () => {
+    options.forEach(item => {
+      const active = item === option;
+      item.classList.toggle('is-selected', active);
+      item.setAttribute('aria-pressed', String(active));
+      item.querySelector('.choice-mark').textContent = active ? '✦' : '◇';
+    });
+    hint.textContent = 'Обрано варіант ' + option.dataset.choice + '. Це демонстрація оформлення вибору.';
+  }));
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/app-config.js"></script>
 <script src="/eldaria/auth.js"></script>
 <script src="/eldaria/assets/responsive.js" defer></script>
-</body></html>
+</body>
+</html>

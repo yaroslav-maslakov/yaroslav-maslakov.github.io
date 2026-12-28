@@ -91,3 +91,57 @@ body.eldaria-auth-page {
   .account-logout { align-self:center; padding:8px; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms!important; } }
+
+/* Login page: fit the available viewport instead of adding avoidable scroll. */
+html, body { box-sizing: border-box; }
+body.eldaria-auth-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(10px, 2.5vh, 24px) clamp(12px, 3vw, 22px);
+}
+body.eldaria-auth-page .auth-shell {
+  width: min(100%, 520px);
+  margin-inline: auto;
+}
+body.eldaria-auth-page .auth-home { margin-bottom: clamp(7px, 1.5vh, 14px); }
+body.eldaria-auth-page .auth-panel { padding: clamp(18px, 3.8vh, 38px) clamp(20px, 5vw, 42px); }
+body.eldaria-auth-page .auth-kicker { margin: clamp(8px, 1.7vh, 16px) 0 7px; }
+body.eldaria-auth-page .auth-intro { margin: clamp(7px, 1.5vh, 14px) auto clamp(12px, 2.5vh, 22px); }
+body.eldaria-auth-page .auth-form { gap: clamp(7px, 1.3vh, 11px); }
+body.eldaria-auth-page .auth-form input { min-height: clamp(43px, 6.2vh, 49px); }
+body.eldaria-auth-page .auth-primary { min-height: clamp(45px, 6.5vh, 53px); margin-top: clamp(5px, 1vh, 10px); }
+body.eldaria-auth-page .auth-links { margin-top: clamp(10px, 1.8vh, 17px); }
+body.eldaria-auth-page .auth-footnote { margin-top: clamp(10px, 1.8vh, 18px); }
+
+@media (max-height: 720px) {
+  body.eldaria-auth-page { padding-block: 8px; }
+  body.eldaria-auth-page .auth-home { margin-bottom: 6px; font-size: 12px; }
+  body.eldaria-auth-page .auth-panel { padding-block: 16px; }
+  body.eldaria-auth-page .auth-kicker { margin: 6px 0 5px; font-size: 9px; }
+  body.eldaria-auth-page .auth-panel h1 { font-size: clamp(25px, 4.5vh, 32px); }
+  body.eldaria-auth-page .auth-intro { margin: 6px auto 10px; font-size: 12px; line-height: 1.45; }
+  body.eldaria-auth-page .auth-footnote { display: none; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  body.eldaria-auth-page { place-items: start center; padding-block: 5px; }
+  body.eldaria-auth-page .auth-shell { width: min(100%, 580px); }
+  body.eldaria-auth-page .auth-home { margin-bottom: 4px; }
+  body.eldaria-auth-page .auth-panel { padding: 12px 24px; }
+  body.eldaria-auth-page .auth-crest { font-size: 14px; }
+  body.eldaria-auth-page .auth-kicker { margin: 3px 0; }
+  body.eldaria-auth-page .auth-panel h1 { font-size: 25px; }
+  body.eldaria-auth-page .auth-intro { margin: 4px auto 7px; }
+  body.eldaria-auth-page .auth-form { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  body.eldaria-auth-page .auth-form > label,
+  body.eldaria-auth-page .auth-form > input,
+  body.eldaria-auth-page .auth-form > div { min-width: 0; }
+  body.eldaria-auth-page .auth-form > #nameField { grid-column: 1 / -1; }
+  body.eldaria-auth-page .auth-form > .auth-primary { grid-column: 1 / -1; }
+  body.eldaria-auth-page .auth-links { justify-content: space-around; margin-top: 7px; }
+}
+@media (max-width: 380px) {
+  body.eldaria-auth-page { padding-inline: 9px; }
+  body.eldaria-auth-page .auth-panel { padding-inline: 17px; }
+  body.eldaria-auth-page .auth-kicker { letter-spacing: .15em; }
+  body.eldaria-auth-page .auth-text-button { font-size: 12px; }
+}

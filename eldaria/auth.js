@@ -78,10 +78,10 @@
     function renderMode() {
       const signup = mode === "signup";
       const recovery = mode === "recovery";
-      modeTitle.textContent = recovery ? "Задай новий пароль" : signup ? "Створи свій обліковий запис" : "Повернення до Ельдарії";
+      modeTitle.textContent = recovery ? "Відновлення доступу" : signup ? "Створи свій обліковий запис" : "Вхід до Ельдарії";
       modeCopy.textContent = recovery ? "Обери новий пароль, щоб знову відкрити свій літопис." : signup
-        ? "Зроби перший крок — і ми збережемо твою подорож у власному літописі."
-        : "Увійди, щоб продовжити читання або повернутися до своєї пригоди.";
+        ? "Створи акаунт, щоб зберігати свою подорож у світі Ельдарії."
+        : "Увійди, щоб продовжити читання або розпочати власну пригоду.";
       nameField.hidden = !signup;
       document.getElementById("displayName").required = signup;
       passwordField.autocomplete = signup || recovery ? "new-password" : "current-password";

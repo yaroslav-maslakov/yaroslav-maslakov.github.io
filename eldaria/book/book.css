@@ -980,3 +980,44 @@ button{font:inherit}
   max-height:calc(100% - var(--ink-top) - var(--ink-bottom) - 5rem)!important;
  }
 }
+
+
+/* User's latest vertical anchors + page-turn-only reading (no scrollbars). */
+.spread:not(.single-page) .left-page{
+ --ink-top:21.5%;       /* bottom tangent of the golden-tree medallion */
+ --ink-bottom:26.5%;
+}
+.spread:not(.single-page) .right-page{
+ --ink-top:19.5%;       /* chapter label fully below the floral upper edge */
+ --ink-bottom:28%;      /* text ends level with the lower-left emerald */
+}
+.spread:not(.single-page) .left-page > h1{
+ margin-top:var(--ink-top)!important;
+}
+.spread:not(.single-page) .right-page > .chapter-ribbon{
+ margin-top:var(--ink-top)!important;
+}
+/* Reading pages advance by the page controls; never expose inner scrollbars. */
+.spread:not(.single-page) .right-page > .story-copy{
+ max-height:calc(100% - var(--ink-top) - var(--ink-bottom) - 6rem)!important;
+ overflow:hidden!important;
+ scrollbar-width:none!important;
+}
+.spread:not(.single-page) .right-page > .story-copy::-webkit-scrollbar,
+.spread:not(.single-page) .left-page > .contents::-webkit-scrollbar{
+ display:none!important;
+ width:0!important;
+ height:0!important;
+}
+.spread:not(.single-page) .left-page > .contents{
+ overflow:hidden!important;
+ scrollbar-width:none!important;
+}
+@media(max-width:760px){
+ .spread:not(.single-page) .left-page{--ink-top:21.5%;--ink-bottom:26.5%}
+ .spread:not(.single-page) .right-page{--ink-top:19.5%;--ink-bottom:28%}
+ .spread:not(.single-page) .right-page > .story-copy{
+  max-height:calc(100% - var(--ink-top) - var(--ink-bottom) - 5rem)!important;
+  overflow:hidden!important;
+ }
+}

@@ -9,6 +9,11 @@ button,a,input{touch-action:manipulation}
 @media (max-width:1024px){
   .portal,.game-shell,.adventure,.library{min-height:100svh}
 }
+@media (max-width:1024px) and (orientation:portrait){
+  body{display:grid!important;place-items:center!important}
+  .eldaria-scene{display:block!important}
+  .orientation-notice{display:none!important}
+}
 @media (max-width:760px) and (orientation:portrait){
   .portal{padding-top:max(64px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
   .gateway{max-width:100%;max-height:none}

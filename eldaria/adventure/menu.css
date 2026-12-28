@@ -71,3 +71,20 @@
   .secondary-actions { margin-top: 12px; }
   .gateway-footer { margin-top: 11px; }
 }
+
+
+/* The protected adventure page inherits auth.css body padding.
+   Remove that outer padding: the portal already owns the full viewport spacing. */
+body[data-eldaria-auth-page="protected"] {
+  display: block;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: 0 !important;
+  overflow-y: auto;
+}
+body[data-eldaria-auth-page="protected"] > .portal {
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+}

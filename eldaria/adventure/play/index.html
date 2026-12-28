@@ -27,7 +27,6 @@
         <p>Навколо здіймаються дерева, а крізь їхнє гілля проступають обриси стародавніх руїн. Ти не знаєш, де опинився і хто може бути поруч. Спершу потрібно зрозуміти, що робити далі.</p>
       </div>
       <div class="choice-divider" aria-hidden="true"><span>✧</span></div>
-      <p class="choice-prompt">Твій перший крок</p>
       <div class="choice-list" role="group" aria-label="Варіанти рішення">
         <button class="choice-option" type="button" data-choice="1" aria-pressed="false">
           <span class="choice-number">1</span><span class="choice-label">Уважно оглянути місцевість.</span><span class="choice-mark" aria-hidden="true">◇</span>
@@ -42,7 +41,6 @@
           <span class="choice-number">4</span><span class="choice-label">Обережно вирушити до стародавніх руїн.</span><span class="choice-mark" aria-hidden="true">◇</span>
         </button>
       </div>
-      <p class="selection-hint" id="selectionHint" aria-live="polite">Обрано варіант 2. Це демонстрація оформлення вибору.</p>
       <p class="page-number">— 01 —</p>
     </section>
 
@@ -62,7 +60,6 @@
 <script>
 (() => {
   const options = [...document.querySelectorAll('.choice-option')];
-  const hint = document.getElementById('selectionHint');
   options.forEach(option => option.addEventListener('click', () => {
     options.forEach(item => {
       const active = item === option;
@@ -70,7 +67,6 @@
       item.setAttribute('aria-pressed', String(active));
       item.querySelector('.choice-mark').textContent = active ? '✦' : '◇';
     });
-    hint.textContent = 'Обрано варіант ' + option.dataset.choice + '.';
   }));
   const feedback = document.getElementById('saveFeedback');
   document.querySelector('[data-action="save"]').addEventListener('click', () => {

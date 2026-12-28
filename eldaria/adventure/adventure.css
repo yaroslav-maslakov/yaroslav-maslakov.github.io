@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Marcellus&display=swap');
 :root{--forest:#071813;--emerald:#0d3528;--gold:#b98b3e;--gold2:#e0bd70;--ink:#49321f;--soft:#765d3c;--serif:'Cormorant Garamond',Georgia,serif;--display:'IM Fell English',Georgia,serif}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#071813}body{min-height:100vh;color:#ead8ae;background:radial-gradient(ellipse at 50% 30%,#214537 0,#0c251d 48%,#040d0a 100%);font-family:var(--serif)}
-.adventure{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 22px 24px;position:relative;overflow:hidden}.adventure:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#06150f72,#06150f9a),url('/eldaria/assets/eldaria-book.webp') center/cover;opacity:.26}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#071813}body{min-height:100vh;color:#ead8ae;background:radial-gradient(ellipse at 50% 42%,#244b37 0,#0b261c 48%,#030b08 100%);font-family:var(--serif)}
+.adventure{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 22px 24px;position:relative;overflow:hidden}.adventure:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#06150f38,#06150f80),url('/eldaria/assets/eldaria-book.webp') center/cover no-repeat;opacity:.36}
 .return{position:absolute;top:18px;left:max(28px,calc((100vw - 1360px)/2));z-index:5;color:#e0c27e;text-decoration:none;font:italic 15px var(--display);text-shadow:0 2px 8px #000}.return span{font-size:23px;vertical-align:-2px;margin-right:6px}.return:hover{color:#fff0bd}
 .book-stage{position:relative;width:min(100%,1440px);aspect-ratio:1536/1024;background:url('/eldaria/assets/book/eldaria-folio-base.webp') center/100% 100% no-repeat;border-radius:3px;filter:drop-shadow(0 24px 36px #0009);isolation:isolate}
 .page-content{position:absolute;top:17%;height:65%;color:var(--ink);min-width:0}.left-content{left:13.4%;width:33.3%;padding:0 2.2% 0 1.6%}.right-content{left:53.3%;width:33.1%;padding:0 1.8%}
@@ -20,3 +20,64 @@
 @media(max-width:900px){.adventure{padding:55px 10px 20px}.page-content{top:17.5%;height:64%}.left-content{left:13%;width:34%;padding-right:1.5%}.right-content{left:53%;width:34%;padding-left:1.5%}.identity{gap:8px;grid-template-columns:38% 1fr}.motto{font-size:11px}.standing{font-size:9px}.traits{gap:5px}.traits b{font-size:11px}.chapter{grid-template-columns:19px 24px 1fr 13px;gap:5px;padding:6px 1px}.chapter-icon{width:23px;height:23px;font-size:13px}.chapter-text b{font-size:16px}.chapter-text small{font-size:10px}.intro{font-size:12px;margin-bottom:10px}.ribbon-nav{margin-top:-1%;gap:10px}}
 @media(max-width:620px){.adventure{display:block;padding:56px 8px 20px;overflow:visible}.return{top:15px;left:15px}.book-stage{width:100%;aspect-ratio:auto;background:none;filter:none;display:flex;flex-direction:column;gap:12px}.folio-art{display:none}.page-content{position:relative;inset:auto;width:100%;height:auto;padding:24px 22px 30px;background:url('/eldaria/assets/book/eldaria-folio-base.webp') center/100% 100%,linear-gradient(145deg,#f2e4c2,#d8c194);border:0;outline:0;box-shadow:0 12px 28px #0008;color:#49321f}.left-content:before,.right-content:before{content:"";position:absolute;inset:9px;border:1px solid #b18a4b;pointer-events:none}.left-content h1,.right-content h2{font-size:33px}.identity{grid-template-columns:38% 1fr;max-width:420px}.portrait img{aspect-ratio:3/4}.motto{font-size:14px}.standing{font-size:11px}.status{margin-top:14px}.stat-name,.stat-value{font-size:15px}.traits b{font-size:13px}.traits span{font-size:11px}.page-number{bottom:7px}.right-content{min-height:500px}.right-content .intro{font-size:14px}.chapter{grid-template-columns:24px 30px 1fr 18px;padding:9px 3px}.chapter-icon{width:27px;height:27px;font-size:16px}.chapter-text b{font-size:19px}.chapter-text small{font-size:12px}.right-quote{margin-top:18px}.chapter-detail{min-height:330px}.ribbon-nav{position:sticky;bottom:8px;margin:13px auto 0;max-width:100%;justify-content:space-around;gap:2px;padding:7px 5px}.ribbon-item{flex-direction:column;gap:0;padding:3px 8px}.ribbon-item span{font-size:18px}.ribbon-item small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+
+/* Щоденник: повноцінний розворот і спільна атмосфера пригоди. */
+.adventure{padding:42px 22px 34px}
+.book-stage{width:min(100%,1360px);aspect-ratio:1536/1024}
+.page-content{top:16%;height:68%}
+.left-content{left:11.8%;width:35.1%;padding:0 2.8% 0 2.1%}
+.right-content{left:53.1%;width:35.1%;padding:0 2.5%}
+.page-content h1,.page-content h2{font-family:var(--display);font-weight:400;letter-spacing:.015em}
+.kicker{font-family:var(--display);letter-spacing:.16em;font-size:clamp(10px,.78vw,12px)}
+.identity-copy h2{font-family:var(--serif);font-weight:700}
+.motto,.intro,.right-quote,.origin{font-family:var(--display);font-style:italic}
+.chapter-text b{font-family:var(--display);font-size:clamp(16px,1.45vw,21px);font-weight:400}
+.chapter-text small{font-size:clamp(11px,.9vw,13px)}
+.return{position:absolute;top:7.2%;left:11.8%;z-index:8;display:inline-flex;align-items:center;gap:6px;padding:7px 14px 8px;border:1px solid #a17a3e;border-radius:2px;background:linear-gradient(135deg,#17432f,#0b281d);box-shadow:0 3px 9px #35210e66,inset 0 0 0 2px #071a13;color:#f0d89b;font:italic 14px var(--display);text-decoration:none}
+.return span{font-size:20px;line-height:1}
+.return:hover{color:#fff0bd;background:linear-gradient(135deg,#20583d,#103323)}
+.ribbon-nav{display:none!important}
+.detail-spread{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.detail-spread[hidden]{display:none!important}
+.detail-leaf{position:relative;top:15.5%;height:69%;min-width:0;color:#4b321d}
+.detail-left{margin-left:13.2%;width:83%;padding:6% 7% 4% 6%;text-align:center}
+.detail-right{margin-left:0;width:83%;padding:5.5% 7% 4% 6%}
+.detail-emblem{font:clamp(40px,4vw,64px) var(--display);color:#a27a3b;text-shadow:0 1px #fff7;margin:10% 0 5%}
+.detail-left h2{font:clamp(25px,2.5vw,38px)/1.1 var(--display);font-weight:400;color:#4b3019;margin:0 auto 6%}
+.detail-aside-copy{max-width:390px;margin:0 auto;font:italic clamp(15px,1.35vw,19px)/1.5 var(--display);color:#705638}
+.detail-aside-rule,.detail-divider{display:flex;align-items:center;justify-content:center;gap:12px;color:#a17a39;margin:8% auto}
+.detail-aside-rule:before,.detail-aside-rule:after,.detail-divider:before,.detail-divider:after{content:"";height:1px;width:28%;background:#b89a61}
+.detail-aside-quote{font:italic clamp(16px,1.5vw,21px)/1.35 var(--display);color:#755b36;max-width:330px;margin:0 auto}
+.detail-back{display:inline-block;border:1px solid #b18a4b;background:linear-gradient(135deg,#f1e4c7,#dfc99e);color:#76562b;padding:7px 13px;margin:0 0 7%;font:italic 14px var(--display);cursor:pointer;box-shadow:0 2px 5px #60431c25}
+.detail-back:hover{background:#f7eacb;color:#49321f}
+.detail-right h2{font:clamp(27px,2.8vw,42px)/1.08 var(--display);font-weight:400;text-align:center;color:#49301b;margin:0 0 2%}
+.detail-divider{margin:5% auto}
+.detail-copy{font:clamp(16px,1.4vw,20px)/1.55 var(--display);color:#634a2c;max-width:95%;margin:0 auto}
+.empty-note{font:italic clamp(14px,1.2vw,17px)/1.4 var(--display);margin-top:7%;padding:12px 10px}
+.detail-page-number{position:absolute;bottom:1%;left:0;right:0;text-align:center;font:12px var(--display);color:#92713b}
+@media(max-width:900px){
+ .adventure{padding:42px 10px 25px}
+ .left-content{left:11.5%;width:36%;padding-right:2%}
+ .right-content{left:52.5%;width:36%;padding-left:2%}
+ .detail-left{margin-left:12%;width:86%;padding:6% 6% 4%}
+ .detail-right{width:86%;padding:5% 6% 4%}
+ .detail-aside-copy,.detail-copy{font-size:clamp(14px,1.7vw,17px)}
+}
+@media(max-width:620px){
+ .adventure{padding:18px 8px 20px}
+ .book-stage{gap:12px}
+ .return{position:relative;top:auto;left:auto;align-self:flex-start;margin:0 0 0 12px;order:-1}
+ .page-content{padding:32px 24px 34px}
+ .detail-spread{position:relative;inset:auto;display:flex;flex-direction:column;gap:12px}
+ .detail-leaf{top:auto;margin:0;width:100%;height:auto;min-height:340px;padding:36px 28px 42px;background:url('/eldaria/assets/book/eldaria-folio-base.webp') center/100% 100% no-repeat}
+ .detail-left{min-height:260px}
+ .detail-emblem{margin:15px 0}
+ .detail-left h2{margin-bottom:18px}
+ .detail-aside-copy,.detail-aside-quote{font-size:17px}
+ .detail-right{min-height:360px}
+ .detail-back{margin-bottom:22px}
+ .detail-right h2{font-size:32px}
+ .detail-copy{font-size:18px}
+ .detail-page-number{bottom:8px}
+}

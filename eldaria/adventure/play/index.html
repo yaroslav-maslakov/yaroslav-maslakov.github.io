@@ -64,59 +64,21 @@
   </section>
   <p class="save-feedback" id="saveFeedback" role="status" aria-live="polite"></p>
 
-  <section class="character-overlay" id="characterSheet" hidden aria-label="Лист персонажа" aria-modal="true" role="dialog">
-    <div class="character-scroll">
-      <div class="character-content">
-        <header class="character-head">
-          <div class="character-heading">
-            <p class="character-kicker">ОСОБИСТИЙ ЛІТОПИС · ЕЛЬДАРІЯ</p>
-            <h2>Лист мандрівника</h2>
-            <p class="character-subtitle">Те, ким ти є. Те, що несеш із собою. Те, ким стаєш.</p>
-          </div>
-          <button class="character-close" type="button" aria-label="Закрити лист персонажа">×</button>
-        </header>
-        <div class="character-columns">
-          <aside class="character-panel">
-            <div class="character-identity">
-              <figure class="character-portrait"><img src="/eldaria/assets/journalist-portrait.svg" alt="Портрет журналіста"></figure>
-              <h3 class="character-name">Журналіст</h3>
-              <p class="character-origin">Чужинець із сучасного світу</p>
-              <p class="character-identity-note">Спостерігач, який звик шукати правду навіть там, де її воліють приховати.</p>
-            </div>
-            <div class="character-level"><span>Шлях мандрівника</span><strong>Початок шляху</strong></div>
-            <section class="character-section">
-              <h3 class="character-section-title">Основні характеристики</h3>
-              <div class="character-stat-list" id="characterStats"></div>
-              <p class="character-note">Числа та модифікатори розраховуються автоматично. Стартові числа зараз робочі й будуть остаточно збалансовані.</p>
-            </section>
-          </aside>
-          <div class="character-right">
-            <section class="character-panel">
-              <h3 class="character-section-title">Навички</h3>
-              <p class="character-empty" id="characterSkills"></p>
-            </section>
-            <section class="character-panel">
-              <h3 class="character-section-title">Особливі здібності</h3>
-              <p class="character-empty" id="characterAbilities"></p>
-            </section>
-            <section class="character-panel">
-              <h3 class="character-section-title">Знання та відкриття</h3>
-              <div class="character-fact-list" id="characterDiscoveries"></div>
-            </section>
-            <section class="character-panel">
-              <h3 class="character-section-title">Стан мандрівника</h3>
-              <div class="character-fact-list" id="characterCondition"></div>
-            </section>
-            <section class="character-panel wide">
-              <h3 class="character-section-title">Речі та спорядження</h3>
-              <div class="character-inventory" id="characterInventory"></div>
-              <p class="character-note">Властивості предметів зможуть змінювати характеристики або додавати окремі бонуси до перевірок.</p>
-            </section>
-          </div>
-        </div>
-        <p class="character-formula"><strong>Перевірка D20:</strong> кубик + модифікатор характеристики + бонус навички + ефекти предметів і ситуації проти складності.</p>
-        <p class="character-foot">✦ КОЖЕН КРОК ЗАЛИШАЄ СЛІД ✦</p>
+  <section class="character-overlay" id="characterSheet" hidden aria-label="Сувій персонажа" aria-modal="true" role="dialog">
+    <div class="folio-modal">
+      <button class="character-close" type="button" aria-label="Закрити сувій">×</button>
+      <div class="folio-canvas" id="folioCanvas" data-page="person">
+        <img class="folio-page-image" id="folioPageImage" src="/eldaria/assets/eldaria-character-sheet-person-active.webp" alt="Сторінка персонажа сувою Ельдарії">
+        <div class="folio-page-content" id="folioPageContent"></div>
+        <nav class="folio-tabs" aria-label="Розділи сувою">
+          <button type="button" data-folio-page="person" aria-label="Персонаж" title="Персонаж"></button>
+          <button type="button" data-folio-page="development" aria-label="Розвиток" title="Розвиток"></button>
+          <button type="button" data-folio-page="abilities" aria-label="Здібності" title="Здібності"></button>
+          <button type="button" data-folio-page="knowledge" aria-label="Знання" title="Знання"></button>
+          <button type="button" data-folio-page="equipment" aria-label="Спорядження" title="Спорядження"></button>
+        </nav>
       </div>
+      <p class="folio-save-status" id="folioSaveStatus" role="status" aria-live="polite">Зміни зберігаються автоматично на цьому пристрої.</p>
     </div>
   </section>
 </main>

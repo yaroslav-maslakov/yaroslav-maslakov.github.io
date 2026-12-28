@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Marcellus&display=swap');
+:root{--paper:#ead9b5;--ink:#49331e;--gold:#bd9654;--display:'IM Fell English',Georgia,serif;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#06140f}
+body{min-height:100vh;color:var(--paper);font-family:var(--serif);background:radial-gradient(ellipse at 50% 42%,#244b37 0,#0b261c 48%,#030b08 100%)}
+.journal-page{min-height:100vh;padding:24px clamp(16px,5vw,72px) 54px;position:relative;isolation:isolate}
+.journal-page:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#06150f38,#06150f80),url('/eldaria/assets/eldaria-book.webp') center/cover no-repeat;opacity:.36}
+.journal-top{display:flex;justify-content:space-between;align-items:center;gap:15px;max-width:1180px;margin:0 auto}
+.back-link{color:#dfc17b;text-decoration:none;font:italic 15px var(--display);text-shadow:0 2px 7px #000}
+.back-link:hover{color:#fff0bd}
+.world-mark{font:12px Marcellus,Georgia,serif;letter-spacing:.2em;color:#d1ad63}
+.top-caption{font:10px Marcellus,Georgia,serif;letter-spacing:.16em;color:#c8ad75}
+.journal-card{position:relative;width:min(100%,1120px);margin:clamp(35px,6vh,70px) auto 0;padding:clamp(30px,5vw,62px);color:var(--ink);background:radial-gradient(ellipse at 15% 15%,#fff5d48a,transparent 36%),linear-gradient(145deg,#f0e2c4,#d9c294 55%,#ead9b5);border:12px solid #3a2918;outline:1px solid #bd9654;box-shadow:0 24px 70px #0009,inset 0 0 0 2px #b28b4e,inset 0 0 0 8px #f1dfb9}
+.journal-card:before{content:"";position:absolute;inset:9px;border:1px solid #b58e50;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 34px,#96734109 35px,#96734109 36px)}
+.journal-home,.detail-spread{position:relative;z-index:1}
+.scene-ornament{font:15px var(--display);color:#a47c3c;letter-spacing:.15em;text-align:center}
+.eyebrow{font:11px Marcellus,Georgia,serif;letter-spacing:.2em;color:#86652f;text-align:center;margin:19px 0 12px}
+.journal-card h1{font:clamp(36px,4.5vw,54px)/1.08 var(--display);font-weight:400;text-align:center;color:#422c18;margin:0}
+.scene-lead{max-width:680px;margin:16px auto 30px;text-align:center;font:italic 21px/1.4 var(--serif);color:#735736}
+.journal-columns{display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.35fr);gap:clamp(24px,4vw,52px);align-items:start;max-width:920px;margin:0 auto}
+.traveler-card{padding:18px 22px 20px;text-align:center;background:linear-gradient(145deg,#e6d3aa9c,#f5e9ce9c);border:1px solid #b99b65;box-shadow:inset 0 0 0 4px #f8ebcf7a}
+.section-label{font:10px Marcellus,Georgia,serif;letter-spacing:.16em;color:#86652f;text-align:center;margin:0 0 13px}
+.portrait{width:min(100%,165px);margin:0 auto 13px;padding:5px;background:linear-gradient(135deg,#70471e,#e0bd70 35%,#79521f 70%,#e7ca83);box-shadow:0 4px 12px #4b301b4a;transform:rotate(-1deg)}
+.portrait img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 28%;border:1px solid #7c5728}
+.portrait figcaption{font:8px var(--display);letter-spacing:.1em;color:#f2d99b;background:#254331;padding:4px 1px}
+.traveler-card h2,.journal-index h2{font:clamp(23px,2.5vw,31px)/1.1 var(--display);font-weight:400;text-align:center;color:#49301b;margin:0 0 5px}
+.origin{font:italic 15px var(--serif);color:#765d3c;margin:0}
+.ornament{display:flex;align-items:center;gap:8px;color:#a17a39;margin:12px 0}
+.ornament:before,.ornament:after{content:"";height:1px;background:#b89a61;flex:1}
+.motto{font:italic 16px/1.3 var(--serif);color:#60472b;margin:0 0 10px}
+.standing{font:italic 13px/1.3 var(--serif);color:#775c35;margin:0}
+.traveler-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:17px;padding-top:13px;border-top:1px solid #b99d68;text-align:left}
+.traveler-facts div{display:flex;flex-direction:column;gap:2px}
+.traveler-facts span{font:11px var(--serif);color:#8a714b}
+.traveler-facts b{font:600 14px var(--serif);color:#49331e}
+.journal-index{min-width:0;padding:6px 0}
+.index-intro{text-align:center;color:#705638;font:italic 16px/1.35 var(--serif);margin:8px auto 16px;max-width:490px}
+.chapter-list{display:flex;flex-direction:column;gap:2px}
+.chapter{display:grid;grid-template-columns:25px 31px 1fr 18px;align-items:center;gap:8px;width:100%;padding:9px 4px;border:0;border-bottom:1px solid #bca578;background:transparent;color:#4d351e;text-align:left;cursor:pointer;transition:background .18s,transform .18s}
+.chapter:hover,.chapter:focus-visible,.chapter.selected{background:#c6a86b24;transform:translateX(3px);outline:none}
+.chapter-mark{font:12px var(--display);color:#98733b;text-align:center}
+.chapter-icon{width:28px;height:28px;display:grid;place-items:center;border:1px solid #b18b4e;border-radius:50%;color:#8c682f;background:#f2e4c2;font-size:16px;box-shadow:0 1px 3px #6e4b1d2a}
+.chapter-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.chapter-text b{font:400 20px/1.05 var(--display);color:#49301b}
+.chapter-text small{font:13px/1.25 var(--serif);color:#806744}
+.open-mark{font:18px var(--display);color:#a27a3a;text-align:right}
+.scene-divider{display:flex;align-items:center;gap:12px;justify-content:center;color:#a57d3d;margin:25px 0 10px}
+.scene-divider:before,.scene-divider:after{content:"";width:100px;height:1px;background:#b89a65}
+.journal-footnote{text-align:center;font:italic 17px var(--display);color:#896a37;margin:0}
+.detail-spread{display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,5vw,60px);min-height:470px;align-items:stretch}
+.detail-spread[hidden]{display:none!important}
+.detail-aside{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px clamp(12px,3vw,38px);border-right:1px solid #b99b65}
+.detail-emblem{font:clamp(44px,5vw,68px) var(--display);color:#a27a3b;text-shadow:0 1px #fff7;margin:16px 0}
+.detail-aside h2,.detail-content h2{font:clamp(29px,3.4vw,43px)/1.08 var(--display);font-weight:400;color:#49301b;text-align:center;margin:0}
+.detail-aside-copy{font:italic 18px/1.5 var(--serif);color:#705638;max-width:380px;margin:18px auto}
+.detail-aside-quote{font:italic 19px/1.35 var(--display);color:#755b36;max-width:330px;margin:0}
+.detail-content{position:relative;padding:10px 10px 35px;display:flex;flex-direction:column;align-items:center}
+.detail-back{align-self:flex-start;border:1px solid #b18a4b;background:linear-gradient(135deg,#f1e4c7,#dfc99e);color:#76562b;padding:8px 14px;margin:0 0 24px;font:italic 15px var(--display);cursor:pointer;box-shadow:0 2px 5px #60431c25}
+.detail-back:hover{background:#f7eacb;color:#49321f}
+.detail-content .eyebrow{margin:6px 0 13px}
+.detail-content h2{max-width:100%}
+.detail-copy{font:19px/1.55 var(--serif);color:#634a2c;max-width:560px;margin:22px auto 0;text-align:center}
+.empty-note{font:italic 17px/1.4 var(--serif);color:#92784f;margin:30px auto 0;padding:15px 12px;border-top:1px dotted #b99b65;border-bottom:1px dotted #b99b65;text-align:center;max-width:560px}
+.page-number{position:absolute;bottom:0;left:0;right:0;text-align:center;font:12px var(--display);color:#92713b;margin:0}
+@media(max-width:760px){.journal-page{padding:18px 12px 35px}.journal-top{flex-wrap:wrap}.world-mark{order:-1;width:100%;text-align:center}.top-caption{display:none}.journal-card{margin-top:28px;border-width:8px;padding:30px 23px}.journal-columns{grid-template-columns:1fr;gap:24px}.traveler-card{max-width:440px;width:100%;margin:0 auto}.portrait{width:135px}.journal-index{padding:0 4px}.detail-spread{grid-template-columns:1fr;gap:18px}.detail-aside{border-right:0;border-bottom:1px solid #b99b65;padding:12px 10px 25px}.detail-emblem{margin:8px 0}.detail-aside-copy{font-size:16px;margin:10px auto}.detail-aside-quote{font-size:17px}.detail-content{min-height:310px;padding:0 4px 30px}.detail-back{margin-bottom:18px}.detail-copy{font-size:17px}}
+@media(max-width:440px){.journal-card{padding:26px 17px;border-width:7px}.journal-card h1{font-size:34px}.scene-lead{font-size:18px}.chapter{grid-template-columns:20px 28px 1fr 14px;gap:6px;padding:8px 1px}.chapter-text b{font-size:18px}.chapter-text small{font-size:12px}.traveler-facts{gap:9px}.traveler-facts b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}

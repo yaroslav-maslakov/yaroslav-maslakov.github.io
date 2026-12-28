@@ -67,7 +67,8 @@
     const passwordField = document.getElementById("passwordField");
     const forgot = document.getElementById("forgotPassword");
     const next = safeNext(new URLSearchParams(location.search).get("next"));
-    let mode = new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "login";
+    const requestedMode = new URLSearchParams(location.search).get("mode");
+    let mode = requestedMode === "signup" ? "signup" : requestedMode === "recovery" ? "recovery" : "login";
 
     function say(text, kind = "") {
       message.textContent = text;

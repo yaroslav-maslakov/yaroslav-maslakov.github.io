@@ -4,7 +4,7 @@
 .adventure{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px 22px 18px;position:relative;overflow:hidden}
 .adventure:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 20%,#e7b85c12,transparent 20%),radial-gradient(circle at 92% 70%,#1eac7b12,transparent 22%);opacity:.9}
 .return{position:absolute;top:18px;left:max(28px,calc((100vw - 1360px)/2));z-index:5;color:#e0c27e;text-decoration:none;font:12px var(--display);letter-spacing:.04em;text-shadow:0 2px 8px #000}.return span{font-size:23px;vertical-align:-2px;margin-right:6px}.return:hover{color:#fff0bd}
-.book-stage{position:relative;width:min(100%,1440px);aspect-ratio:1536/1024;background:url('/eldaria/assets/book/eldaria-folio-base.webp') center/100% 100% no-repeat;filter:drop-shadow(0 24px 36px #0009);isolation:isolate}
+.book-stage{position:relative;width:min(100%,1440px);aspect-ratio:1536/1024;background:linear-gradient(90deg,#d8c092 0%,#f0e2c4 47.5%,#9a7542 49.5%,#ead9b5 51%,#d7c092 100%);border:12px solid #3a2919;outline:1px solid #bd944c;border-radius:3px;box-shadow:inset 0 0 0 2px #b18a4b,inset 0 0 0 7px #ead8b1;filter:drop-shadow(0 24px 36px #0009);isolation:isolate}
 .page-content{position:absolute;top:17%;height:65%;color:var(--ink);min-width:0}
 .left-content{left:13.4%;width:33.3%;padding:0 2.2% 0 1.6%}
 .right-content{left:53.3%;width:33.1%;padding:0 1.8%}

@@ -87,19 +87,6 @@
     '<span class="character-item" data-item-id="' + item.id + '">' + item.name + '</span>'
   ).join('');
 
-  // Equipment modifiers are applied to the effective score before its modifier is calculated.
-  // Direct check bonuses remain separate so the same effect is never counted twice.
-  const equipmentBonuses = character.inventory.reduce((sum, item) => {
-    Object.entries(item.modifiers || {}).forEach(([key, value]) => {
-      sum[key] = (sum[key] || 0) + Number(value || 0);
-    });
-    return sum;
-  }, {});
-  const effectiveStats = Object.fromEntries(character.stats.map(stat => [
-    stat.key, stat.value + (equipmentBonuses[stat.key] || 0)
-  ]));
-  overlay.dataset.effectiveStats = JSON.stringify(effectiveStats);
-
   function openSheet() {
     overlay.hidden = false;
     document.body.classList.add('character-sheet-open');

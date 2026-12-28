@@ -134,3 +134,28 @@ body{color:#ead9b5;font-family:var(--serif);background:radial-gradient(ellipse a
  .choice-option{min-height:42px;padding:6px 9px;font-size:16px;border-width:1px;box-shadow:inset 0 0 0 1px #f7ebd288}
  .choice-option.is-selected{box-shadow:0 0 0 1px #f8e8c4,0 0 6px 2px #e8bf68a8,inset 0 0 0 1px #fff4d8}
 }
+
+/* Two-step choice flow: selection is provisional until explicit confirmation. */
+.choice-confirmation{display:flex;flex-direction:column;align-items:center;gap:3px;margin:5px 0 0;flex:0 0 auto}
+.confirm-choice{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:30px;padding:5px 18px;border:1px solid #a77d38;border-radius:2px;background:linear-gradient(180deg,#15513c,#0b3528);box-shadow:inset 0 0 0 1px #d4b36d66,0 2px 5px #55371933;color:#f2dfb2;font:500 clamp(12px,.98vw,15px) var(--display);letter-spacing:.02em;cursor:pointer;transition:filter .18s,box-shadow .18s,opacity .18s}
+.confirm-choice span{font-size:17px;color:#e8c77d}
+.confirm-choice:not(:disabled):hover,.confirm-choice:not(:disabled):focus-visible{filter:brightness(1.12);box-shadow:0 0 8px #d7b15e99,inset 0 0 0 1px #f4dda1;outline:1px solid #b58a42;outline-offset:2px}
+.confirm-choice:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.65)}
+.confirm-choice.is-confirmed{opacity:1;background:linear-gradient(180deg,#80602d,#573c1c);color:#fff0c9}
+.choice-feedback{min-height:11px;margin:0;text-align:center;color:#806235;font:italic 9px var(--serif);line-height:1.1}
+.choice-option:disabled{cursor:default;opacity:.88}
+@media(min-width:761px){
+ .choice-confirmation{margin-top:4px;gap:2px}
+ .confirm-choice{min-height:26px;padding:3px 14px}
+ .choice-feedback{font-size:8px;min-height:9px}
+}
+@media(max-height:720px) and (min-width:761px){
+ .choice-confirmation{margin-top:2px}
+ .confirm-choice{min-height:23px;padding:2px 12px;font-size:11px}
+ .choice-feedback{font-size:7px}
+}
+@media(max-width:760px){
+ .choice-confirmation{margin-top:12px;gap:5px}
+ .confirm-choice{min-height:44px;width:min(100%,320px);font-size:16px}
+ .choice-feedback{font-size:12px;min-height:16px}
+}

@@ -384,10 +384,10 @@ button{font:inherit}
 }
 
 
-/* Invisible page-turn hit zones: the artwork itself remains untouched. */
+/* Invisible hit zones with a visible, anchored magical hover cue. */
 .page-turn{
  position:absolute!important;
- z-index:9!important;
+ z-index:20!important;
  top:0!important;
  bottom:0!important;
  width:10.5%!important;
@@ -408,62 +408,71 @@ button{font:inherit}
 .page-turn:before{
  content:"";
  position:absolute;
- inset:28% 12%;
+ inset:8% -8%;
  border:0!important;
- border-radius:50%;
+ border-radius:0!important;
  opacity:0;
  pointer-events:none;
  background:
-  radial-gradient(circle at 18% 22%,#fff8c9 0 1.2px,transparent 2.3px),
-  radial-gradient(circle at 78% 18%,#f8d985 0 1px,transparent 2px),
-  radial-gradient(circle at 83% 67%,#fff4bf 0 1.4px,transparent 2.4px),
-  radial-gradient(circle at 22% 79%,#e7c46d 0 1px,transparent 2px),
-  radial-gradient(circle at 51% 8%,#fff 0 1px,transparent 2px),
-  radial-gradient(ellipse at 50% 50%,#f5d77b22,transparent 66%);
- filter:drop-shadow(0 0 5px #f6d77a);
+  radial-gradient(circle at 28% 18%,#fffbdc 0 1.5px,transparent 2.8px),
+  radial-gradient(circle at 68% 24%,#f8d985 0 1.3px,transparent 2.8px),
+  radial-gradient(circle at 45% 31%,#fff4bf 0 1.8px,transparent 3px),
+  radial-gradient(circle at 82% 39%,#e7c46d 0 1.2px,transparent 2.7px),
+  radial-gradient(circle at 17% 45%,#fff8c9 0 1.4px,transparent 2.7px),
+  radial-gradient(circle at 61% 53%,#fff 0 1.1px,transparent 2.5px),
+  radial-gradient(circle at 35% 62%,#f4d27c 0 1.7px,transparent 3px),
+  radial-gradient(circle at 78% 70%,#fff4bf 0 1.5px,transparent 2.8px),
+  radial-gradient(circle at 22% 79%,#e7c46d 0 1.2px,transparent 2.5px),
+  radial-gradient(circle at 55% 88%,#fffbdc 0 1.7px,transparent 3px),
+  radial-gradient(circle at 92% 14%,#fff 0 1px,transparent 2.2px),
+  radial-gradient(circle at 8% 92%,#f8d985 0 1.2px,transparent 2.5px);
+ filter:drop-shadow(0 0 5px #f6d77a) drop-shadow(0 0 10px #d6a84e);
  transform:scale(.72);
- transition:opacity .35s ease,transform .5s ease;
- animation:none;
+ transition:opacity .25s ease,transform .45s ease;
 }
 .page-turn:after{
  content:attr(data-hint);
  position:absolute;
- top:50%;
+ top:var(--hint-top,25%);
  left:50%;
+ z-index:3;
  width:max-content;
- max-width:180px;
- padding:7px 13px 8px;
- color:#f7e7b9;
- font:italic 500 clamp(13px,1.15vw,17px)/1.1 'Cormorant Garamond',serif;
- letter-spacing:.045em;
+ max-width:190px;
+ padding:7px 14px 8px;
+ color:#fff0c4;
+ font:italic 600 clamp(14px,1.25vw,18px)/1.1 'Cormorant Garamond',serif;
+ letter-spacing:.055em;
  text-align:center;
  white-space:nowrap;
- background:linear-gradient(90deg,transparent,#082b20dd 18%,#082b20ee 50%,#082b20dd 82%,transparent);
- text-shadow:0 0 7px #eacb7b,0 1px 3px #07130f;
+ background:linear-gradient(90deg,transparent 0%,#082b20ee 12%,#082b20f5 50%,#082b20ee 88%,transparent 100%);
+ text-shadow:0 0 5px #f5d98d,0 0 12px #d8a94c,0 1px 3px #07130f;
  opacity:0;
+ visibility:hidden;
  pointer-events:none;
- transform:translate(-50%,-50%) translateY(8px);
- transition:opacity .28s ease,transform .35s ease;
+ transform:translate(-50%,-115%);
+ transition:opacity .35s ease,transform .4s ease,visibility .35s;
 }
-.page-turn-prev:after{left:calc(50% + 22px)}
-.page-turn-next:after{left:calc(50% - 22px)}
+.page-turn-prev{--hint-top:26%}
+.page-turn-next{--hint-top:41%}
 @keyframes folio-sparkle{
- 0%{opacity:0;transform:scale(.65) rotate(0deg)}
- 22%{opacity:1}
- 68%{opacity:.78;transform:scale(1.12) rotate(18deg)}
- 100%{opacity:0;transform:scale(1.35) rotate(35deg)}
+ 0%{opacity:0;transform:scale(.62) rotate(0deg)}
+ 18%{opacity:1}
+ 45%{opacity:.72;transform:scale(1.08) rotate(12deg)}
+ 72%{opacity:1;transform:scale(.96) rotate(25deg)}
+ 100%{opacity:0;transform:scale(1.28) rotate(38deg)}
 }
 @media(hover:hover) and (pointer:fine){
  .page-turn:hover:before,
  .page-turn:focus-visible:before{
   opacity:1;
   transform:scale(1);
-  animation:folio-sparkle 1.35s ease-in-out infinite;
+  animation:folio-sparkle 1.05s ease-in-out infinite;
  }
  .page-turn:hover:after,
  .page-turn:focus-visible:after{
   opacity:1;
-  transform:translate(-50%,-50%);
+  visibility:visible;
+  transform:translate(-50%,-100%);
  }
 }
 .page-turn:focus-visible{outline:1px solid #f3d58c55!important;outline-offset:-4px}

@@ -66,14 +66,14 @@ body{color:#ead9b5;font-family:var(--serif);background:radial-gradient(ellipse a
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 
-/* Full-screen book spread: use the approved artwork as the viewport canvas. */
+/* Match the landing page: centered 3:2 artwork, never stretch or crop it. */
 @media (min-width:761px){
  html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
- .game-shell{position:relative;width:100vw;height:100vh;height:100svh;height:100dvh;min-height:0;padding:0;overflow:hidden}
- .game-top{position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));width:auto;height:34px;min-height:34px;flex:0 0 34px;margin:0;pointer-events:none}
+ .game-shell{position:relative;display:grid;place-items:center;width:100vw;height:100vh;height:100svh;height:100dvh;min-height:0;padding:0;overflow:hidden}
+ .game-top{position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));width:auto;height:34px;min-height:34px;flex:none;margin:0;pointer-events:none}
  .game-top a{pointer-events:auto;font-size:16px}
  .world-mark,.world-mark-spacer{display:none}
- .book-stage{position:absolute;inset:0;width:100vw;height:100vh;height:100svh;height:100dvh;max-width:none;aspect-ratio:auto;margin:0;flex:none}
- .folio-art{object-fit:fill}
+ .book-stage{position:relative;inset:auto;width:min(100vw,1536px,150svh);height:auto;max-width:none;aspect-ratio:3/2;margin:0;flex:none}
+ .folio-art{object-fit:contain}
  .save-feedback{position:absolute;z-index:6;left:5%;right:5%;bottom:max(4px,env(safe-area-inset-bottom));width:90%;pointer-events:none}
 }

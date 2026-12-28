@@ -191,31 +191,14 @@
     }
     const roles = await ensurePlayer(db);
     const user = session.user;
-    const { data: profile, error: profileError } = await db
-      .from("eldaria_profiles").select("display_name, avatar_url, preferences")
-      .eq("user_id", user.id).maybeSingle();
-    if (profileError) throw profileError;
-
     document.getElementById("accountEmail").textContent = user.email || "";
     document.getElementById("accountRole").textContent = roles.includes("eldaria_admin") ? "Адміністратор Ельдарії" :
       roles.includes("eldaria_moderator") ? "Модератор Ельдарії" : "Мандрівник Ельдарії";
-    document.getElementById("displayName").value = profile?.display_name || user.user_metadata?.display_name || "";
-    document.getElementById("profileForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      const button = event.currentTarget.querySelector("button[type=submit]");
-      button.disabled = true;
-      const display_name = document.getElementById("displayName").value.trim();
-      const { error } = await db.from("eldaria_profiles").upsert({ user_id: user.id, display_name, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
-      const status = document.getElementById("profileMessage");
-      status.textContent = error ? "Не вдалося зберегти зміни: " + error.message : "Профіль оновлено.";
-      status.dataset.kind = error ? "error" : "success";
-      button.disabled = false;
-    });
     document.getElementById("logoutButton").addEventListener("click", async () => {
       const button = document.getElementById("logoutButton");
       button.disabled = true;
       const { error } = await db.auth.signOut();
-      if (error) { button.disabled = false; document.getElementById("profileMessage").textContent = error.message; return; }
+      if (error) { button.disabled = false; document.getElementById("accountMessage").textContent = error.message; return; }
       location.replace("/eldaria/");
     });
     document.documentElement.classList.remove("eldaria-auth-pending");
@@ -235,7 +218,7 @@
         location.replace(LOGIN_PATH + "?next=" + encodeURIComponent(safeNext(next)));
         return;
       }
-      const message = document.getElementById("authMessage") || document.getElementById("profileMessage");
+      const message = document.getElementById("authMessage") || document.getElementById("accountMessage");
       if (message) { message.textContent = error.message || "Помилка авторизації."; message.dataset.kind = "error"; }
       document.documentElement.classList.remove("eldaria-auth-pending");
       document.body.classList.remove("eldaria-auth-pending");

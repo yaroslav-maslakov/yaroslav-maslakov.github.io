@@ -1258,3 +1258,25 @@ button{font:inherit}
     height:4.1667cqw!important;
   }
 }
+
+/* Tablet and compact landscape: keep the open folio inside the usable viewport. */
+@media (orientation:landscape) and (max-width:1024px){
+ .library{min-height:100svh;padding:clamp(8px,2vh,20px) clamp(10px,2vw,24px)!important}
+ .tome-wrap{width:min(96vw,145svh)!important;max-width:none!important}
+ .tome{max-height:76svh}
+ .book-controls{max-width:96vw;flex-wrap:wrap;gap:clamp(4px,1vw,10px)!important}
+ .book-tool{padding:clamp(4px,1vh,8px) clamp(6px,1vw,12px)!important}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .library{padding-top:5px!important;padding-bottom:5px!important}
+ .back-link{top:1.5%!important}
+ .tome-top,.tome-caption{font-size:clamp(8px,1.7vh,12px)!important}
+ .tome-wrap{width:min(90vw,150svh)!important}
+ .book-controls{margin-top:4px!important}
+}
+@media (orientation:portrait) and (max-width:760px){
+ .library{padding-left:8px!important;padding-right:8px!important}
+ .tome-wrap{width:min(96vw,720px)!important}
+ .book-controls{max-width:96vw;flex-wrap:wrap;justify-content:center}
+ .tool-label{display:none}
+}

@@ -179,3 +179,29 @@ body.eldaria-auth-page::before {
     url("/eldaria/assets/eldaria-book.webp") center / cover no-repeat;
   opacity: .36;
 }
+
+
+.auth-divider {
+  display:flex; align-items:center; gap:13px; margin:16px 0 12px;
+  color:#b9a779; font:11px Arial,sans-serif; letter-spacing:.12em;
+}
+.auth-divider::before,.auth-divider::after {
+  content:""; height:1px; flex:1;
+  background:linear-gradient(90deg,transparent,#b99c5d77,transparent);
+}
+.auth-google {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  width:100%; min-height:48px; padding:10px 16px;
+  border:1px solid #c7a65e88; border-radius:2px;
+  background:linear-gradient(145deg,#f2e6ca,#dfcca5);
+  color:#2d2b24; font:600 14px Arial,sans-serif; cursor:pointer;
+  box-shadow:0 4px 14px #0003; transition:filter .2s,transform .2s;
+}
+.auth-google svg { width:19px; height:19px; flex:none; }
+.auth-google:hover { filter:brightness(1.06); }
+.auth-google:active { transform:translateY(1px); }
+.auth-google:disabled { opacity:.65; cursor:wait; }
+@media(max-height:720px) {
+  body.eldaria-auth-page .auth-divider { margin:8px 0 7px; }
+  body.eldaria-auth-page .auth-google { min-height:42px; }
+}

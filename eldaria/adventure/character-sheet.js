@@ -36,13 +36,36 @@
 
   const signed = value => value >= 0 ? '+' + value : String(value);
   const modifier = score => Math.floor((score - 10) / 2);
+
+  // Equipment modifiers change the effective score first; the D20 modifier is then recalculated.
+  // Direct bonuses to a particular check are kept in checkBonuses and are not folded into the score.
+  const equipmentBonuses = character.inventory.reduce((sum, item) => {
+    Object.entries(item.modifiers || {}).forEach(([key, value]) => {
+      sum[key] = (sum[key] || 0) + Number(value || 0);
+    });
+    return sum;
+  }, {});
+  const directCheckBonuses = character.inventory.reduce((sum, item) => {
+    Object.entries(item.checkBonuses || {}).forEach(([key, value]) => {
+      sum[key] = (sum[key] || 0) + Number(value || 0);
+    });
+    return sum;
+  }, {});
+  const effectiveStats = Object.fromEntries(character.stats.map(stat => [
+    stat.key, stat.value + (equipmentBonuses[stat.key] || 0)
+  ]));
+  overlay.dataset.effectiveStats = JSON.stringify(effectiveStats);
+  overlay.dataset.directCheckBonuses = JSON.stringify(directCheckBonuses);
+
   const statList = document.getElementById('characterStats');
   statList.innerHTML = character.stats.map(stat => {
-    const mod = modifier(stat.value);
+    const effectiveValue = effectiveStats[stat.key];
+    const mod = modifier(effectiveValue);
+    const itemBonus = equipmentBonuses[stat.key] || 0;
     return '<div class="character-stat">' +
       '<span class="character-stat-name">' + stat.name + '</span>' +
-      '<span class="character-stat-meta"><b class="character-stat-value">' + stat.value + '</b><b class="character-stat-mod">' + signed(mod) + '</b></span>' +
-      '<span class="character-stat-level">' + stat.tier + ' · робоче значення</span>' +
+      '<span class="character-stat-meta"><b class="character-stat-value">' + effectiveValue + '</b><b class="character-stat-mod">' + signed(mod) + '</b></span>' +
+      '<span class="character-stat-level">' + stat.tier + (itemBonus ? ' · предмет ' + signed(itemBonus) : '') + ' · робоче значення</span>' +
     '</div>';
   }).join('');
 

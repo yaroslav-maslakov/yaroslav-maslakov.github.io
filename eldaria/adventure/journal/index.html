@@ -11,8 +11,8 @@
 </head>
 <body>
 <main class="adventure" aria-label="Щоденник активної пригоди">
-  <a class="return" href="/eldaria/adventure/play/"><span>‹</span> До бібліотеки</a>
   <div class="book-stage">
+    <a class="return" href="/eldaria/adventure/play/"><span>‹</span> До пригоди</a>
     <div class="folio-art" aria-hidden="true"></div>
     <section class="page-content left-content" aria-labelledby="heroTitle">
       <p class="kicker">ОСОБИСТИЙ ЛІТОПИС · ЗАПИС № 001</p>
@@ -65,8 +65,28 @@
       <div class="right-quote"><span>✧</span> Пам’ять — це теж магія <span>✧</span></div>
       <p class="page-number">— 02 —</p>
     </section>
+
+    <section class="detail-spread" id="detailSpread" hidden aria-live="polite">
+      <div class="detail-leaf detail-left">
+        <p class="kicker">ЗІ СТОРІНОК МАНДРІВНИКА</p>
+        <div class="detail-emblem" aria-hidden="true">✧</div>
+        <h2 id="detailAsideTitle">Нотатки шляху</h2>
+        <p class="detail-aside-copy">Кожна зустріч, знахідка й рішення залишають слід у цій книзі. Сторінки поступово заповнюватимуться разом із твоєю пригодою.</p>
+        <div class="detail-aside-rule"><span>❧</span></div>
+        <p class="detail-aside-quote">«Світ відкривається тому, хто вміє помічати».</p>
+        <p class="detail-page-number">— ✦ —</p>
+      </div>
+      <div class="detail-leaf detail-right">
+        <button class="detail-back" id="detailBack" type="button">← До змісту щоденника</button>
+        <p class="kicker">РОЗДІЛ ОСОБИСТОГО ЛІТОПИСУ</p>
+        <h2 id="detailTitle"></h2>
+        <div class="detail-divider"><span>✦</span></div>
+        <p class="detail-copy" id="detailText"></p>
+        <div class="empty-note">Ця сторінка наповнюватиметься під час пригоди.</div>
+        <p class="detail-page-number">— 03 —</p>
+      </div>
+    </section>
   </div>
-  <nav class="ribbon-nav" aria-label="Швидкі розділи щоденника">
     <button class="ribbon-item active" data-quick="home" type="button"><span>⌂</span><small>Щоденник</small></button>
     <button class="ribbon-item" data-quick="person" type="button"><span>♙</span><small>Персонаж</small></button>
     <button class="ribbon-item" data-quick="inventory" type="button"><span>⌑</span><small>Речі</small></button>

@@ -151,6 +151,9 @@
       catch (error) { say(error.message, "error"); }
     }
     renderMode();
+    // Reveal the login page after its controls are initialized.
+    document.documentElement.classList.remove("eldaria-auth-pending");
+    document.body.classList.remove("eldaria-auth-pending");
   }
 
   async function initAccount() {

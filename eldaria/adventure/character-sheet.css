@@ -688,3 +688,7 @@ body.character-sheet-open{overflow:hidden}
 .folio-canvas[data-page="person"] .folio-state-symbol{display:block}
 .folio-symbol-fire{top:540px!important}
 .folio-symbol-crown{top:572px!important}
+
+
+/* Fire and crown are now part of the artwork background, not HTML overlays. */
+.folio-state-symbol{display:none!important}

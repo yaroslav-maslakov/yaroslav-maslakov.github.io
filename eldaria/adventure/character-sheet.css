@@ -517,3 +517,16 @@ body.character-sheet-open{overflow:hidden}
 .folio-heading-knowledge{left:875px!important;top:264px!important;width:350px!important}
 .folio-heading-condition{left:875px!important;top:423px!important;width:270px!important}
 .folio-heading-equipment{left:875px!important;top:646px!important;width:250px!important}
+
+
+/* Fine alignment pass: section labels slightly smaller, left and lower. */
+.folio-section-heading{
+  font-size:22px;
+  line-height:48px;
+}
+.folio-heading-profile{left:852px!important;top:117px!important}
+.folio-heading-attributes{left:297px!important;top:297px!important}
+.folio-heading-skills{left:317px!important;top:676px!important}
+.folio-heading-knowledge{left:867px!important;top:269px!important}
+.folio-heading-condition{left:867px!important;top:428px!important}
+.folio-heading-equipment{left:867px!important;top:651px!important}

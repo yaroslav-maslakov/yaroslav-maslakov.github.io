@@ -42,18 +42,18 @@
     level: "2",
     experience: "35 / 100",
     attributes: {
-      strength: "8",
-      dexterity: "12",
-      constitution: "10",
-      intelligence: "15",
-      wisdom: "13",
-      charisma: "11"
+      strength: { value: "8", modifier: "+2" },
+      dexterity: { value: "12", modifier: "-1" },
+      constitution: { value: "10", modifier: "-1" },
+      intelligence: { value: "15", modifier: "+3" },
+      wisdom: { value: "13", modifier: "0" },
+      charisma: { value: "11", modifier: "+4" }
     },
     states: {
-      health: "18 / 20",
-      endurance: "14 / 16",
-      resolve: "7 / 10",
-      influence: "3 / 5"
+      health: { value: "18 / 20", current: 18, max: 20 },
+      endurance: { value: "14 / 16", current: 14, max: 16 },
+      resolve: { value: "7 / 10", current: 7, max: 10 },
+      influence: { value: "3 / 5", current: 3, max: 5 }
     },
     equipment: {
       camera: "—",
@@ -74,17 +74,24 @@
     canvas.querySelectorAll('.folio-demo-value').forEach(node => node.remove());
     addDemoValue('folio-demo-level', demoCharacter.level, 'Рівень');
     addDemoValue('folio-demo-experience', demoCharacter.experience, 'Досвід');
-    Object.entries(demoCharacter.attributes).forEach(([key, value]) => {
-      addDemoValue('folio-demo-' + key, value, ({
+    Object.entries(demoCharacter.attributes).forEach(([key, data]) => {
+      const label = ({
         strength: 'Сила', dexterity: 'Спритність', constitution: 'Витривалість',
         intelligence: 'Інтелект', wisdom: 'Мудрість', charisma: 'Харизма'
-      })[key]);
+      })[key];
+      addDemoValue('folio-demo-' + key, data.value, label);
+      addDemoValue('folio-demo-modifier folio-demo-mod-' + key, data.modifier, 'Модифікатор: ' + label);
     });
-    Object.entries(demoCharacter.states).forEach(([key, value]) => {
-      addDemoValue('folio-demo-state-' + key, value, ({
-        health: 'Здоров’я', endurance: 'Витривалість',
-        resolve: 'Рішучість', influence: 'Вплив'
-      })[key]);
+    Object.entries(demoCharacter.states).forEach(([key, data]) => {
+      const bar = document.createElement('span');
+      bar.className = 'folio-demo-bar folio-demo-bar-' + key;
+      bar.setAttribute('role', 'img');
+      bar.setAttribute('aria-label', key + ': ' + data.value);
+      const fill = document.createElement('i');
+      fill.style.width = Math.max(0, Math.min(100, data.current / data.max * 100)) + '%';
+      bar.appendChild(fill);
+      canvas.appendChild(bar);
+      addDemoValue('folio-demo-state-' + key, data.value, key);
     });
     Object.entries(demoCharacter.equipment).forEach(([key, value]) => {
       addDemoValue('folio-demo-gear-' + key, value, ({

@@ -462,3 +462,29 @@ body.character-sheet-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .folio-canvas{transition:none!important}
 }
+
+
+/* First sheet: title placed in the upper-left cartouche of the original artwork. */
+.folio-person-heading{
+  display:none;
+  position:absolute!important;
+  z-index:3;
+  left:218px!important;
+  top:104px!important;
+  width:470px!important;
+  height:62px!important;
+  margin:0!important;
+  padding:0 12px!important;
+  overflow:hidden!important;
+  color:#68451f;
+  text-align:center;
+  font-family:Marcellus,Georgia,serif;
+  font-size:34px;
+  font-weight:600;
+  line-height:62px;
+  letter-spacing:.045em;
+  text-shadow:0 1px 0 #fff0c8,0 1px 2px #8c642c55;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.folio-canvas[data-page="person"] .folio-person-heading{display:block}

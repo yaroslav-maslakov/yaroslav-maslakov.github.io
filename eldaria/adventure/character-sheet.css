@@ -641,3 +641,50 @@ body.character-sheet-open{overflow:hidden}
   outline:2px solid #2e5a36;
   outline-offset:2px;
 }
+
+
+/* First-sheet state labels and replacement symbols, anchored to artwork pixels. */
+.folio-state-label{
+  display:none;
+  position:absolute!important;
+  z-index:5;
+  left:910px!important;
+  width:112px!important;
+  height:30px!important;
+  margin:0!important;
+  padding:0!important;
+  color:#68451f;
+  font-family:Marcellus,Georgia,serif;
+  font-size:17px;
+  font-weight:600;
+  line-height:30px;
+  text-align:left;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.folio-canvas[data-page="person"] .folio-state-label{display:block}
+.folio-state-health{top:480px!important}
+.folio-state-endurance{top:512px!important}
+.folio-state-resolve{top:544px!important}
+.folio-state-influence{top:576px!important}
+.folio-state-symbol{
+  display:none;
+  position:absolute!important;
+  z-index:6;
+  left:878px!important;
+  width:27px!important;
+  height:29px!important;
+  margin:0!important;
+  padding:0!important;
+  color:#8a531c;
+  font-family:Georgia,serif;
+  font-size:23px;
+  font-weight:700;
+  line-height:29px;
+  text-align:center;
+  text-shadow:0 1px 0 #fff0bd,0 1px 2px #44270e;
+  pointer-events:none;
+}
+.folio-canvas[data-page="person"] .folio-state-symbol{display:block}
+.folio-symbol-fire{top:540px!important}
+.folio-symbol-crown{top:572px!important}

@@ -2,10 +2,13 @@
   const overlay = document.getElementById('characterSheet');
   const openButton = document.querySelector('.character-tab');
   const closeButton = document.querySelector('.character-close');
+  const viewport = document.getElementById('folioViewport');
   const canvas = document.getElementById('folioCanvas');
   const image = document.getElementById('folioPageImage');
-  if (!overlay || !openButton || !closeButton || !canvas || !image) return;
+  if (!overlay || !openButton || !closeButton || !viewport || !canvas || !image) return;
 
+  const ART_WIDTH = 1536;
+  const ART_HEIGHT = 1024;
   const pages = {
     person: 'person-active',
     development: 'development',
@@ -14,6 +17,25 @@
     equipment: 'equipment'
   };
   let currentPage = 'person';
+  let resizeObserver;
+
+  function fitCanvas() {
+    if (overlay.hidden) return;
+    const style = getComputedStyle(overlay);
+    const availableWidth = Math.max(0, overlay.clientWidth -
+      parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+    const availableHeight = Math.max(0, overlay.clientHeight -
+      parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
+    if (!availableWidth || !availableHeight) return;
+
+    const scale = Math.min(availableWidth / ART_WIDTH, availableHeight / ART_HEIGHT);
+    const renderedWidth = ART_WIDTH * scale;
+    const renderedHeight = ART_HEIGHT * scale;
+
+    viewport.style.width = renderedWidth + 'px';
+    viewport.style.height = renderedHeight + 'px';
+    canvas.style.transform = 'scale(' + scale + ')';
+  }
 
   function showPage(page) {
     if (!pages[page]) return;
@@ -37,6 +59,7 @@
     overlay.hidden = false;
     document.body.classList.add('character-sheet-open');
     showPage(currentPage);
+    fitCanvas();
     closeButton.focus();
   }
 
@@ -45,6 +68,13 @@
     document.body.classList.remove('character-sheet-open');
     openButton.focus();
   }
+
+  if ('ResizeObserver' in window) {
+    resizeObserver = new ResizeObserver(fitCanvas);
+    resizeObserver.observe(overlay);
+  }
+  window.addEventListener('resize', fitCanvas, { passive: true });
+  window.addEventListener('orientationchange', fitCanvas, { passive: true });
 
   openButton.addEventListener('click', openSheet);
   closeButton.addEventListener('click', closeSheet);

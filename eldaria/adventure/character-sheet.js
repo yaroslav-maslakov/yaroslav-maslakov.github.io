@@ -37,6 +37,62 @@
     canvas.style.transform = 'scale(' + scale + ')';
   }
 
+  // Temporary presentation data. Replace this source with the calculated character state later.
+  const demoCharacter = {
+    level: "2",
+    experience: "35 / 100",
+    attributes: {
+      strength: "8",
+      dexterity: "12",
+      constitution: "10",
+      intelligence: "15",
+      wisdom: "13",
+      charisma: "11"
+    },
+    states: {
+      health: "18 / 20",
+      endurance: "14 / 16",
+      resolve: "7 / 10",
+      influence: "3 / 5"
+    },
+    equipment: {
+      camera: "—",
+      pencil: "Олівець",
+      notebook: "Блокнот"
+    }
+  };
+
+  function addDemoValue(className, value, label) {
+    const node = document.createElement('span');
+    node.className = 'folio-demo-value ' + className;
+    node.textContent = value;
+    node.setAttribute('aria-label', label + ': ' + value);
+    canvas.appendChild(node);
+  }
+
+  function renderDemoCharacter() {
+    canvas.querySelectorAll('.folio-demo-value').forEach(node => node.remove());
+    addDemoValue('folio-demo-level', demoCharacter.level, 'Рівень');
+    addDemoValue('folio-demo-experience', demoCharacter.experience, 'Досвід');
+    Object.entries(demoCharacter.attributes).forEach(([key, value]) => {
+      addDemoValue('folio-demo-' + key, value, ({
+        strength: 'Сила', dexterity: 'Спритність', constitution: 'Витривалість',
+        intelligence: 'Інтелект', wisdom: 'Мудрість', charisma: 'Харизма'
+      })[key]);
+    });
+    Object.entries(demoCharacter.states).forEach(([key, value]) => {
+      addDemoValue('folio-demo-state-' + key, value, ({
+        health: 'Здоров’я', endurance: 'Витривалість',
+        resolve: 'Рішучість', influence: 'Вплив'
+      })[key]);
+    });
+    Object.entries(demoCharacter.equipment).forEach(([key, value]) => {
+      addDemoValue('folio-demo-gear-' + key, value, ({
+        camera: 'Фотокамера', pencil: 'Олівець', notebook: 'Блокнот'
+      })[key]);
+    });
+  }
+
   function showPage(page) {
     if (!pages[page]) return;
     currentPage = page;
@@ -88,5 +144,6 @@
     if (event.key === 'Escape' && !overlay.hidden) closeSheet();
   });
 
+  renderDemoCharacter();
   showPage('person');
 })();

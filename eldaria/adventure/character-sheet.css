@@ -713,3 +713,9 @@ body.character-sheet-open{overflow:hidden}
 .folio-state-endurance{top:521px!important}
 .folio-state-resolve{top:552px!important}
 .folio-state-influence{top:583px!important}
+
+
+/* Stagger the lower three state labels downward by one, two and three small steps. */
+.folio-state-endurance{top:529px!important}
+.folio-state-resolve{top:568px!important}
+.folio-state-influence{top:607px!important}

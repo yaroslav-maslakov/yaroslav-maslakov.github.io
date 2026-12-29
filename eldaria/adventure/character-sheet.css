@@ -814,3 +814,66 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-gear-camera{left:1080px!important;top:702px!important;min-width:90px;font-size:14px}
 .folio-demo-gear-pencil{left:1080px!important;top:734px!important;min-width:90px;font-size:14px}
 .folio-demo-gear-notebook{left:1080px!important;top:766px!important;min-width:90px;font-size:14px}
+
+
+/* Clean numeric presentation: no input-like tiles or backing plates. */
+.folio-demo-value{
+  min-width:0!important;
+  height:34px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#315c32!important;
+  font:700 27px/1 Georgia,serif!important;
+  text-shadow:0 1px 0 #fff0c5,0 1px 2px #fff4d8!important;
+  box-shadow:none!important;
+}
+.folio-demo-level{left:357px!important;top:222px!important;width:40px}
+.folio-demo-experience{left:516px!important;top:222px!important;width:100px;font-size:21px!important}
+.folio-demo-strength{left:304px!important;top:393px!important;width:42px}
+.folio-demo-dexterity{left:610px!important;top:393px!important;width:42px}
+.folio-demo-constitution{left:304px!important;top:499px!important;width:42px}
+.folio-demo-intelligence{left:610px!important;top:499px!important;width:42px}
+.folio-demo-wisdom{left:304px!important;top:605px!important;width:42px}
+.folio-demo-charisma{left:610px!important;top:605px!important;width:42px}
+.folio-demo-modifier{
+  color:#268b35!important;
+  font-size:25px!important;
+}
+.folio-demo-mod-strength{left:372px!important;top:393px!important;width:44px}
+.folio-demo-mod-dexterity{left:678px!important;top:393px!important;width:44px}
+.folio-demo-mod-constitution{left:372px!important;top:499px!important;width:44px}
+.folio-demo-mod-intelligence{left:678px!important;top:499px!important;width:44px}
+.folio-demo-mod-wisdom{left:372px!important;top:605px!important;width:44px}
+.folio-demo-mod-charisma{left:678px!important;top:605px!important;width:44px}
+
+/* Resource tracks sit inside the printed horizontal grooves on the parchment. */
+.folio-demo-bar{
+  position:absolute!important;
+  z-index:6;
+  display:block;
+  overflow:hidden;
+  height:13px;
+  border-radius:8px;
+  pointer-events:none;
+  background:transparent;
+}
+.folio-demo-bar i{
+  display:block;
+  height:100%;
+  border-radius:8px;
+  background:linear-gradient(90deg,#397a3d,#78a84b);
+  box-shadow:inset 0 1px 2px #ffffff66;
+}
+.folio-demo-bar-health{left:1028px!important;top:486px!important;width:168px}
+.folio-demo-bar-endurance{left:1028px!important;top:519px!important;width:168px}
+.folio-demo-bar-resolve{left:1028px!important;top:552px!important;width:168px}
+.folio-demo-bar-influence{left:1028px!important;top:585px!important;width:168px}
+.folio-demo-state-health{left:1082px!important;top:477px!important;width:86px;font-size:17px!important;color:#4b321b!important}
+.folio-demo-state-endurance{left:1082px!important;top:510px!important;width:86px;font-size:17px!important;color:#4b321b!important}
+.folio-demo-state-resolve{left:1082px!important;top:543px!important;width:86px;font-size:17px!important;color:#4b321b!important}
+.folio-demo-state-influence{left:1082px!important;top:576px!important;width:86px;font-size:17px!important;color:#4b321b!important}
+.folio-demo-gear-camera{left:1080px!important;top:702px!important;min-width:90px;font-size:19px!important}
+.folio-demo-gear-pencil{left:1080px!important;top:734px!important;min-width:90px;font-size:19px!important}
+.folio-demo-gear-notebook{left:1080px!important;top:766px!important;min-width:90px;font-size:19px!important}

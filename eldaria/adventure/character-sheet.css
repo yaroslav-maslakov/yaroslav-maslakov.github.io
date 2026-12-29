@@ -530,3 +530,10 @@ body.character-sheet-open{overflow:hidden}
 .folio-heading-knowledge{left:867px!important;top:269px!important}
 .folio-heading-condition{left:867px!important;top:428px!important}
 .folio-heading-equipment{left:867px!important;top:651px!important}
+
+
+/* Center the four marked section labels within their green cartouches. */
+.folio-heading-profile{top:109px!important}
+.folio-heading-knowledge{left:855px!important}
+.folio-heading-skills{left:307px!important}
+.folio-heading-equipment{top:643px!important}

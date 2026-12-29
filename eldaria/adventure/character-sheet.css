@@ -760,3 +760,9 @@ body.character-sheet-open{overflow:hidden}
 .folio-equipment-camera{top:690px!important}
 .folio-equipment-pencil{top:722px!important}
 .folio-equipment-notebook{top:754px!important}
+
+
+/* Align each equipment label baseline to its own dark writing line. */
+.folio-equipment-camera{top:710px!important}
+.folio-equipment-pencil{top:742px!important}
+.folio-equipment-notebook{top:774px!important}

@@ -331,8 +331,9 @@ body.character-sheet-open{overflow:hidden}
 .folio-equipment-total .folio-panel-title{display:block}
 
 
-/* Responsive folio viewport: show the complete 3:2 parchment on every screen,
-   using available width AND height so the overlay never needs scrollbars. */
+/* Responsive folio: the artwork remains a complete 3:2 spread.
+   On touch phones the shared responsive.js supplies the single portrait-to-landscape
+   prompt; this sheet uses the available landscape viewport after rotation. */
 .character-overlay{
   position:fixed;
   inset:0;
@@ -344,8 +345,9 @@ body.character-sheet-open{overflow:hidden}
   overscroll-behavior:none;
 }
 .folio-modal{
-  width:min(100%, calc((100vh - 16px)*1.5), 1480px);
+  width:min(100%,calc((100vh - 20px)*1.5),1480px);
   max-width:100%;
+  max-height:calc(100vh - 20px);
   margin:0;
   padding:0;
 }
@@ -363,35 +365,40 @@ body.character-sheet-open{overflow:hidden}
   height:100%;
   object-fit:contain;
 }
-.character-close{
-  top:8px;
-  right:8px;
-}
+.character-close{top:8px;right:8px}
 @supports (height:100dvh){
-  .folio-modal{width:min(100%, calc((100dvh - 16px)*1.5), 1480px)}
+  .folio-modal{
+    width:min(100%,calc((100dvh - 20px)*1.5),1480px);
+    max-height:calc(100dvh - 20px);
+  }
 }
-@media(max-width:760px){
+/* Landscape phones: use the full safe viewport while preserving the spread ratio. */
+@media (orientation:landscape) and (max-height:600px) and (pointer:coarse){
   .character-overlay{
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-    padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+    padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
   }
   .folio-modal{
-    width:min(100%, calc((100vh - 12px)*1.5));
-    padding:0;
-    margin:0;
+    width:min(calc(100vw - 16px),calc((100vh - 12px)*1.5));
+    max-height:calc(100vh - 12px);
   }
-  .folio-canvas{
-    width:100%;
-    min-width:0!important;
-    aspect-ratio:3/2;
-  }
-  .folio-page-image{object-fit:contain}
   .character-close{top:5px;right:5px;width:34px;height:34px;font-size:23px}
 }
 @supports (height:100dvh){
-  @media(max-width:760px){
-    .folio-modal{width:min(100%, calc((100dvh - 12px)*1.5))}
+  @media (orientation:landscape) and (max-height:600px) and (pointer:coarse){
+    .folio-modal{
+      width:min(calc(100vw - 16px),calc((100dvh - 12px)*1.5));
+      max-height:calc(100dvh - 12px);
+    }
+  }
+}
+/* Narrow portrait windows still fit without horizontal overflow; on touch devices
+   the shared site-wide rotation prompt remains the primary orientation guidance. */
+@media(max-width:760px) and (orientation:portrait){
+  .character-overlay{padding:6px}
+  .folio-modal{width:min(100%,calc((100vh - 12px)*1.5))}
+}
+@supports (height:100dvh){
+  @media(max-width:760px) and (orientation:portrait){
+    .folio-modal{width:min(100%,calc((100dvh - 12px)*1.5))}
   }
 }

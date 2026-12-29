@@ -402,3 +402,63 @@ body.character-sheet-open{overflow:hidden}
     .folio-modal{width:min(100%,calc((100dvh - 12px)*1.5))}
   }
 }
+
+
+/* First folio sheet: fixed 1536×1024 logical canvas, uniformly scaled as one unit. */
+.folio-modal{
+  width:auto!important;
+  max-width:none!important;
+  max-height:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+.folio-viewport{
+  position:relative;
+  flex:none;
+  width:0;
+  height:0;
+  margin:0 auto;
+}
+.folio-canvas{
+  position:absolute!important;
+  left:0!important;
+  top:0!important;
+  width:1536px!important;
+  height:1024px!important;
+  min-width:1536px!important;
+  max-width:none!important;
+  aspect-ratio:auto!important;
+  transform-origin:top left!important;
+}
+.folio-page-image{
+  position:absolute!important;
+  left:0!important;
+  top:0!important;
+  width:1536px!important;
+  height:1024px!important;
+  object-fit:fill!important;
+}
+/* Bookmark hit areas use original-artwork pixel coordinates. */
+.folio-tabs{
+  position:absolute!important;
+  inset:0!important;
+  width:1536px!important;
+  height:1024px!important;
+  pointer-events:none;
+}
+.folio-tabs button{
+  position:absolute!important;
+  top:934px!important;
+  width:84px!important;
+  height:86px!important;
+  padding:0!important;
+  pointer-events:auto;
+}
+.folio-tabs button:nth-child(1){left:487px!important}
+.folio-tabs button:nth-child(2){left:608px!important}
+.folio-tabs button:nth-child(3){left:728px!important}
+.folio-tabs button:nth-child(4){left:850px!important}
+.folio-tabs button:nth-child(5){left:971px!important}
+@media(prefers-reduced-motion:reduce){
+  .folio-canvas{transition:none!important}
+}

@@ -537,3 +537,10 @@ body.character-sheet-open{overflow:hidden}
 .folio-heading-knowledge{left:855px!important}
 .folio-heading-skills{left:307px!important}
 .folio-heading-equipment{top:643px!important}
+
+
+/* Final small centering adjustment from the latest visual review. */
+.folio-heading-profile{left:862px!important}
+.folio-heading-knowledge{left:865px!important}
+.folio-heading-skills{left:315px!important}
+.folio-heading-equipment{left:875px!important}

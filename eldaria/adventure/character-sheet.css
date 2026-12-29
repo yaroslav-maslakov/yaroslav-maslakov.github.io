@@ -488,3 +488,32 @@ body.character-sheet-open{overflow:hidden}
   pointer-events:none;
 }
 .folio-canvas[data-page="person"] .folio-person-heading{display:block}
+
+
+/* Section titles for the first sheet, anchored to the 1536×1024 artwork. */
+.folio-section-heading{
+  display:none;
+  position:absolute!important;
+  z-index:3;
+  margin:0!important;
+  padding:0 12px!important;
+  height:48px!important;
+  overflow:hidden!important;
+  color:#f5dfa0;
+  text-align:center;
+  font-family:Marcellus,Georgia,serif;
+  font-size:25px;
+  font-weight:600;
+  line-height:48px;
+  letter-spacing:.055em;
+  text-shadow:0 1px 2px #071b0d,0 0 5px #071b0d;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.folio-canvas[data-page="person"] .folio-section-heading{display:block}
+.folio-heading-profile{left:860px!important;top:112px!important;width:300px!important}
+.folio-heading-attributes{left:305px!important;top:292px!important;width:275px!important}
+.folio-heading-skills{left:325px!important;top:671px!important;width:250px!important}
+.folio-heading-knowledge{left:875px!important;top:264px!important;width:350px!important}
+.folio-heading-condition{left:875px!important;top:423px!important;width:270px!important}
+.folio-heading-equipment{left:875px!important;top:646px!important;width:250px!important}

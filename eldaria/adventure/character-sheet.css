@@ -766,3 +766,9 @@ body.character-sheet-open{overflow:hidden}
 .folio-equipment-camera{top:710px!important}
 .folio-equipment-pencil{top:742px!important}
 .folio-equipment-notebook{top:774px!important}
+
+
+/* Raise all three equipment labels by one small alignment step. */
+.folio-equipment-camera{top:706px!important}
+.folio-equipment-pencil{top:738px!important}
+.folio-equipment-notebook{top:770px!important}

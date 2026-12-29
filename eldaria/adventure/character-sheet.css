@@ -706,3 +706,10 @@ body.character-sheet-open{overflow:hidden}
 .folio-state-endurance{top:509px!important}
 .folio-state-resolve{top:540px!important}
 .folio-state-influence{top:571px!important}
+
+
+/* Lower each traveler-state label to the red baseline guides in the latest review. */
+.folio-state-health{top:490px!important}
+.folio-state-endurance{top:521px!important}
+.folio-state-resolve{top:552px!important}
+.folio-state-influence{top:583px!important}

@@ -754,3 +754,9 @@ body.character-sheet-open{overflow:hidden}
 .folio-equipment-camera{top:686px!important}
 .folio-equipment-pencil{top:718px!important}
 .folio-equipment-notebook{top:750px!important}
+
+
+/* Align equipment labels vertically with the three existing dark writing lines. */
+.folio-equipment-camera{top:690px!important}
+.folio-equipment-pencil{top:722px!important}
+.folio-equipment-notebook{top:754px!important}

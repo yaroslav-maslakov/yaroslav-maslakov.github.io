@@ -544,3 +544,9 @@ body.character-sheet-open{overflow:hidden}
 .folio-heading-knowledge{left:865px!important}
 .folio-heading-skills{left:315px!important}
 .folio-heading-equipment{left:875px!important}
+
+
+/* Move the three requested labels slightly left and down. */
+.folio-heading-knowledge{left:853px!important;top:274px!important}
+.folio-heading-skills{left:303px!important;top:681px!important}
+.folio-heading-equipment{left:863px!important;top:656px!important}

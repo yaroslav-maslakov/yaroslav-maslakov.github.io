@@ -719,3 +719,8 @@ body.character-sheet-open{overflow:hidden}
 .folio-state-endurance{top:529px!important}
 .folio-state-resolve{top:568px!important}
 .folio-state-influence{top:607px!important}
+
+
+/* Raise resolve and influence labels by one small alignment step. */
+.folio-state-resolve{top:560px!important}
+.folio-state-influence{top:599px!important}

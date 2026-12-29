@@ -584,3 +584,60 @@ body.character-sheet-open{overflow:hidden}
 .folio-label-dexterity{left:538px!important;top:357px!important;width:130px!important;text-align:left}
 .folio-label-intelligence{left:538px!important;top:462px!important;width:130px!important;text-align:left}
 .folio-label-charisma{left:538px!important;top:567px!important;width:120px!important;text-align:left}
+
+
+/* First-sheet level and experience labels plus accessible attribute help tips. */
+.folio-label-level{left:258px!important;top:228px!important}
+.folio-label-experience{left:410px!important;top:228px!important}
+.folio-field-label .folio-help{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  vertical-align:middle;
+  width:17px;
+  height:17px;
+  margin:0 0 2px 6px;
+  padding:0;
+  border:1.5px solid #8b642d;
+  border-radius:50%;
+  background:linear-gradient(145deg,#fff0c8,#d9b56b);
+  color:#5a3b19;
+  font:700 12px/1 Georgia,serif;
+  cursor:help;
+  pointer-events:auto;
+  box-shadow:0 1px 2px #4a2d1644;
+}
+.folio-field-label .folio-help::after{
+  content:attr(data-tooltip);
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 10px);
+  z-index:20;
+  width:250px;
+  padding:10px 12px;
+  border:1px solid #b58a43;
+  border-radius:8px;
+  background:#fff5dc;
+  color:#493018;
+  font:500 14px/1.4 Georgia,serif;
+  letter-spacing:0;
+  text-align:left;
+  white-space:normal;
+  box-shadow:0 5px 16px #24170866;
+  opacity:0;
+  visibility:hidden;
+  transform:translate(-50%,4px);
+  transition:opacity .15s ease,transform .15s ease,visibility .15s;
+  pointer-events:none;
+}
+.folio-field-label .folio-help:hover::after,
+.folio-field-label .folio-help:focus-visible::after{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+.folio-field-label .folio-help:focus-visible{
+  outline:2px solid #2e5a36;
+  outline-offset:2px;
+}

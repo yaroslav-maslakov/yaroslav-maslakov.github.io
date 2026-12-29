@@ -550,3 +550,8 @@ body.character-sheet-open{overflow:hidden}
 .folio-heading-knowledge{left:853px!important;top:274px!important}
 .folio-heading-skills{left:303px!important;top:681px!important}
 .folio-heading-equipment{left:863px!important;top:656px!important}
+
+
+/* Two final heading position refinements. */
+.folio-heading-knowledge{left:863px!important}
+.folio-heading-equipment{top:646px!important}

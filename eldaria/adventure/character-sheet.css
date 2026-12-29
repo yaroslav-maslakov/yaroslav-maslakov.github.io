@@ -778,3 +778,39 @@ body.character-sheet-open{overflow:hidden}
 .folio-equipment-camera{top:702px!important}
 .folio-equipment-pencil{top:734px!important}
 .folio-equipment-notebook{top:766px!important}
+
+
+/* Temporary character data: positioned on the original 1536×1024 artwork canvas. */
+.folio-demo-value{
+  position:absolute!important;
+  z-index:7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:42px;
+  height:30px;
+  padding:0 7px;
+  border:1px solid #a98245;
+  border-radius:7px;
+  background:#fff2d9e8;
+  color:#3e2a18;
+  font:700 17px/1 Georgia,serif;
+  white-space:nowrap;
+  box-shadow:0 1px 3px #5b3b1d33;
+  pointer-events:none;
+}
+.folio-demo-level{left:355px!important;top:226px!important;width:48px}
+.folio-demo-experience{left:510px!important;top:226px!important;width:105px;font-size:15px}
+.folio-demo-strength{left:370px!important;top:357px!important}
+.folio-demo-constitution{left:385px!important;top:462px!important}
+.folio-demo-wisdom{left:370px!important;top:567px!important}
+.folio-demo-dexterity{left:675px!important;top:357px!important}
+.folio-demo-intelligence{left:675px!important;top:462px!important}
+.folio-demo-charisma{left:675px!important;top:567px!important}
+.folio-demo-state-health{left:1050px!important;top:490px!important;width:100px;font-size:14px}
+.folio-demo-state-endurance{left:1050px!important;top:525px!important;width:100px;font-size:14px}
+.folio-demo-state-resolve{left:1050px!important;top:591px!important;width:100px;font-size:14px}
+.folio-demo-state-influence{left:1050px!important;top:607px!important;width:100px;font-size:14px}
+.folio-demo-gear-camera{left:1080px!important;top:702px!important;min-width:90px;font-size:14px}
+.folio-demo-gear-pencil{left:1080px!important;top:734px!important;min-width:90px;font-size:14px}
+.folio-demo-gear-notebook{left:1080px!important;top:766px!important;min-width:90px;font-size:14px}

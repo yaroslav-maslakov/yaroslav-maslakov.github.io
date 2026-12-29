@@ -692,3 +692,17 @@ body.character-sheet-open{overflow:hidden}
 
 /* Fire and crown are now part of the artwork background, not HTML overlays. */
 .folio-state-symbol{display:none!important}
+
+
+/* Fine alignment of the four traveler-state labels to the marked guide lines. */
+.folio-state-label{
+  left:922px!important;
+  width:120px!important;
+  font-size:14px!important;
+  line-height:26px!important;
+  height:26px!important;
+}
+.folio-state-health{top:478px!important}
+.folio-state-endurance{top:509px!important}
+.folio-state-resolve{top:540px!important}
+.folio-state-influence{top:571px!important}

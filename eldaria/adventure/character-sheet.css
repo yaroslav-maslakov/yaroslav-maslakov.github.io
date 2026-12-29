@@ -555,3 +555,32 @@ body.character-sheet-open{overflow:hidden}
 /* Two final heading position refinements. */
 .folio-heading-knowledge{left:863px!important}
 .folio-heading-equipment{top:646px!important}
+
+
+/* First-sheet field labels: anchored to the original 1536×1024 canvas. */
+.folio-field-label{
+  display:none;
+  position:absolute!important;
+  z-index:4;
+  height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  color:#68451f;
+  font-family:Marcellus,Georgia,serif;
+  font-size:19px;
+  font-weight:600;
+  line-height:34px;
+  letter-spacing:.015em;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.folio-canvas[data-page="person"] .folio-field-label{display:block}
+.folio-label-level{left:272px!important;top:218px!important;width:95px!important;text-align:center}
+.folio-label-experience{left:405px!important;top:218px!important;width:110px!important;text-align:center}
+.folio-label-strength{left:235px!important;top:357px!important;width:120px!important;text-align:left}
+.folio-label-constitution{left:235px!important;top:462px!important;width:150px!important;text-align:left}
+.folio-label-wisdom{left:235px!important;top:567px!important;width:120px!important;text-align:left}
+.folio-label-dexterity{left:538px!important;top:357px!important;width:130px!important;text-align:left}
+.folio-label-intelligence{left:538px!important;top:462px!important;width:130px!important;text-align:left}
+.folio-label-charisma{left:538px!important;top:567px!important;width:120px!important;text-align:left}

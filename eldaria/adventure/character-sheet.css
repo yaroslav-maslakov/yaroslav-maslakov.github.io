@@ -729,3 +729,28 @@ body.character-sheet-open{overflow:hidden}
 /* Micro-adjust state labels: endurance half-step up, influence one step up. */
 .folio-state-endurance{top:525px!important}
 .folio-state-influence{top:591px!important}
+
+
+/* First-column equipment labels, aligned to the red vertical guide. */
+.folio-equipment-label{
+  display:none;
+  position:absolute!important;
+  z-index:5;
+  left:900px!important;
+  width:170px!important;
+  height:30px!important;
+  margin:0!important;
+  padding:0!important;
+  color:#68451f;
+  font-family:Marcellus,Georgia,serif;
+  font-size:15px;
+  font-weight:600;
+  line-height:30px;
+  text-align:left;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.folio-canvas[data-page="person"] .folio-equipment-label{display:block}
+.folio-equipment-camera{top:686px!important}
+.folio-equipment-pencil{top:718px!important}
+.folio-equipment-notebook{top:750px!important}

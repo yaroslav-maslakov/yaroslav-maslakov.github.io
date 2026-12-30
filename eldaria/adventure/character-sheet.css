@@ -942,3 +942,16 @@ body.character-sheet-open{overflow:hidden}
 /* Lower endurance and resolve tracks by a further 0.2px. */
 .folio-demo-bar-endurance{top:530.2px!important}
 .folio-demo-bar-resolve{top:563.2px!important}
+
+/* Numeric typography: use the folio's Cormorant family consistently for live and demo values. */
+.folio-demo-value,
+.folio-stat-row>input,
+.folio-modifier,
+.folio-meter>b,
+.folio-skill>b,
+.folio-bonus-row input,
+.folio-equipment-total b,
+.folio-field input[type="number"]{
+  font-family:'Cormorant Garamond',Georgia,serif!important;
+  font-variant-numeric:lining-nums tabular-nums;
+}

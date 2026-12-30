@@ -40,7 +40,7 @@
   // Temporary presentation data. Replace this source with the calculated character state later.
   const demoCharacter = {
     level: "2",
-    experience: { value: "35 / 100", current: 35, max: 100 },
+    experience: { value: "100 / 100", current: 100, max: 100 },
     attributes: {
       strength: { value: "8", modifier: "+2" },
       dexterity: { value: "12", modifier: "-1" },
@@ -51,9 +51,9 @@
     },
     states: {
       health: { value: "20 / 20", current: 20, max: 20 },
-      endurance: { value: "14 / 16", current: 14, max: 16 },
-      resolve: { value: "7 / 10", current: 7, max: 10 },
-      influence: { value: "3 / 5", current: 3, max: 5 }
+      endurance: { value: "16 / 16", current: 16, max: 16 },
+      resolve: { value: "10 / 10", current: 10, max: 10 },
+      influence: { value: "5 / 5", current: 5, max: 5 }
     },
     equipment: {}
   };

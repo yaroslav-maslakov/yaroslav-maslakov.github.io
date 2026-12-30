@@ -1027,3 +1027,13 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-state-endurance,
 .folio-demo-state-resolve,
 .folio-demo-state-influence{transform:translate(-9px,6px)!important}
+
+
+/* Latest marked adjustment: modifier values 2px left; experience value 2px down. */
+.folio-demo-mod-strength,
+.folio-demo-mod-constitution,
+.folio-demo-mod-wisdom,
+.folio-demo-mod-dexterity,
+.folio-demo-mod-intelligence,
+.folio-demo-mod-charisma{transform:translate(-3px,5px)!important}
+.folio-demo-experience{transform:translateY(8px)!important}

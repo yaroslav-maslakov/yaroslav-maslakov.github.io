@@ -40,7 +40,7 @@
   // Temporary presentation data. Replace this source with the calculated character state later.
   const demoCharacter = {
     level: "2",
-    experience: "35 / 100",
+    experience: { value: "35 / 100", current: 35, max: 100 },
     attributes: {
       strength: { value: "8", modifier: "+2" },
       dexterity: { value: "12", modifier: "-1" },
@@ -69,7 +69,15 @@
   function renderDemoCharacter() {
     canvas.querySelectorAll('.folio-demo-value').forEach(node => node.remove());
     addDemoValue('folio-demo-level', demoCharacter.level, 'Рівень');
-    addDemoValue('folio-demo-experience', demoCharacter.experience, 'Досвід');
+    const experienceBar = document.createElement('span');
+    experienceBar.className = 'folio-demo-bar folio-demo-bar-experience';
+    experienceBar.setAttribute('role', 'img');
+    experienceBar.setAttribute('aria-label', 'Досвід: ' + demoCharacter.experience.value);
+    const experienceFill = document.createElement('i');
+    experienceFill.style.width = Math.max(0, Math.min(100, demoCharacter.experience.current / demoCharacter.experience.max * 100)) + '%';
+    experienceBar.appendChild(experienceFill);
+    canvas.appendChild(experienceBar);
+    addDemoValue('folio-demo-experience', demoCharacter.experience.value, 'Досвід');
     Object.entries(demoCharacter.attributes).forEach(([key, data]) => {
       const label = ({
         strength: 'Сила', dexterity: 'Спритність', constitution: 'Витривалість',

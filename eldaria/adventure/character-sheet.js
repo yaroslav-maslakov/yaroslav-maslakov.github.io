@@ -55,6 +55,33 @@
       resolve: { value: "10 / 10", current: 10, max: 10 },
       influence: { value: "5 / 5", current: 5, max: 5 }
     },
+    // Temporary layout test content for the first folio page.
+    personalDetails: [
+      "Походження: сучасний світ",
+      "Фах: журналіст",
+      "Мета: знайти шлях додому"
+    ],
+    skills: [
+      "Спостережливість",
+      "Аналіз інформації",
+      "Ведення нотаток",
+      "Орієнтування"
+    ],
+    knowledge: [
+      "Незнайомі місцеві назви",
+      "Перші зразки невідомого письма",
+      "Ознаки покинутого поселення",
+      "Невідомі рослини",
+      "Місцеві звичаї (попередні)",
+      "Невідомі символи"
+    ],
+    equipmentSlots: [
+      "Польова сумка",
+      "Фляга",
+      "Компас",
+      "Ліхтар",
+      "Мапа місцевості"
+    ],
     equipment: {}
   };
 
@@ -86,6 +113,15 @@
       addDemoValue('folio-demo-' + key, data.value, label);
       addDemoValue('folio-demo-modifier folio-demo-mod-' + key, data.modifier, 'Модифікатор: ' + label);
     });
+    demoCharacter.personalDetails.forEach((value, index) =>
+      addDemoValue('folio-demo-personal folio-demo-personal-' + index, value, 'Особисті відомості'));
+    demoCharacter.skills.forEach((value, index) =>
+      addDemoValue('folio-demo-skill folio-demo-skill-' + index, value, 'Навичка'));
+    demoCharacter.knowledge.forEach((value, index) =>
+      addDemoValue('folio-demo-knowledge folio-demo-knowledge-' + index, value, 'Знання та відкриття'));
+    demoCharacter.equipmentSlots.forEach((value, index) =>
+      addDemoValue('folio-demo-equipment folio-demo-equipment-' + index, value, 'Тестове спорядження'));
+
     Object.entries(demoCharacter.states).forEach(([key, data]) => {
       const bar = document.createElement('span');
       bar.className = 'folio-demo-bar folio-demo-bar-' + key;

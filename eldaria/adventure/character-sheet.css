@@ -1019,3 +1019,11 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-state-resolve,
 .folio-demo-state-influence{transform:translate(-9px,4px)!important}
 .folio-demo-experience{transform:translateY(4px)!important}
+
+
+/* Latest vertical adjustment: experience and all four state values 2px lower. */
+.folio-demo-experience{transform:translateY(6px)!important}
+.folio-demo-state-health,
+.folio-demo-state-endurance,
+.folio-demo-state-resolve,
+.folio-demo-state-influence{transform:translate(-9px,6px)!important}

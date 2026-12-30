@@ -1168,3 +1168,23 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-equipment-2,
 .folio-demo-equipment-3,
 .folio-demo-equipment-4{left:1180px!important}
+
+
+/* Latest vertical nudges from marked review: yellow groups -3px, orange equipment -2px. */
+/* Yellow circles: profile details and all knowledge rows. */
+.folio-demo-personal-0,
+.folio-demo-personal-1,
+.folio-demo-personal-2{top:167px!important}
+.folio-demo-knowledge-0{top:328px!important}
+.folio-demo-knowledge-1{top:354px!important}
+.folio-demo-knowledge-2{top:383px!important}
+.folio-demo-knowledge-3{top:328px!important}
+.folio-demo-knowledge-4{top:354px!important}
+.folio-demo-knowledge-5{top:383px!important}
+
+/* Orange circles: last left equipment item and right equipment column. */
+.folio-demo-equipment-0{top:804px!important}
+.folio-demo-equipment-1{top:708px!important}
+.folio-demo-equipment-2{top:740px!important}
+.folio-demo-equipment-3{top:772px!important}
+.folio-demo-equipment-4{top:804px!important}

@@ -1228,3 +1228,10 @@ body.character-sheet-open{overflow:hidden}
 
 
 /* Lower all four demo skill labels by 3px; preserve their horizontal guide alignment. */
+
+
+/* The hidden attribute must win over the demo overlays' display:block styling. */
+.folio-demo-value[hidden],
+.folio-demo-bar[hidden]{
+  display:none!important;
+}

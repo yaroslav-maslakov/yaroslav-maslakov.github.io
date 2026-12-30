@@ -39,6 +39,7 @@
 
   // Temporary presentation data. Replace this source with the calculated character state later.
   const demoCharacter = {
+    name: "Ярко",
     level: "2",
     experience: { value: "100 / 100", current: 100, max: 100 },
     attributes: {
@@ -95,6 +96,7 @@
 
   function renderDemoCharacter() {
     canvas.querySelectorAll('.folio-demo-value').forEach(node => node.remove());
+    addDemoValue('folio-demo-name', demoCharacter.name, 'Ім’я персонажа');
     addDemoValue('folio-demo-level', demoCharacter.level, 'Рівень');
     const experienceBar = document.createElement('span');
     experienceBar.className = 'folio-demo-bar folio-demo-bar-experience';

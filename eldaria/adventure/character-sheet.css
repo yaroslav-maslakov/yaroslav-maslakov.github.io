@@ -1146,3 +1146,25 @@ body.character-sheet-open{overflow:hidden}
   color:#68451f!important;
   text-shadow:none!important;
 }
+
+
+/* Align left edges of demo text blocks to the red vertical guides in the review image. */
+/* Profile details guide. */
+.folio-demo-personal{left:913px!important}
+
+/* Skills guide. */
+.folio-demo-skill{left:237px!important}
+
+/* Both knowledge columns, each aligned to its own guide. */
+.folio-demo-knowledge-0,
+.folio-demo-knowledge-1,
+.folio-demo-knowledge-2{left:898px!important}
+.folio-demo-knowledge-3,
+.folio-demo-knowledge-4,
+.folio-demo-knowledge-5{left:1171px!important}
+
+/* Right equipment column guide. */
+.folio-demo-equipment-1,
+.folio-demo-equipment-2,
+.folio-demo-equipment-3,
+.folio-demo-equipment-4{left:1180px!important}

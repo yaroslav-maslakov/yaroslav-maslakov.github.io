@@ -976,3 +976,27 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-state-endurance,
 .folio-demo-state-resolve,
 .folio-demo-state-influence{left:1084px!important;width:86px!important}
+
+
+/* Fine vertical and horizontal offsets from the latest marked screenshot. */
+/* Green group: six attribute values, 3px down. */
+.folio-demo-strength,
+.folio-demo-constitution,
+.folio-demo-wisdom,
+.folio-demo-dexterity,
+.folio-demo-intelligence,
+.folio-demo-charisma{transform:translateY(3px)!important}
+
+/* Blue group: six modifiers, 3px down and 1px left. */
+.folio-demo-mod-strength,
+.folio-demo-mod-constitution,
+.folio-demo-mod-wisdom,
+.folio-demo-mod-dexterity,
+.folio-demo-mod-intelligence,
+.folio-demo-mod-charisma{transform:translate(-1px,3px)!important}
+
+/* Pink group: four state values, 5px left and 2px down. */
+.folio-demo-state-health,
+.folio-demo-state-endurance,
+.folio-demo-state-resolve,
+.folio-demo-state-influence{transform:translate(-5px,2px)!important}

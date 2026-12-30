@@ -1188,3 +1188,15 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-equipment-2{top:740px!important}
 .folio-demo-equipment-3{top:772px!important}
 .folio-demo-equipment-4{top:804px!important}
+
+
+/* Fix demo text baseline: keep the equipment font, remove oversized 30px line box. */
+.folio-demo-personal,
+.folio-demo-skill,
+.folio-demo-knowledge,
+.folio-demo-equipment{
+  line-height:18px!important;
+  height:22px!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+}

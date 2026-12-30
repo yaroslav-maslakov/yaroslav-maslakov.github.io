@@ -50,7 +50,7 @@
       charisma: { value: "11", modifier: "+4" }
     },
     states: {
-      health: { value: "18 / 20", current: 18, max: 20 },
+      health: { value: "20 / 20", current: 20, max: 20 },
       endurance: { value: "14 / 16", current: 14, max: 16 },
       resolve: { value: "7 / 10", current: 7, max: 10 },
       influence: { value: "3 / 5", current: 3, max: 5 }

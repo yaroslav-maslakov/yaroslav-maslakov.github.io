@@ -957,22 +957,22 @@ body.character-sheet-open{overflow:hidden}
 }
 
 
-/* Numeric alignment: center each value on the pink cross / vertical guide from the review overlay. */
-.folio-demo-level{left:362px!important}
-.folio-demo-experience{left:579px!important}
+/* Numeric alignment: center each value's box on the pink cross / vertical guide. */
+.folio-demo-level{left:359px!important;width:40px!important}
+.folio-demo-experience{left:557px!important;width:100px!important}
 .folio-demo-strength,
 .folio-demo-constitution,
-.folio-demo-wisdom{left:301px!important}
+.folio-demo-wisdom{left:294px!important;width:42px!important}
 .folio-demo-mod-strength,
 .folio-demo-mod-constitution,
-.folio-demo-mod-wisdom{left:374px!important}
+.folio-demo-mod-wisdom{left:368px!important;width:44px!important}
 .folio-demo-dexterity,
 .folio-demo-intelligence,
-.folio-demo-charisma{left:614px!important}
+.folio-demo-charisma{left:608px!important;width:42px!important}
 .folio-demo-mod-dexterity,
 .folio-demo-mod-intelligence,
-.folio-demo-mod-charisma{left:689px!important}
+.folio-demo-mod-charisma{left:683px!important;width:44px!important}
 .folio-demo-state-health,
 .folio-demo-state-endurance,
 .folio-demo-state-resolve,
-.folio-demo-state-influence{left:1068px!important}
+.folio-demo-state-influence{left:1084px!important;width:86px!important}

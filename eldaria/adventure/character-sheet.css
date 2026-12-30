@@ -1200,3 +1200,9 @@ body.character-sheet-open{overflow:hidden}
   text-decoration:none!important;
   text-shadow:none!important;
 }
+
+
+/* Restore three independent vertical positions for the personal-details rows. */
+.folio-demo-personal-0{top:167px!important}
+.folio-demo-personal-1{top:198px!important}
+.folio-demo-personal-2{top:229px!important}

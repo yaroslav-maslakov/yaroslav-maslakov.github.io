@@ -877,3 +877,27 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-gear-camera{left:1080px!important;top:702px!important;min-width:90px;font-size:19px!important}
 .folio-demo-gear-pencil{left:1080px!important;top:734px!important;min-width:90px;font-size:19px!important}
 .folio-demo-gear-notebook{left:1080px!important;top:766px!important;min-width:90px;font-size:19px!important}
+
+
+/* Latest alignment pass: numeric attribute values 3px left and 3px down. */
+.folio-demo-strength{left:301px!important;top:396px!important}
+.folio-demo-dexterity{left:607px!important;top:396px!important}
+.folio-demo-constitution{left:301px!important;top:502px!important}
+.folio-demo-intelligence{left:607px!important;top:502px!important}
+.folio-demo-wisdom{left:301px!important;top:608px!important}
+.folio-demo-charisma{left:607px!important;top:608px!important}
+
+/* Experience uses the same proportional fill logic as the four character resources. */
+.folio-demo-bar-experience{
+  left:518px!important;
+  top:239px!important;
+  width:126px;
+  height:12px;
+}
+.folio-demo-experience{z-index:8;left:516px!important;top:219px!important}
+
+/* Lower the four traveler-state bars by approximately 5px, keeping their width. */
+.folio-demo-bar-health{top:491px!important}
+.folio-demo-bar-endurance{top:524px!important}
+.folio-demo-bar-resolve{top:557px!important}
+.folio-demo-bar-influence{top:590px!important}

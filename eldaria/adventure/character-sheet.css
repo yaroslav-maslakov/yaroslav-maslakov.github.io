@@ -1235,3 +1235,20 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-bar[hidden]{
   display:none!important;
 }
+
+
+/* Character name: center the lettering on the red vertical guide inside the portrait oval. */
+.folio-demo-name{
+  left:323px!important;
+  top:165px!important;
+  width:240px!important;
+  height:34px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  font:700 25px/1 Marcellus,Georgia,serif!important;
+  letter-spacing:.04em;
+  color:#68451f!important;
+  text-shadow:0 1px 0 #fff0c5,0 1px 2px #fff4d8!important;
+}

@@ -1037,3 +1037,18 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-mod-intelligence,
 .folio-demo-mod-charisma{transform:translate(-3px,5px)!important}
 .folio-demo-experience{transform:translateY(8px)!important}
+
+
+/* Unify every numeric value with the dark-brown color and warm highlight used by traveler-state values. */
+.folio-demo-value,
+.folio-demo-modifier,
+.folio-stat-row>input,
+.folio-modifier,
+.folio-meter>b,
+.folio-skill>b,
+.folio-bonus-row input,
+.folio-equipment-total b,
+.folio-field input[type="number"]{
+  color:#4b321b!important;
+  text-shadow:0 1px 0 #fff0c5,0 1px 2px #fff4d8!important;
+}

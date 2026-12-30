@@ -1000,3 +1000,14 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-state-endurance,
 .folio-demo-state-resolve,
 .folio-demo-state-influence{transform:translate(-5px,2px)!important}
+
+
+/* Latest pink-marked adjustment: level and modifiers 2px down; experience fill 2px right. */
+.folio-demo-level{transform:translateY(2px)!important}
+.folio-demo-mod-strength,
+.folio-demo-mod-constitution,
+.folio-demo-mod-wisdom,
+.folio-demo-mod-dexterity,
+.folio-demo-mod-intelligence,
+.folio-demo-mod-charisma{transform:translate(-1px,5px)!important}
+.folio-demo-bar-experience{transform:translateX(2px)!important}

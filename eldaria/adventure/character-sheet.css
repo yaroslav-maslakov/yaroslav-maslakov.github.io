@@ -1057,3 +1057,45 @@ body.character-sheet-open{overflow:hidden}
 /* Ensure the experience fill reaches the full inner track at 100%, matching the printed groove. */
 .folio-demo-bar-experience{width:174px!important}
 .folio-demo-bar-experience i{width:100%!important}
+
+
+/* Temporary text placement for first-page layout testing. */
+.folio-demo-personal,
+.folio-demo-skill,
+.folio-demo-knowledge,
+.folio-demo-equipment{
+  position:absolute!important;
+  z-index:7;
+  display:block;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  color:#4b321b!important;
+  font:600 17px/1.2 'Cormorant Garamond',Georgia,serif!important;
+  text-shadow:0 1px 0 #fff0c5,0 1px 2px #fff4d8!important;
+}
+.folio-demo-personal{left:925px!important;width:445px;height:25px}
+.folio-demo-personal-0{top:174px!important}
+.folio-demo-personal-1{top:205px!important}
+.folio-demo-personal-2{top:236px!important}
+
+.folio-demo-skill{left:235px!important;width:355px;height:25px}
+.folio-demo-skill-0{top:732px!important}
+.folio-demo-skill-1{top:763px!important}
+.folio-demo-skill-2{top:794px!important}
+.folio-demo-skill-3{top:825px!important}
+
+.folio-demo-knowledge{width:220px;height:24px;font-size:16px!important}
+.folio-demo-knowledge-0{left:895px!important;top:331px!important}
+.folio-demo-knowledge-1{left:895px!important;top:360px!important}
+.folio-demo-knowledge-2{left:895px!important;top:389px!important}
+.folio-demo-knowledge-3{left:1165px!important;top:331px!important}
+.folio-demo-knowledge-4{left:1165px!important;top:360px!important}
+.folio-demo-knowledge-5{left:1165px!important;top:389px!important}
+
+.folio-demo-equipment{width:205px;height:25px;font-size:17px!important}
+.folio-demo-equipment-0{left:895px!important;top:806px!important}
+.folio-demo-equipment-1{left:1165px!important;top:710px!important}
+.folio-demo-equipment-2{left:1165px!important;top:742px!important}
+.folio-demo-equipment-3{left:1165px!important;top:774px!important}
+.folio-demo-equipment-4{left:1165px!important;top:806px!important}

@@ -933,3 +933,7 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-bar-health{top:496.5px!important}
 .folio-demo-bar-endurance{top:530px!important}
 .folio-demo-bar-experience{top:239px!important}
+
+
+/* Raise the resolve track by one additional half-pixel step. */
+.folio-demo-bar-resolve{top:563px!important}

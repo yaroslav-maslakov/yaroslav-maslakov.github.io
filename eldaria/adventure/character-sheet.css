@@ -1133,3 +1133,16 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-equipment-2,
 .folio-demo-equipment-3,
 .folio-demo-equipment-4{left:1165px!important}
+
+
+/* Use the printed equipment typography for all red-circled text groups. */
+.folio-demo-personal,
+.folio-demo-skill,
+.folio-demo-knowledge{
+  font-family:Marcellus,Georgia,serif!important;
+  font-size:15px!important;
+  font-weight:600!important;
+  line-height:30px!important;
+  color:#68451f!important;
+  text-shadow:none!important;
+}

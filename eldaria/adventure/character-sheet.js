@@ -138,6 +138,10 @@
   function showPage(page) {
     if (!pages[page]) return;
     currentPage = page;
+    // Demo overlays are layout tests for the portrait page only; never show them on other folios.
+    canvas.querySelectorAll('.folio-demo-value, .folio-demo-bar').forEach(node => {
+      node.hidden = page !== 'person';
+    });
     canvas.dataset.page = page;
     image.src = '/eldaria/assets/eldaria-character-sheet-' + pages[page] + '.webp';
     image.alt = 'Сторінка сувою персонажа: ' + ({

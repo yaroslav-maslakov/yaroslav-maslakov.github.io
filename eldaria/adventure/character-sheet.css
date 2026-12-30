@@ -1240,7 +1240,7 @@ body.character-sheet-open{overflow:hidden}
 /* Character name: center the lettering on the red vertical guide inside the portrait oval. */
 .folio-demo-name{
   left:323px!important;
-  top:176px!important;
+  top:178px!important;
   width:240px!important;
   height:34px!important;
   display:flex!important;

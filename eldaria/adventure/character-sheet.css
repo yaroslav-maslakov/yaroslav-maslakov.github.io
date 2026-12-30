@@ -937,3 +937,8 @@ body.character-sheet-open{overflow:hidden}
 
 /* Raise the resolve track by one additional half-pixel step. */
 .folio-demo-bar-resolve{top:563px!important}
+
+
+/* Lower endurance and resolve tracks by a further 0.2px. */
+.folio-demo-bar-endurance{top:530.2px!important}
+.folio-demo-bar-resolve{top:563.2px!important}

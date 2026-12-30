@@ -955,3 +955,24 @@ body.character-sheet-open{overflow:hidden}
   font-family:'Lobster',cursive!important;
   font-variant-numeric:lining-nums tabular-nums;
 }
+
+
+/* Numeric alignment: center each value on the pink cross / vertical guide from the review overlay. */
+.folio-demo-level{left:362px!important}
+.folio-demo-experience{left:579px!important}
+.folio-demo-strength,
+.folio-demo-constitution,
+.folio-demo-wisdom{left:301px!important}
+.folio-demo-mod-strength,
+.folio-demo-mod-constitution,
+.folio-demo-mod-wisdom{left:374px!important}
+.folio-demo-dexterity,
+.folio-demo-intelligence,
+.folio-demo-charisma{left:614px!important}
+.folio-demo-mod-dexterity,
+.folio-demo-mod-intelligence,
+.folio-demo-mod-charisma{left:689px!important}
+.folio-demo-state-health,
+.folio-demo-state-endurance,
+.folio-demo-state-resolve,
+.folio-demo-state-influence{left:1068px!important}

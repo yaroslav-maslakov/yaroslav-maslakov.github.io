@@ -1011,3 +1011,11 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-mod-intelligence,
 .folio-demo-mod-charisma{transform:translate(-1px,5px)!important}
 .folio-demo-bar-experience{transform:translateX(2px)!important}
+
+
+/* Latest marked adjustment: state numbers left 4px/down 2px; experience text down 4px. */
+.folio-demo-state-health,
+.folio-demo-state-endurance,
+.folio-demo-state-resolve,
+.folio-demo-state-influence{transform:translate(-9px,4px)!important}
+.folio-demo-experience{transform:translateY(4px)!important}

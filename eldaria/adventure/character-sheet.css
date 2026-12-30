@@ -1210,7 +1210,7 @@ body.character-sheet-open{overflow:hidden}
 
 /* Final left-edge alignment to the red guides in the latest review image (demo content only). */
 /* Skills: align all four labels to the marked left guide. */
-.folio-demo-skill{left:246px!important}
+.folio-demo-skill{left:224px!important}
 
 /* Knowledge: align each column to its own marked vertical guide. */
 .folio-demo-knowledge-0,

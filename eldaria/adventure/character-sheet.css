@@ -1206,3 +1206,22 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-personal-0{top:167px!important}
 .folio-demo-personal-1{top:198px!important}
 .folio-demo-personal-2{top:229px!important}
+
+
+/* Final left-edge alignment to the red guides in the latest review image (demo content only). */
+/* Skills: align all four labels to the marked left guide. */
+.folio-demo-skill{left:246px!important}
+
+/* Knowledge: align each column to its own marked vertical guide. */
+.folio-demo-knowledge-0,
+.folio-demo-knowledge-1,
+.folio-demo-knowledge-2{left:903px!important}
+.folio-demo-knowledge-3,
+.folio-demo-knowledge-4,
+.folio-demo-knowledge-5{left:1176px!important}
+
+/* Equipment: align the right-hand list to its marked left guide. */
+.folio-demo-equipment-1,
+.folio-demo-equipment-2,
+.folio-demo-equipment-3,
+.folio-demo-equipment-4{left:1194px!important}

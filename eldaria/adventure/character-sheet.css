@@ -927,3 +927,9 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-bar-experience{top:239.5px!important}
 .folio-demo-bar-endurance{top:530.5px!important}
 .folio-demo-bar-resolve{top:563.5px!important}
+
+
+/* Additional half-pixel lift: health, endurance and experience tracks. */
+.folio-demo-bar-health{top:496.5px!important}
+.folio-demo-bar-endurance{top:530px!important}
+.folio-demo-bar-experience{top:239px!important}

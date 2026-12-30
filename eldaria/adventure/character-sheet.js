@@ -55,11 +55,7 @@
       resolve: { value: "7 / 10", current: 7, max: 10 },
       influence: { value: "3 / 5", current: 3, max: 5 }
     },
-    equipment: {
-      camera: "—",
-      pencil: "Олівець",
-      notebook: "Блокнот"
-    }
+    equipment: {}
   };
 
   function addDemoValue(className, value, label) {
@@ -92,11 +88,6 @@
       bar.appendChild(fill);
       canvas.appendChild(bar);
       addDemoValue('folio-demo-state-' + key, data.value, key);
-    });
-    Object.entries(demoCharacter.equipment).forEach(([key, value]) => {
-      addDemoValue('folio-demo-gear-' + key, value, ({
-        camera: 'Фотокамера', pencil: 'Олівець', notebook: 'Блокнот'
-      })[key]);
     });
   }
 

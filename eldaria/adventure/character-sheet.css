@@ -921,3 +921,9 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-bar-endurance{top:530px!important}
 .folio-demo-bar-resolve{top:563px!important}
 .folio-demo-bar-influence{top:596px!important}
+
+
+/* Half-pixel alignment: experience slightly up; endurance and resolve slightly down. */
+.folio-demo-bar-experience{top:239.5px!important}
+.folio-demo-bar-endurance{top:530.5px!important}
+.folio-demo-bar-resolve{top:563.5px!important}

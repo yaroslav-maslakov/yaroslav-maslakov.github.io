@@ -1114,10 +1114,10 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-knowledge-5{top:386px!important}
 
 /* Move all four skill labels down 2px. */
-.folio-demo-skill-0{top:734px!important}
-.folio-demo-skill-1{top:765px!important}
-.folio-demo-skill-2{top:796px!important}
-.folio-demo-skill-3{top:827px!important}
+.folio-demo-skill-0{top:737px!important}
+.folio-demo-skill-1{top:768px!important}
+.folio-demo-skill-2{top:799px!important}
+.folio-demo-skill-3{top:830px!important}
 
 /* Match the printed equipment labels: same left guide, Marcellus type and ink color. */
 .folio-demo-equipment{
@@ -1225,3 +1225,6 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-equipment-2,
 .folio-demo-equipment-3,
 .folio-demo-equipment-4{left:1194px!important}
+
+
+/* Lower all four demo skill labels by 3px; preserve their horizontal guide alignment. */

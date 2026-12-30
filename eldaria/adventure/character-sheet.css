@@ -1099,3 +1099,37 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-equipment-2{left:1165px!important;top:742px!important}
 .folio-demo-equipment-3{left:1165px!important;top:774px!important}
 .folio-demo-equipment-4{left:1165px!important;top:806px!important}
+
+
+/* Alignment pass from marked screenshot: profile, knowledge, skills and equipment. */
+/* Three profile lines: move upward 4px. */
+.folio-demo-personal-0{top:170px!important}
+.folio-demo-personal-1{top:201px!important}
+.folio-demo-personal-2{top:232px!important}
+
+/* Raise the lower two knowledge rows in both columns by 3px. */
+.folio-demo-knowledge-1,
+.folio-demo-knowledge-4{top:357px!important}
+.folio-demo-knowledge-2,
+.folio-demo-knowledge-5{top:386px!important}
+
+/* Move all four skill labels down 2px. */
+.folio-demo-skill-0{top:734px!important}
+.folio-demo-skill-1{top:765px!important}
+.folio-demo-skill-2{top:796px!important}
+.folio-demo-skill-3{top:827px!important}
+
+/* Match the printed equipment labels: same left guide, Marcellus type and ink color. */
+.folio-demo-equipment{
+  font-family:Marcellus,Georgia,serif!important;
+  font-size:15px!important;
+  font-weight:600!important;
+  line-height:30px!important;
+  color:#68451f!important;
+  text-shadow:none!important;
+}
+.folio-demo-equipment-0{left:900px!important}
+.folio-demo-equipment-1,
+.folio-demo-equipment-2,
+.folio-demo-equipment-3,
+.folio-demo-equipment-4{left:1165px!important}

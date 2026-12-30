@@ -952,6 +952,6 @@ body.character-sheet-open{overflow:hidden}
 .folio-bonus-row input,
 .folio-equipment-total b,
 .folio-field input[type="number"]{
-  font-family:'Cormorant Garamond',Georgia,serif!important;
+  font-family:'Lobster',cursive!important;
   font-variant-numeric:lining-nums tabular-nums;
 }

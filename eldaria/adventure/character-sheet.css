@@ -909,3 +909,15 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-bar-endurance{top:529px!important}
 .folio-demo-bar-resolve{top:562px!important}
 .folio-demo-bar-influence{top:595px!important}
+
+
+/* Latest visual refinements: thicker experience track, slightly shorter state tracks. */
+.folio-demo-bar-experience{top:240px!important;height:16px!important}
+.folio-demo-bar-health,
+.folio-demo-bar-endurance,
+.folio-demo-bar-resolve,
+.folio-demo-bar-influence{width:166px!important;top:auto!important}
+.folio-demo-bar-health{top:497px!important}
+.folio-demo-bar-endurance{top:530px!important}
+.folio-demo-bar-resolve{top:563px!important}
+.folio-demo-bar-influence{top:596px!important}

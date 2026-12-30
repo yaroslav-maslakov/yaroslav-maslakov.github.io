@@ -901,3 +901,11 @@ body.character-sheet-open{overflow:hidden}
 .folio-demo-bar-endurance{top:524px!important}
 .folio-demo-bar-resolve{top:557px!important}
 .folio-demo-bar-influence{top:590px!important}
+
+
+/* Fine positioning pass requested after visual review. */
+.folio-demo-bar-experience{top:242px!important}
+.folio-demo-bar-health{top:496px!important}
+.folio-demo-bar-endurance{top:529px!important}
+.folio-demo-bar-resolve{top:562px!important}
+.folio-demo-bar-influence{top:595px!important}
